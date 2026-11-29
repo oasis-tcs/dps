@@ -810,7 +810,7 @@
     },
     "purpose-type": {
       "title": "The purpose type",
-      "description": "This is a method type with the added requirement ot provide a long description too.",
+      "description": "This is a method type with the added requirement to provide a long description too.",
       "type": "object",
       "properties": {
         "code": {
