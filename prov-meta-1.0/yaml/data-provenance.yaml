@@ -921,7 +921,7 @@ $defs:
   purpose-type:
     title: The purpose type
     x-jadn-type: Purpose
-    description: This is a method type with the added requirement ot provide a long
+    description: This is a method type with the added requirement to provide a long
       description too.
     type: object
     properties:

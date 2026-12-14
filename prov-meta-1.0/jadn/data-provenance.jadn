@@ -220,7 +220,7 @@
       [12, "trademark",           "String",           ["[0", "]0"], "Trademark information covering proprietary information in the dataset."]
     ]],
 
-    ["Purpose", "Record", [], "This is a method type with the added requirement ot provide a long description too.", [
+    ["Purpose", "Record", [], "This is a method type with the added requirement to provide a long description too.", [
       [1, "code",             "PurposeCode", [],     "A short code identifying the intended purpose."],
       [2, "long-description", "String",      [],     "A detailed description of the intended purpose."],
       [3, "system",           "String",      ["[0"], "The code system used to interpret the code value."]
