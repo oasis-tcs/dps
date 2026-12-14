@@ -98,7 +98,8 @@
     ["Reference", "Record", [], "Holds any reference to conferences, papers, advisories, rulings, directives, and other resources that are related and considered related to either a surrounding part of or the entire information item and to be of value to the DP-COre set consumer.", [
       [1, "summary",  "String",            [],     "A short description of what this reference refers to."],
       [2, "url",      "URI",               [],     "The URL of the referenced resource."],
-      [3, "category", "ReferenceCategory", ["[0"], "Whether this reference is external or self-referential."]
+      [3, "category", "ReferenceCategory", ["[0"], "Whether this reference is external or self-referential."],
+      [4, "digest",   "RecordDigest",      ["[0"], "A cryptographic digest of the metadata record that `url` references, computed at issuance."]
     ]],
 
     ["ReferenceCategory", "Enumerated", [], "Whether this reference is external or self-referential.", [
@@ -155,7 +156,7 @@
       [7,  "generation-period", "GenerationPeriod", ["[0"],       "The span of time during which the data was collected or generated."],
       [8,  "format",            "ModalityFormat",   ["[0", "]0"], "Describes the modality or media type of the data within the dataset."],
       [9,  "sub-provenance",    "Provenance",       ["[0"],       "Nested provenance information for a component of this dataset."],
-      [10, "source-digest",     "SourceDigest",     ["[0"],       "A cryptographic digest of the record referenced by `source`, computed at issuance."]
+      [10, "source-digest",     "RecordDigest",     ["[0"],       "A cryptographic digest of the record referenced by `source`, computed at issuance."]
     ]],
 
     ["GenerationMethod", "Record", [], "A method or procedure used to collect, generate, or compile the data.", [
@@ -198,11 +199,6 @@
       [11, "other",                    "A format not listed here."],
       [12, "text/csv",                 "CSV text format."],
       [13, "text/plain",               "Plain text format."]
-    ]],
-
-    ["SourceDigest", "Record", [], "A cryptographic digest of the record referenced by `source`, computed at issuance.", [
-      [1, "algorithm", "String", [], "Digest algorithm identifier (e.g. sha256, sha384, sha512)."],
-      [2, "value",     "String", [], "The digest value, hex-encoded."]
     ]],
 
     ["Use", "Record", [], "This group describes legal use and restrictions.", [
@@ -298,6 +294,11 @@
     ]],
 
     ["Proof", "Map", [], "Reserved for an external integrity or signing envelope's proof material. The internal structure is opaque to this specification.", [
+    ]],
+
+    ["RecordDigest", "Record", [], "A cryptographic digest of a metadata record: the full output of the algorithm over the canonical form of the record, computed at issuance.", [
+      [1, "algorithm", "String", [], "Digest algorithm identifier (e.g. sha256, sha384, sha512)."],
+      [2, "value",     "String", [], "The full digest value, hex-encoded."]
     ]],
 
     ["Organization", "Record", [], "A legal entity or organization.", [

@@ -884,40 +884,16 @@ $defs:
         $ref: '#/$defs/provenance-type'
       source-digest:
         title: Source digest
-        x-jadn-type: SourceDigest
         description: A cryptographic digest of the record referenced by `source`,
           computed at issuance.
-        type: object
-        required:
-        - algorithm
-        - value
-        properties:
-          algorithm:
-            title: Algorithm of the cryptographic hash
-            description: Digest algorithm identifier (e.g. sha256, sha384, sha512).
-            type: string
-            minLength: 1
-            examples:
-            - blake2b512
-            - sha256
-            - sha3-512
-            - sha384
-            - sha512
-            - tree-blake3-seal-sha512
-          value:
-            title: Value of the cryptographic hash
-            description: The digest value, hex-encoded.
-            type: string
-            pattern: ^[0-9a-fA-F]{32,}$
-            minLength: 32
-            examples:
-            - af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262
-            - cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e
-            - e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        $ref: '#/$defs/record-digest-type'
     required:
     - origin-geography
     - date
     - generation-method
+    dependentRequired:
+      source-digest:
+      - source
   purpose-type:
     title: The purpose type
     x-jadn-type: Purpose
@@ -1032,6 +1008,43 @@ $defs:
           x-jadn-enum:
             external: The reference points to an external resource.
             self: The reference points back to the same information item in focus.
+        digest:
+          title: Digest of the referenced record
+          description: A cryptographic digest of the metadata record that `url` references,
+            computed at issuance.
+          $ref: '#/$defs/record-digest-type'
+  record-digest-type:
+    title: Record digest
+    x-jadn-type: RecordDigest
+    description: 'A cryptographic digest of a metadata record: the full output of
+      the algorithm over the canonical form of the record, computed at issuance.'
+    type: object
+    required:
+    - algorithm
+    - value
+    properties:
+      algorithm:
+        title: Algorithm of the cryptographic hash
+        description: Digest algorithm identifier (e.g. sha256, sha384, sha512).
+        type: string
+        minLength: 1
+        examples:
+        - blake2b512
+        - sha256
+        - sha3-512
+        - sha384
+        - sha512
+        - tree-blake3-seal-sha512
+      value:
+        title: Value of the cryptographic hash
+        description: The full digest value, hex-encoded.
+        type: string
+        pattern: ^[0-9a-fA-F]{32,}$
+        minLength: 32
+        examples:
+        - af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262
+        - cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e
+        - e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
   use-type:
     title: The use type
     x-jadn-type: Use

@@ -530,7 +530,7 @@ DataProvenance:
 #### Member `set.references` {#member-set-references}
 
 The `set.references` member contains a list of references associated with this metadata set.
-Each reference MUST have a `summary` and a `url`. The optional member `category` MAY also be present.
+Each reference MUST have a `summary` and a `url`. The optional members `category` and `digest` MAY also be present.
 The `category` value MUST be one of: `external`, `self`.
 
 ```{.yaml json-path="$..set.properties.references['$ref']"}
@@ -541,10 +541,16 @@ DataProvenance:
     references:  # optional
       - summary: String
         url: String.URI
-        category: String.Enum  # optional
+        category: String.Enum             # optional
+        digest: $defs.record-digest-type  # optional
   # ...
 ```
 
 - `summary`: A short description of what this reference refers to.
 - `url`: The URL of the referenced resource.
 - `category`: Whether this reference is external or self-referential (default: `external`).
+- `digest`: A cryptographic digest of the metadata record that `url` references, computed at issuance.
+
+A `digest` is only meaningful when `url` references a metadata record.
+It is computed as for `provenance.source-digest` (section [sec](#member-provenance-source-digest)) and binds the reference
+to the record as issued, for example to the record of an authorized action from which the dataset results.

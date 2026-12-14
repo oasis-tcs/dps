@@ -12,13 +12,13 @@ DataProvenance:
     origin-geography: $defs.geographic-regions-type
     date: String.Date
     generation-method: Sequence
-    source: String.URI                     # optional
-    origin: $defs.orga-type                # optional
-    previous-date: String.Date             # optional
-    generation-period: Mapping             # optional
-    format: Sequence                       # optional
-    sub-provenance: $defs.provenance-type  # optional
-    source-digest: Mapping                 # optional
+    source: String.URI                       # optional
+    origin: $defs.orga-type                  # optional
+    previous-date: String.Date               # optional
+    generation-period: Mapping               # optional
+    format: Sequence                         # optional
+    sub-provenance: $defs.provenance-type    # optional
+    source-digest: $defs.record-digest-type  # optional
   # ...
 ```
 
@@ -239,10 +239,8 @@ DataProvenance:
         end: String.DateTime    # optional
       format:  # optional
         - String.Enum
-      sub-provenance: $defs.provenance-type  # optional
-      source-digest:  # optional
-        algorithm: String
-        value: String.Pattern
+      sub-provenance: $defs.provenance-type    # optional
+      source-digest: $defs.record-digest-type  # optional
     # ...
   # ...
 ```
@@ -252,6 +250,7 @@ DataProvenance:
 The `provenance.source-digest` member records a cryptographic digest of the metadata record that `provenance.source` references,
 computed when the current record is issued.
 It lets a consumer who retrieves the referenced record check that it is the record the current one was issued against.
+If `provenance.source-digest` is present, `provenance.source` MUST be present.
 
 ```{.yaml json-path="$['$defs']['provenance-type'].properties['source-digest']"}
 DataProvenance:
@@ -267,6 +266,11 @@ DataProvenance:
 The value MUST contain the members `algorithm` and `value`.
 The `algorithm` member names the digest algorithm, for example `sha256`, and MUST be a non-empty string.
 The `value` member MUST be the hex-encoded digest value with at least 32 hexadecimal digits.
+The `value` member MUST be the full, untruncated output of the algorithm.
+
+The digest MUST be computed over the referenced metadata record in the canonical form of the JSON Canonicalization Scheme
+[cite](#RFC8785), encoded in UTF-8, without any compression or signing envelope applied.
+A consumer who retrieves the record in any serialization or envelope can thus recompute the digest and compare it.
 
 *Example 1:*
 

@@ -926,7 +926,7 @@ DataProvenance:
 #### 6.1.2.10 Member `set.references`<a id='member-set-references'></a>
 
 The `set.references` member contains a list of references associated with this metadata set.
-Each reference MUST have a `summary` and a `url`. The optional member `category` MAY also be present.
+Each reference MUST have a `summary` and a `url`. The optional members `category` and `digest` MAY also be present.
 The `category` value MUST be one of: `external`, `self`.
 
 ```yaml
@@ -937,13 +937,19 @@ DataProvenance:
     references:  # optional
       - summary: String
         url: String.URI
-        category: String.Enum  # optional
+        category: String.Enum             # optional
+        digest: $defs.record-digest-type  # optional
   # ...
 ```
 
 - `summary`: A short description of what this reference refers to.
 - `url`: The URL of the referenced resource.
 - `category`: Whether this reference is external or self-referential (default: `external`).
+- `digest`: A cryptographic digest of the metadata record that `url` references, computed at issuance.
+
+A `digest` is only meaningful when `url` references a metadata record.
+It is computed as for `provenance.source-digest` (section [6.1.4.10 "Member `provenance.source-digest`"](#member-provenance-source-digest)) and binds the reference
+to the record as issued, for example to the record of an authorized action from which the dataset results.
 
 ### 6.1.3 Member `source`<a id='member-source'></a>
 
@@ -1163,13 +1169,13 @@ DataProvenance:
     origin-geography: $defs.geographic-regions-type
     date: String.Date
     generation-method: Sequence
-    source: String.URI                     # optional
-    origin: $defs.orga-type                # optional
-    previous-date: String.Date             # optional
-    generation-period: Mapping             # optional
-    format: Sequence                       # optional
-    sub-provenance: $defs.provenance-type  # optional
-    source-digest: Mapping                 # optional
+    source: String.URI                       # optional
+    origin: $defs.orga-type                  # optional
+    previous-date: String.Date               # optional
+    generation-period: Mapping               # optional
+    format: Sequence                         # optional
+    sub-provenance: $defs.provenance-type    # optional
+    source-digest: $defs.record-digest-type  # optional
   # ...
 ```
 
@@ -1390,10 +1396,8 @@ DataProvenance:
         end: String.DateTime    # optional
       format:  # optional
         - String.Enum
-      sub-provenance: $defs.provenance-type  # optional
-      source-digest:  # optional
-        algorithm: String
-        value: String.Pattern
+      sub-provenance: $defs.provenance-type    # optional
+      source-digest: $defs.record-digest-type  # optional
     # ...
   # ...
 ```
@@ -1403,6 +1407,7 @@ DataProvenance:
 The `provenance.source-digest` member records a cryptographic digest of the metadata record that `provenance.source` references,
 computed when the current record is issued.
 It lets a consumer who retrieves the referenced record check that it is the record the current one was issued against.
+If `provenance.source-digest` is present, `provenance.source` MUST be present.
 
 ```yaml
 DataProvenance:
@@ -1418,6 +1423,11 @@ DataProvenance:
 The value MUST contain the members `algorithm` and `value`.
 The `algorithm` member names the digest algorithm, for example `sha256`, and MUST be a non-empty string.
 The `value` member MUST be the hex-encoded digest value with at least 32 hexadecimal digits.
+The `value` member MUST be the full, untruncated output of the algorithm.
+
+The digest MUST be computed over the referenced metadata record in the canonical form of the JSON Canonicalization Scheme
+\[[RFC8785](#RFC8785)\], encoded in UTF-8, without any compression or signing envelope applied.
+A consumer who retrieves the record in any serialization or envelope can thus recompute the digest and compare it.
 
 *Example 1:*<a id='member-provenance-source-digest-eg-1'></a><a id='sec-6-1-4-10-eg-1'></a><a id='example-28'></a>
 
@@ -1903,11 +1913,12 @@ Table 11: Type `NoteCategory` (Enumerated)
 <a id="tab:reference-record"></a>
 Table 12: Type `Reference` (Record)
 
-| ID | Name     | Type              | \#   | Description                                             |
-|---:|:---------|:------------------|:-----|:--------------------------------------------------------|
-|  1 | summary  | String            | 1    | A short description of what this reference refers to.   |
-|  2 | url      | String /uri       | 1    | The URL of the referenced resource.                     |
-|  3 | category | ReferenceCategory | 0..1 | Whether this reference is external or self-referential. |
+| ID | Name     | Type              | \#   | Description                                                                                |
+|---:|:---------|:------------------|:-----|:-------------------------------------------------------------------------------------------|
+|  1 | summary  | String            | 1    | A short description of what this reference refers to.                                      |
+|  2 | url      | String /uri       | 1    | The URL of the referenced resource.                                                        |
+|  3 | category | ReferenceCategory | 0..1 | Whether this reference is external or self-referential.                                    |
+|  4 | digest   | RecordDigest      | 0..1 | A cryptographic digest of the metadata record that `url` references, computed at issuance. |
 
 
 
@@ -2014,22 +2025,12 @@ Table 20: Type `Provenance` (Record)
 |  7 | generation-period | GenerationPeriod | 0..1  | The span of time during which the data was collected or generated.                           |
 |  8 | format            | ModalityFormat   | 0..\* | Describes the modality or media type of the data within the dataset.                         |
 |  9 | sub-provenance    | Provenance       | 0..1  | Nested provenance information for a component of this dataset.                               |
-| 10 | source-digest     | SourceDigest     | 0..1  | A cryptographic digest of the record referenced by `source`, computed at issuance.           |
-
-
-
-<a id="tab:source-digest-record"></a>
-Table 21: Type `SourceDigest` (Record)
-
-| ID | Name      | Type   | \# | Description                                                |
-|---:|:----------|:-------|:---|:-----------------------------------------------------------|
-|  1 | algorithm | String | 1  | Digest algorithm identifier (e.g. sha256, sha384, sha512). |
-|  2 | value     | String | 1  | The digest value, hex-encoded.                             |
+| 10 | source-digest     | RecordDigest     | 0..1  | A cryptographic digest of the record referenced by `source`, computed at issuance.           |
 
 
 
 <a id="tab:generation-period-record"></a>
-Table 22: Type `GenerationPeriod` (Record)
+Table 21: Type `GenerationPeriod` (Record)
 
 | ID | Name  | Type              | \#   | Description                                            |
 |---:|:------|:------------------|:-----|:-------------------------------------------------------|
@@ -2039,7 +2040,7 @@ Table 22: Type `GenerationPeriod` (Record)
 
 
 <a id="tab:generation-method-record"></a>
-Table 23: Type `GenerationMethod` (Record)
+Table 22: Type `GenerationMethod` (Record)
 
 | ID | Name             | Type                 | \#   | Description                                       |
 |---:|:-----------------|:---------------------|:-----|:--------------------------------------------------|
@@ -2050,7 +2051,7 @@ Table 23: Type `GenerationMethod` (Record)
 
 
 <a id="tab:generation-method-code-enum"></a>
-Table 24: Type `GenerationMethodCode` (Enumerated)
+Table 23: Type `GenerationMethodCode` (Enumerated)
 
 | ID | Item                     | Description                                            |
 |---:|:-------------------------|:-------------------------------------------------------|
@@ -2070,7 +2071,7 @@ Table 24: Type `GenerationMethodCode` (Enumerated)
 
 
 <a id="tab:modality-format-enum"></a>
-Table 25: Type `ModalityFormat` (Enumerated)
+Table 24: Type `ModalityFormat` (Enumerated)
 
 | ID | Item                     | Description                           |
 |---:|:-------------------------|:--------------------------------------|
@@ -2095,7 +2096,7 @@ The `use` member describes the legal use and restrictions applicable to the data
 
 
 <a id="tab:use-record"></a>
-Table 26: Type `Use` (Record)
+Table 25: Type `Use` (Record)
 
 | ID | Name                | Type             | \#    | Description                                                                               |
 |---:|:--------------------|:-----------------|:------|:------------------------------------------------------------------------------------------|
@@ -2115,7 +2116,7 @@ Table 26: Type `Use` (Record)
 
 
 <a id="tab:purpose-record"></a>
-Table 27: Type `Purpose` (Record)
+Table 26: Type `Purpose` (Record)
 
 | ID | Name             | Type        | \#   | Description                                       |
 |---:|:-----------------|:------------|:-----|:--------------------------------------------------|
@@ -2126,7 +2127,7 @@ Table 27: Type `Purpose` (Record)
 
 
 <a id="tab:classification-record"></a>
-Table 28: Type `Classification` (Record)
+Table 27: Type `Classification` (Record)
 
 | ID | Name       | Type       | \#   | Description                                                                                   |
 |---:|:-----------|:-----------|:-----|:----------------------------------------------------------------------------------------------|
@@ -2137,7 +2138,7 @@ Table 28: Type `Classification` (Record)
 
 
 <a id="tab:regulation-record"></a>
-Table 29: Type `Regulation` (Record)
+Table 28: Type `Regulation` (Record)
 
 | ID | Name             | Type                | \#   | Description                                                  |
 |---:|:-----------------|:--------------------|:-----|:-------------------------------------------------------------|
@@ -2148,7 +2149,7 @@ Table 29: Type `Regulation` (Record)
 
 
 <a id="tab:confidentiality-code-enum"></a>
-Table 30: Type `ConfidentialityCode` (Enumerated)
+Table 29: Type `ConfidentialityCode` (Enumerated)
 
 | ID | Item  | Description                                       |
 |---:|:------|:--------------------------------------------------|
@@ -2163,7 +2164,7 @@ Table 30: Type `ConfidentialityCode` (Enumerated)
 
 
 <a id="tab:purpose-code-enum"></a>
-Table 31: Type `PurposeCode` (Enumerated)
+Table 30: Type `PurposeCode` (Enumerated)
 
 | ID | Item                      | Description                                           |
 |---:|:--------------------------|:------------------------------------------------------|
@@ -2180,7 +2181,7 @@ Table 31: Type `PurposeCode` (Enumerated)
 
 
 <a id="tab:data-risk-reducing-record"></a>
-Table 32: Type `DataRiskReducing` (Record)
+Table 31: Type `DataRiskReducing` (Record)
 
 | ID | Name          | Type           | \#    | Description                                                |
 |---:|:--------------|:---------------|:------|:-----------------------------------------------------------|
@@ -2193,7 +2194,7 @@ Table 32: Type `DataRiskReducing` (Record)
 
 
 <a id="tab:parameter-record"></a>
-Table 33: Type `Parameter` (Record)
+Table 32: Type `Parameter` (Record)
 
 | ID | Name  | Type   | \#   | Description          |
 |---:|:------|:-------|:-----|:---------------------|
@@ -2203,7 +2204,7 @@ Table 33: Type `Parameter` (Record)
 
 
 <a id="tab:data-technology-enum"></a>
-Table 34: Type `DataTechnology` (Enumerated)
+Table 33: Type `DataTechnology` (Enumerated)
 
 | ID | Item                           | Description                                                                                                                                                         |
 |---:|:-------------------------------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -2227,6 +2228,16 @@ Table 34: Type `DataTechnology` (Enumerated)
 ## 7.6 Shared Types<a id='shared-types'></a>
 
 The following types are used in more than one of the sections above.
+
+
+<a id="tab:record-digest-record"></a>
+Table 34: Type `RecordDigest` (Record)
+
+| ID | Name      | Type   | \# | Description                                                |
+|---:|:----------|:-------|:---|:-----------------------------------------------------------|
+|  1 | algorithm | String | 1  | Digest algorithm identifier (e.g. sha256, sha384, sha512). |
+|  2 | value     | String | 1  | The full digest value, hex-encoded.                        |
+
 
 
 <a id="tab:organization-record"></a>
@@ -2330,6 +2341,11 @@ Implementations that rely on provenance metadata for access control, compliance,
 A Data Provenance Metadata document can also be carried inside an external signing envelope, for example a JSON Web Signature \[[RFC7515](#RFC7515)\], a COSE structure \[[RFC9052](#RFC9052)\], or a W3C Verifiable Credential \[[VC-DATA-MODEL-2.0](#VC-DATA-MODEL-2.0)\].
 This specification does not prescribe an envelope; the `proof` member ([6.1.6 "Member `proof`"](#member-proof)) remains available for proof material carried within the record itself.
 
+> A provenance record is issued once, when the publisher releases the dataset, and its `use` member states what may be done with the data.
+> Decisions to use the data come later, from many downstream parties, and a single dataset may lead to many of them.
+> Records outside this specification, such as the decision records of those parties, can therefore refer to a provenance record by its URI and a digest of it, computed as for `provenance.source-digest` ([6.1.4.10 "Member `provenance.source-digest`"](#member-provenance-source-digest)), which binds the outside record to the provenance record as issued.
+> Where a dataset itself results from an authorized action, for example an agent generating or transforming data under an approval, the record of that action is part of the dataset's history and belongs in its provenance, for example as an entry of `set.references` with a `digest` ([6.1.2.10 "Member `set.references`"](#member-set-references)).
+
 The `set.tracking.id` and `source.id` fields provide identifiers for the record and the described dataset respectively, but do not themselves provide integrity protection.
 
 ## 8.2 URI Safety<a id='uri-safety'></a>
@@ -2427,6 +2443,8 @@ The following documents are referenced in such a way that some or all of their c
 **\[**<span id="RFC8174" class="anchor"></span>**RFC8174\]** _Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words_, BCP 14, RFC 8174, May 2017\. \[Online\]. Available: https://www.rfc-editor.org/info/rfc8174
 
 **\[**<span id="RFC8259" class="anchor"></span>**RFC8259\]** Bray, T., "The JavaScript Object Notation (JSON) Data Interchange Format", RFC 8259, DOI 10.17487/RFC8259, December 2017, <http://www.rfc-editor.org/info/rfc8259>.
+
+**\[**<span id="RFC8785" class="anchor"></span>**RFC8785\]** Rundgren, A., Jordan, B., and S. Erdtman, "JSON Canonicalization Scheme (JCS)", RFC 8785, DOI 10.17487/RFC8785, June 2020, <https://www.rfc-editor.org/info/rfc8785>.
 
 ## B.2 Informative References<a id='informative-references'></a>
 

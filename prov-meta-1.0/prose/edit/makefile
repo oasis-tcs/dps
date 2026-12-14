@@ -101,9 +101,7 @@ pdf:
 .PHONY: release
 release:
 	$(MAKE) distclean
-	$(MAKE) check-derived check-restatements
-	$(MAKE) html
-	nide quality
+	$(MAKE) quality
 	$(MAKE) OPEN=true pdf
 	nide manifest
 	nide validate
@@ -141,8 +139,11 @@ check-outlines:
 check-restatements:
 	python bin/check_restatements.py
 
+# Cheap gates first, then the render the rules read (build/ir.json, build/injected.html), then the rules.
 .PHONY: quality
-quality: check-derived check-restatements
+quality:
+	$(MAKE) check-derived check-restatements
+	$(MAKE) html
 	nide quality
 
 .PHONY: validate

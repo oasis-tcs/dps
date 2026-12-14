@@ -113,20 +113,17 @@ To change an outline, change the schema or the fence's JSON path, then run `make
     # 2. After a schema change, re-derive JADN, tables, outlines, figure, and YAML
     make derive
 
-    # 3. Build HTML to review locally
-    make html
+    # 3. Build the HTML and check it against the editorial rules
+    make quality       # drift check of all derived artifacts, the HTML, then per-rule PASS/FAIL/NA report
 
-    # 4. Check document completeness against editorial rules (after step 3: two rules read the rendered HTML)
-    make quality       # drift check of all derived artifacts, then per-rule PASS/FAIL/NA report
-
-    # 5. Before a PR or a release: build everything from scratch, with every gate
+    # 4. Before a PR or a release: build everything from scratch, with every gate
     make release       # distclean, derive checks, html, quality, pdf, manifest, validate; lists changed deliverables
 
-    # 6. Verify nothing unintended changed
+    # 5. Verify nothing unintended changed
     make diff          # prose diff of HTML against VCS HEAD
     make diff-repro    # reproducible diff of PDF against VCS HEAD
 
-    # 7. Check VCS status, then commit
+    # 6. Check VCS status, then commit
     make status
 
 ## Build targets
@@ -135,7 +132,7 @@ To change an outline, change the schema or the fence's JSON path, then run `make
 
 | Target          | What it does                                                                               |
 |:----------------|:-------------------------------------------------------------------------------------------|
-| `make release`  | What you hand over (PR, release), from scratch: `distclean`, `check-derived` and `check-restatements`, `html`, `nide quality`, `pdf` (no viewer), `nide manifest`, `nide validate`; then lists the deliverables in `../share/` that changed. Never commits, pushes, or uploads |
+| `make release`  | What you hand over (PR, release), from scratch: `distclean`, `quality`, `pdf` (no viewer), `nide manifest`, `nide validate`; then lists the deliverables in `../share/` that changed. Never commits, pushes, or uploads |
 | `make render`   | The quick loop: html + pdf, no cleaning, no gates (the default `make` runs it, then `make status`) |
 | `make html`     | GFM+ and HTML (implies `make gfm-plus`)                                                    |
 | `make gfm-plus` | Assembles sources, renders GFM+ markdown and IR                                            |
@@ -145,7 +142,7 @@ To change an outline, change the schema or the fence's JSON path, then run `make
 
 | Target                | What it does                                                                                                    |
 |:----------------------|:----------------------------------------------------------------------------------------------------------------|
-| `make quality`        | `make check-derived` and `make check-restatements`, then `nide quality` — per-rule PASS/FAIL/NA report against `etc/rules/spec.rules.yaml`; run `make html` first (the HTML rules read `build/injected.html`) |
+| `make quality`        | `make check-derived` and `make check-restatements`, then `make html`, then `nide quality` — per-rule PASS/FAIL/NA report against `etc/rules/spec.rules.yaml` |
 | `make check-restatements` | Checks every prose MUST sentence that restates a schema constraint (values, required members, uniqueness, cardinality, formats) against the JSON schema |
 | `make validate`       | `nide validate` — checks the outputs in `../share/` against the manifest                                        |
 | `make diff`           | `nide diff --mode prose` on the HTML — readable word-level diff against VCS HEAD                                |
@@ -228,12 +225,9 @@ All mode names and modifier names accept unambiguous prefixes (`nide diff --mode
 
 Symptoms an editor may meet in `make quality`, what causes them, and the fix.
 
-**`DPS-HTML-WELLFORMED` or `DPS-HTML-ANCHORS` fails with "build/injected.html not found -- render the HTML".**
-No rendered HTML yet: a fresh clone, or `make clean` / `make distclean` since the last render.
-Run `make html`, then `make quality`. The rules fail rather than skip on purpose, so a check that never ran cannot pass.
-
-**The HTML rules report a problem you have already fixed in `src/`.**
-They read the HTML of the last render, not the sources. Run `make html` again before `make quality`.
+**`nide quality` run directly reports "build/injected.html not found -- render the HTML", or a problem already fixed in `src/`.**
+The rules read the last render, not the sources. Run `make html` first, or run `make quality`, which renders before
+it checks. The rules fail rather than skip on purpose, so a check that never ran cannot pass.
 
 **`DPS-HTML-ANCHORS` reports a duplicate id.**
 Two places define the same id, so a link to it jumps to whichever comes first. The message names both lines in
