@@ -30,7 +30,8 @@ The `set.tracking.id` and `source.id` fields provide identifiers for the record 
 Digests within a record, such as `source.id.hashes` and `provenance.source-digest`, are computed by the producer of the record.
 They allow a consumer to detect accidental change and to check consistency.
 They do not by themselves establish that the claims in the record are true.
-Absent a signature or other proof from a party independent of the producer, the contents of a record do not attest to its own claims.
+Absent a signature or other proof, the contents of a record do not attest to its own claims.
+Where a regulation or law requires the attestation of a party independent of the producer, such a signature or proof has to come from that party.
 
 ## URI Safety {#uri-safety}
 
