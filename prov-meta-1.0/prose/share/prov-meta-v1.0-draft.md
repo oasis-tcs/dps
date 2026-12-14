@@ -2332,6 +2332,12 @@ This specification does not prescribe an envelope; the `proof` member ([6.1.6 "M
 
 The `set.tracking.id` and `source.id` fields provide identifiers for the record and the described dataset respectively, but do not themselves provide integrity protection.
 
+Digests within a record, such as `source.id.hashes` and `provenance.source-digest`, are computed by the producer of the record.
+They allow a consumer to detect accidental change and to check consistency.
+They do not by themselves establish that the claims in the record are true.
+Absent a signature or other proof, the contents of a record do not attest to its own claims.
+Where a regulation or law requires the attestation of a party independent of the producer, such a signature or proof has to come from that party.
+
 ## 8.2 URI Safety<a id='uri-safety'></a>
 
 Several fields in this specification accept URI values, including `source.location`, `set.publisher.namespace`, `source.id.uris`, `set.acknowledgments[].urls`, and `set.references[].url`.
