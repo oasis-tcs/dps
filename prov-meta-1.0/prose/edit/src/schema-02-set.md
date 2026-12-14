@@ -110,11 +110,12 @@ Table: Type `NoteCategory` (Enumerated){#tab:note-category-enum}
 
 \columns=iiii,nnnnnnnnnnnnnnnnnnnnnn,tttttttttttttttttttttt,hhhhhh,dddddddddddddddddddddddddddddddddddddddddddddd
 
-| ID | Name     | Type              | \#   | Description                                             |
-|---:|:---------|:------------------|:-----|:--------------------------------------------------------|
-|  1 | summary  | String            | 1    | A short description of what this reference refers to.   |
-|  2 | url      | String /uri       | 1    | The URL of the referenced resource.                     |
-|  3 | category | ReferenceCategory | 0..1 | Whether this reference is external or self-referential. |
+| ID | Name     | Type              | \#   | Description                                                                                |
+|---:|:---------|:------------------|:-----|:-------------------------------------------------------------------------------------------|
+|  1 | summary  | String            | 1    | A short description of what this reference refers to.                                      |
+|  2 | url      | String /uri       | 1    | The URL of the referenced resource.                                                        |
+|  3 | category | ReferenceCategory | 0..1 | Whether this reference is external or self-referential.                                    |
+|  4 | digest   | RecordDigest      | 0..1 | A cryptographic digest of the metadata record that `url` references, computed at issuance. |
 
 Table: Type `Reference` (Record){#tab:reference-record}
 

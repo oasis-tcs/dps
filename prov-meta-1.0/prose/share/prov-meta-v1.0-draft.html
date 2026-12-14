@@ -914,7 +914,7 @@ cisco-sa-20190513-secureboot</code></pre>
 </ul>
 <p>The optional <code>legacy-version</code> member traces entries back to historic, DP-Core-unaware version strings.</p>
 <p><em>Example 1:</em><a id='member-set-tracking-revision-history-eg-1'></a><a id='sec-6-1-2-5-4-eg-1'></a><a id='example-9'></a></p>
-<div class="sourceCode" id="cb27"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="ot">[</span></span>
+<div class="sourceCode" id="cb27" data-twin="data-model-02-member-set_member-set-tracking-revision-history_example-1.json"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="ot">[</span></span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">{</span></span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;date&quot;</span><span class="fu">:</span> <span class="st">&quot;2000-01-01T01:01:01Z&quot;</span><span class="fu">,</span></span>
 <span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;number&quot;</span><span class="fu">:</span> <span class="st">&quot;1&quot;</span><span class="fu">,</span></span>
@@ -973,7 +973,7 @@ not change <code>source.data-version</code>, so the two values can differ (see t
 <span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a><span class="co">    # ...</span></span>
 <span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a><span class="co">  # ...</span></span></code></pre></div>
 <p><em>Example 1:</em><a id='member-set-tracking-aliases-eg-1'></a><a id='sec-6-1-2-5-7-eg-1'></a><a id='example-11'></a></p>
-<div class="sourceCode" id="cb32"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="ot">[</span><span class="st">&quot;0bacba95-ceb9-4fae-bf07-d5683a9481c1&quot;</span><span class="ot">]</span></span></code></pre></div>
+<div class="sourceCode" id="cb32" data-twin="data-model-02-member-set_member-set-tracking-aliases_example-1.json"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="ot">[</span><span class="st">&quot;0bacba95-ceb9-4fae-bf07-d5683a9481c1&quot;</span><span class="ot">]</span></span></code></pre></div>
 <h5 id="member-set-tracking-generator">6.1.2.5.8 Member <code>set.tracking.generator</code> <a id='member-set-tracking-generator'></a></h5>
 <p>The <code>set.tracking.generator</code> member holds information about the engine that generated the metadata set. The required sub-member is <code>engine</code>. The optional sub-member <code>date</code> MAY also be present.</p>
 <div class="sourceCode" id="cb33" data-json-path="$..set.properties.tracking.properties.generator"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">DataProvenance</span><span class="kw">:</span></span>
@@ -995,7 +995,7 @@ not change <code>source.data-version</code>, so the two values can differ (see t
 <li><code>date</code>: The date-time at which the metadata set was generated. MUST conform to [RFC 3339] when present.</li>
 </ul>
 <p><em>Example 1:</em><a id='member-set-tracking-generator-eg-1'></a><a id='sec-6-1-2-5-8-eg-1'></a><a id='example-12'></a></p>
-<div class="sourceCode" id="cb34"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<div class="sourceCode" id="cb34" data-twin="data-model-02-member-set_member-set-tracking-generator_example-1.json"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
 <span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;engine&quot;</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;DPCoreX&quot;</span><span class="fu">,</span> <span class="dt">&quot;version&quot;</span><span class="fu">:</span> <span class="st">&quot;1.0.0&quot;</span><span class="fu">},</span></span>
 <span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;date&quot;</span><span class="fu">:</span> <span class="st">&quot;2025-01-15T10:00:00Z&quot;</span></span>
 <span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
@@ -1037,7 +1037,7 @@ fr</code></pre>
 <span id="cb38-12"><a href="#cb38-12" aria-hidden="true" tabindex="-1"></a><span class="co">    # ...</span></span>
 <span id="cb38-13"><a href="#cb38-13" aria-hidden="true" tabindex="-1"></a><span class="co">  # ...</span></span></code></pre></div>
 <p><em>Example 1:</em><a id='member-set-acknowledgments-eg-1'></a><a id='sec-6-1-2-8-eg-1'></a><a id='example-14'></a></p>
-<div class="sourceCode" id="cb39"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="ot">[</span></span>
+<div class="sourceCode" id="cb39" data-twin="data-model-02-member-set_member-set-acknowledgments_example-1.json"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="ot">[</span></span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">{</span></span>
 <span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;names&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;A. Big Data&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
 <span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;organization&quot;</span><span class="fu">:</span> <span class="st">&quot;ETH Zurich&quot;</span><span class="fu">,</span></span>
@@ -1065,7 +1065,8 @@ fr</code></pre>
 <li><code>title</code>: A concise description of what is contained in the text of the note.</li>
 </ul>
 <h4 id="member-set-references">6.1.2.10 Member <code>set.references</code> <a id='member-set-references'></a></h4>
-<p>The <code>set.references</code> member contains a list of references associated with this metadata set. Each reference MUST have a <code>summary</code> and a <code>url</code>. The optional member <code>category</code> MAY also be present. The <code>category</code> value MUST be one of: <code>external</code>, <code>self</code>.</p>
+<p>The <code>set.references</code> member contains a list of references associated with this metadata set. Each reference MUST have a <code>summary</code> and a <code>url</code>. The optional members <code>category</code> and <code>digest</code> MAY also be present. The <code>category</code> value MUST be one of: <code>external</code>,
+<code>self</code>.</p>
 <div class="sourceCode" id="cb41" data-json-path="$..set.properties.references[&#39;$ref&#39;]"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">DataProvenance</span><span class="kw">:</span></span>
 <span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="co">  # ...</span></span>
 <span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">set</span><span class="kw">:</span></span>
@@ -1073,13 +1074,17 @@ fr</code></pre>
 <span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">references</span><span class="kw">:</span><span class="co">  # optional</span></span>
 <span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">summary</span><span class="kw">:</span><span class="at"> String</span></span>
 <span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">url</span><span class="kw">:</span><span class="at"> String.URI</span></span>
-<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">category</span><span class="kw">:</span><span class="at"> String.Enum</span><span class="co">  # optional</span></span>
-<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a><span class="co">  # ...</span></span></code></pre></div>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">category</span><span class="kw">:</span><span class="at"> String.Enum</span><span class="co">             # optional</span></span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">digest</span><span class="kw">:</span><span class="at"> $defs.record-digest-type</span><span class="co">  # optional</span></span>
+<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a><span class="co">  # ...</span></span></code></pre></div>
 <ul>
 <li><code>summary</code>: A short description of what this reference refers to.</li>
 <li><code>url</code>: The URL of the referenced resource.</li>
 <li><code>category</code>: Whether this reference is external or self-referential (default: <code>external</code>).</li>
+<li><code>digest</code>: A cryptographic digest of the metadata record that <code>url</code> references, computed at issuance.</li>
 </ul>
+<p>A <code>digest</code> is only meaningful when <code>url</code> references a metadata record. It is computed as for <code>provenance.source-digest</code> (section <a href="#member-provenance-source-digest">6.1.4.10 “Member <code>provenance.source-digest</code>”</a>) and binds the reference to the record as issued, for example to the record
+of an authorized action from which the dataset results.</p>
 <h3 id="member-source">6.1.3 Member <code>source</code> <a id='member-source'></a></h3>
 <p>The <code>source</code> member characterizes the content and source of the dataset. All six of its members are required.</p>
 <div class="sourceCode" id="cb42" data-json-path="$[&#39;$defs&#39;][&#39;source-type&#39;].properties"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">DataProvenance</span><span class="kw">:</span></span>
@@ -1110,7 +1115,7 @@ fr</code></pre>
 <li><code>scope</code>: Points out any limitations of the dataset.</li>
 </ul>
 <p><em>Example 1:</em><a id='member-source-about-eg-1'></a><a id='sec-6-1-3-1-eg-1'></a><a id='example-15'></a></p>
-<div class="sourceCode" id="cb44"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<div class="sourceCode" id="cb44" data-twin="data-model-03-member-source_member-source-about_example-1.json"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
 <span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;content&quot;</span><span class="fu">:</span> <span class="st">&quot;We found these numbers on the parking lot.&quot;</span><span class="fu">,</span></span>
 <span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;purpose&quot;</span><span class="fu">:</span> <span class="st">&quot;Use only for learning regression modeling. Not for production use.&quot;</span><span class="fu">,</span></span>
 <span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;scope&quot;</span><span class="fu">:</span> <span class="st">&quot;We did not verify anything. Use at your own risk.&quot;</span></span>
@@ -1157,11 +1162,11 @@ fr</code></pre>
 </ul>
 <p><code>source.id</code> identifies the dataset itself. It is distinct from <code>set.tracking.id</code>, which identifies this metadata record.</p>
 <p><em>Example 1:</em><a id='member-source-id-eg-1'></a><a id='sec-6-1-3-2-eg-1'></a><a id='example-16'></a></p>
-<div class="sourceCode" id="cb46"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<div class="sourceCode" id="cb46" data-twin="data-model-03-member-source_member-source-id_example-1.json"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
 <span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;uuids&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;e5471657-9ede-4335-843b-c1376ef29bfa&quot;</span><span class="ot">]</span></span>
 <span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
 <p><em>Example 2:</em><a id='member-source-id-eg-2'></a><a id='sec-6-1-3-2-eg-2'></a><a id='example-17'></a></p>
-<div class="sourceCode" id="cb47"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<div class="sourceCode" id="cb47" data-twin="data-model-03-member-source_member-source-id_example-2.json"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
 <span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;hashes&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
 <span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
 <span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;tree-hashes&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fu">{</span><span class="dt">&quot;algorithm&quot;</span><span class="fu">:</span> <span class="st">&quot;sha256&quot;</span><span class="fu">,</span> <span class="dt">&quot;value&quot;</span><span class="fu">:</span> <span class="st">&quot;af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262&quot;</span><span class="fu">}</span><span class="ot">]</span><span class="fu">,</span></span>
@@ -1183,7 +1188,7 @@ fr</code></pre>
 <span id="cb48-9"><a href="#cb48-9" aria-hidden="true" tabindex="-1"></a><span class="co">    # ...</span></span>
 <span id="cb48-10"><a href="#cb48-10" aria-hidden="true" tabindex="-1"></a><span class="co">  # ...</span></span></code></pre></div>
 <p><em>Example 1:</em><a id='member-source-issuer-eg-1'></a><a id='sec-6-1-3-3-eg-1'></a><a id='example-18'></a></p>
-<div class="sourceCode" id="cb49"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="ot">[</span></span>
+<div class="sourceCode" id="cb49" data-twin="data-model-03-member-source_member-source-issuer_example-1.json"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="ot">[</span></span>
 <span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">{</span></span>
 <span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;legal-name&quot;</span><span class="fu">:</span> <span class="st">&quot;Sampling Ltd.&quot;</span><span class="fu">,</span></span>
 <span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://example.com/smplng/about&quot;</span></span>
@@ -1230,13 +1235,13 @@ fr</code></pre>
 <span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">origin-geography</span><span class="kw">:</span><span class="at"> $defs.geographic-regions-type</span></span>
 <span id="cb54-5"><a href="#cb54-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">date</span><span class="kw">:</span><span class="at"> String.Date</span></span>
 <span id="cb54-6"><a href="#cb54-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">generation-method</span><span class="kw">:</span><span class="at"> Sequence</span></span>
-<span id="cb54-7"><a href="#cb54-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">source</span><span class="kw">:</span><span class="at"> String.URI</span><span class="co">                     # optional</span></span>
-<span id="cb54-8"><a href="#cb54-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">origin</span><span class="kw">:</span><span class="at"> $defs.orga-type</span><span class="co">                # optional</span></span>
-<span id="cb54-9"><a href="#cb54-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">previous-date</span><span class="kw">:</span><span class="at"> String.Date</span><span class="co">             # optional</span></span>
-<span id="cb54-10"><a href="#cb54-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">generation-period</span><span class="kw">:</span><span class="at"> Mapping</span><span class="co">             # optional</span></span>
-<span id="cb54-11"><a href="#cb54-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">format</span><span class="kw">:</span><span class="at"> Sequence</span><span class="co">                       # optional</span></span>
-<span id="cb54-12"><a href="#cb54-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">sub-provenance</span><span class="kw">:</span><span class="at"> $defs.provenance-type</span><span class="co">  # optional</span></span>
-<span id="cb54-13"><a href="#cb54-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">source-digest</span><span class="kw">:</span><span class="at"> Mapping</span><span class="co">                 # optional</span></span>
+<span id="cb54-7"><a href="#cb54-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">source</span><span class="kw">:</span><span class="at"> String.URI</span><span class="co">                       # optional</span></span>
+<span id="cb54-8"><a href="#cb54-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">origin</span><span class="kw">:</span><span class="at"> $defs.orga-type</span><span class="co">                  # optional</span></span>
+<span id="cb54-9"><a href="#cb54-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">previous-date</span><span class="kw">:</span><span class="at"> String.Date</span><span class="co">               # optional</span></span>
+<span id="cb54-10"><a href="#cb54-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">generation-period</span><span class="kw">:</span><span class="at"> Mapping</span><span class="co">               # optional</span></span>
+<span id="cb54-11"><a href="#cb54-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">format</span><span class="kw">:</span><span class="at"> Sequence</span><span class="co">                         # optional</span></span>
+<span id="cb54-12"><a href="#cb54-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">sub-provenance</span><span class="kw">:</span><span class="at"> $defs.provenance-type</span><span class="co">    # optional</span></span>
+<span id="cb54-13"><a href="#cb54-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">source-digest</span><span class="kw">:</span><span class="at"> $defs.record-digest-type</span><span class="co">  # optional</span></span>
 <span id="cb54-14"><a href="#cb54-14" aria-hidden="true" tabindex="-1"></a><span class="co">  # ...</span></span></code></pre></div>
 <p>The required members of <code>provenance</code> are described in subsections 7.1.4.1–7.1.4.3; optional members in 7.1.4.4–7.1.4.9.</p>
 <h4 id="member-provenance-origin-geography">6.1.4.1 Member <code>provenance.origin-geography</code> <a id='member-provenance-origin-geography'></a></h4>
@@ -1251,7 +1256,7 @@ fr</code></pre>
 <span id="cb55-7"><a href="#cb55-7" aria-hidden="true" tabindex="-1"></a><span class="co">    # ...</span></span>
 <span id="cb55-8"><a href="#cb55-8" aria-hidden="true" tabindex="-1"></a><span class="co">  # ...</span></span></code></pre></div>
 <p><em>Example 1:</em><a id='member-provenance-origin-geography-eg-1'></a><a id='sec-6-1-4-1-eg-1'></a><a id='example-20'></a></p>
-<div class="sourceCode" id="cb56"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="ot">[</span></span>
+<div class="sourceCode" id="cb56" data-twin="data-model-04-member-provenance_member-provenance-origin-geography_example-1.json"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="ot">[</span></span>
 <span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">{</span><span class="dt">&quot;country&quot;</span><span class="fu">:</span> <span class="st">&quot;US&quot;</span><span class="fu">}</span><span class="ot">,</span></span>
 <span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">{</span><span class="dt">&quot;country&quot;</span><span class="fu">:</span> <span class="st">&quot;DE&quot;</span><span class="fu">,</span> <span class="dt">&quot;state&quot;</span><span class="fu">:</span> <span class="st">&quot;Bavaria&quot;</span><span class="fu">}</span></span>
 <span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a><span class="ot">]</span></span></code></pre></div>
@@ -1281,7 +1286,7 @@ fr</code></pre>
 <span id="cb59-9"><a href="#cb59-9" aria-hidden="true" tabindex="-1"></a><span class="co">    # ...</span></span>
 <span id="cb59-10"><a href="#cb59-10" aria-hidden="true" tabindex="-1"></a><span class="co">  # ...</span></span></code></pre></div>
 <p><em>Example 1:</em><a id='member-provenance-generation-method-eg-1'></a><a id='sec-6-1-4-3-eg-1'></a><a id='example-22'></a></p>
-<div class="sourceCode" id="cb60"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="ot">[</span></span>
+<div class="sourceCode" id="cb60" data-twin="data-model-04-member-provenance_member-provenance-generation-method_example-1.json"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="ot">[</span></span>
 <span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">{</span><span class="dt">&quot;code&quot;</span><span class="fu">:</span> <span class="st">&quot;web-scraping-crawling&quot;</span><span class="fu">}</span><span class="ot">,</span></span>
 <span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">{</span><span class="dt">&quot;code&quot;</span><span class="fu">:</span> <span class="st">&quot;primary-user-source&quot;</span><span class="fu">,</span> <span class="dt">&quot;long-description&quot;</span><span class="fu">:</span> <span class="st">&quot;Direct survey responses from participants.&quot;</span><span class="fu">}</span></span>
 <span id="cb60-4"><a href="#cb60-4" aria-hidden="true" tabindex="-1"></a><span class="ot">]</span></span></code></pre></div>
@@ -1310,7 +1315,7 @@ fr</code></pre>
 <span id="cb63-9"><a href="#cb63-9" aria-hidden="true" tabindex="-1"></a><span class="co">    # ...</span></span>
 <span id="cb63-10"><a href="#cb63-10" aria-hidden="true" tabindex="-1"></a><span class="co">  # ...</span></span></code></pre></div>
 <p><em>Example 1:</em><a id='member-provenance-origin-eg-1'></a><a id='sec-6-1-4-5-eg-1'></a><a id='example-24'></a></p>
-<div class="sourceCode" id="cb64"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="ot">[</span><span class="fu">{</span><span class="dt">&quot;legal-name&quot;</span><span class="fu">:</span> <span class="st">&quot;Original Data Collector Inc.&quot;</span><span class="fu">}</span><span class="ot">]</span></span></code></pre></div>
+<div class="sourceCode" id="cb64" data-twin="data-model-04-member-provenance_member-provenance-origin_example-1.json"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="ot">[</span><span class="fu">{</span><span class="dt">&quot;legal-name&quot;</span><span class="fu">:</span> <span class="st">&quot;Original Data Collector Inc.&quot;</span><span class="fu">}</span><span class="ot">]</span></span></code></pre></div>
 <h4 id="member-provenance-previous-date">6.1.4.6 Member <code>provenance.previous-date</code> <a id='member-provenance-previous-date'></a></h4>
 <p>The <code>provenance.previous-date</code> member provides the release date of the previous version of the dataset, to track changes and updates over time.</p>
 <div class="sourceCode" id="cb65" data-json-path="$[&#39;$defs&#39;][&#39;provenance-type&#39;].properties[&#39;previous-date&#39;].format"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a><span class="fu">DataProvenance</span><span class="kw">:</span></span>
@@ -1335,7 +1340,7 @@ fr</code></pre>
 <span id="cb67-8"><a href="#cb67-8" aria-hidden="true" tabindex="-1"></a><span class="co">    # ...</span></span>
 <span id="cb67-9"><a href="#cb67-9" aria-hidden="true" tabindex="-1"></a><span class="co">  # ...</span></span></code></pre></div>
 <p><em>Example 1:</em><a id='member-provenance-generation-period-eg-1'></a><a id='sec-6-1-4-7-eg-1'></a><a id='example-26'></a></p>
-<div class="sourceCode" id="cb68"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<div class="sourceCode" id="cb68" data-twin="data-model-04-member-provenance_member-provenance-generation-period_example-1.json"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
 <span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;start&quot;</span><span class="fu">:</span> <span class="st">&quot;1998-01-01T00:00:00Z&quot;</span><span class="fu">,</span></span>
 <span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;end&quot;</span><span class="fu">:</span> <span class="st">&quot;1999-12-31T23:59:59Z&quot;</span></span>
 <span id="cb68-4"><a href="#cb68-4" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
@@ -1350,7 +1355,7 @@ fr</code></pre>
 <span id="cb69-7"><a href="#cb69-7" aria-hidden="true" tabindex="-1"></a><span class="co">    # ...</span></span>
 <span id="cb69-8"><a href="#cb69-8" aria-hidden="true" tabindex="-1"></a><span class="co">  # ...</span></span></code></pre></div>
 <p><em>Example 1:</em><a id='member-provenance-format-eg-1'></a><a id='sec-6-1-4-8-eg-1'></a><a id='example-27'></a></p>
-<div class="sourceCode" id="cb70"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="ot">[</span><span class="st">&quot;text/csv&quot;</span><span class="ot">,</span> <span class="st">&quot;application/json&quot;</span><span class="ot">]</span></span></code></pre></div>
+<div class="sourceCode" id="cb70" data-twin="data-model-04-member-provenance_member-provenance-format_example-1.json"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="ot">[</span><span class="st">&quot;text/csv&quot;</span><span class="ot">,</span> <span class="st">&quot;application/json&quot;</span><span class="ot">]</span></span></code></pre></div>
 <h4 id="member-provenance-sub-provenance">6.1.4.9 Member <code>provenance.sub-provenance</code> <a id='member-provenance-sub-provenance'></a></h4>
 <p>The <code>provenance.sub-provenance</code> member holds provenance information for a component of the current dataset, enabling a recursive provenance tree. Its structure is identical to the enclosing <code>provenance</code> member.</p>
 <div class="sourceCode" id="cb71" data-json-path="$[&#39;$defs&#39;][&#39;provenance-type&#39;].properties[&#39;sub-provenance&#39;][&#39;$ref&#39;]"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="fu">DataProvenance</span><span class="kw">:</span></span>
@@ -1370,14 +1375,13 @@ fr</code></pre>
 <span id="cb71-15"><a href="#cb71-15" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">end</span><span class="kw">:</span><span class="at"> String.DateTime</span><span class="co">    # optional</span></span>
 <span id="cb71-16"><a href="#cb71-16" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">format</span><span class="kw">:</span><span class="co">  # optional</span></span>
 <span id="cb71-17"><a href="#cb71-17" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="kw">-</span><span class="at"> String.Enum</span></span>
-<span id="cb71-18"><a href="#cb71-18" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">sub-provenance</span><span class="kw">:</span><span class="at"> $defs.provenance-type</span><span class="co">  # optional</span></span>
-<span id="cb71-19"><a href="#cb71-19" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">source-digest</span><span class="kw">:</span><span class="co">  # optional</span></span>
-<span id="cb71-20"><a href="#cb71-20" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">algorithm</span><span class="kw">:</span><span class="at"> String</span></span>
-<span id="cb71-21"><a href="#cb71-21" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">value</span><span class="kw">:</span><span class="at"> String.Pattern</span></span>
-<span id="cb71-22"><a href="#cb71-22" aria-hidden="true" tabindex="-1"></a><span class="co">    # ...</span></span>
-<span id="cb71-23"><a href="#cb71-23" aria-hidden="true" tabindex="-1"></a><span class="co">  # ...</span></span></code></pre></div>
+<span id="cb71-18"><a href="#cb71-18" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">sub-provenance</span><span class="kw">:</span><span class="at"> $defs.provenance-type</span><span class="co">    # optional</span></span>
+<span id="cb71-19"><a href="#cb71-19" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">source-digest</span><span class="kw">:</span><span class="at"> $defs.record-digest-type</span><span class="co">  # optional</span></span>
+<span id="cb71-20"><a href="#cb71-20" aria-hidden="true" tabindex="-1"></a><span class="co">    # ...</span></span>
+<span id="cb71-21"><a href="#cb71-21" aria-hidden="true" tabindex="-1"></a><span class="co">  # ...</span></span></code></pre></div>
 <h4 id="member-provenance-source-digest">6.1.4.10 Member <code>provenance.source-digest</code> <a id='member-provenance-source-digest'></a></h4>
-<p>The <code>provenance.source-digest</code> member records a cryptographic digest of the metadata record that <code>provenance.source</code> references, computed when the current record is issued. It lets a consumer who retrieves the referenced record check that it is the record the current one was issued against.</p>
+<p>The <code>provenance.source-digest</code> member records a cryptographic digest of the metadata record that <code>provenance.source</code> references, computed when the current record is issued. It lets a consumer who retrieves the referenced record check that it is the record the current one was issued against. If
+<code>provenance.source-digest</code> is present, <code>provenance.source</code> MUST be present.</p>
 <div class="sourceCode" id="cb72" data-json-path="$[&#39;$defs&#39;][&#39;provenance-type&#39;].properties[&#39;source-digest&#39;]"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a><span class="fu">DataProvenance</span><span class="kw">:</span></span>
 <span id="cb72-2"><a href="#cb72-2" aria-hidden="true" tabindex="-1"></a><span class="co">  # ...</span></span>
 <span id="cb72-3"><a href="#cb72-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">provenance</span><span class="kw">:</span></span>
@@ -1386,7 +1390,10 @@ fr</code></pre>
 <span id="cb72-6"><a href="#cb72-6" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">algorithm</span><span class="kw">:</span><span class="at"> String</span></span>
 <span id="cb72-7"><a href="#cb72-7" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">value</span><span class="kw">:</span><span class="at"> String.Pattern</span></span>
 <span id="cb72-8"><a href="#cb72-8" aria-hidden="true" tabindex="-1"></a><span class="co">  # ...</span></span></code></pre></div>
-<p>The value MUST contain the members <code>algorithm</code> and <code>value</code>. The <code>algorithm</code> member names the digest algorithm, for example <code>sha256</code>, and MUST be a non-empty string. The <code>value</code> member MUST be the hex-encoded digest value with at least 32 hexadecimal digits.</p>
+<p>The value MUST contain the members <code>algorithm</code> and <code>value</code>. The <code>algorithm</code> member names the digest algorithm, for example <code>sha256</code>, and MUST be a non-empty string. The <code>value</code> member MUST be the hex-encoded digest value with at least 32 hexadecimal digits. The <code>value</code> member
+MUST be the full, untruncated output of the algorithm.</p>
+<p>The digest MUST be computed over the referenced metadata record in the canonical form of the JSON Canonicalization Scheme [<a href="#RFC8785">RFC8785</a>], encoded in UTF-8, without any compression or signing envelope applied. A consumer who retrieves the record in any serialization or envelope can thus recompute the digest and compare
+it.</p>
 <p><em>Example 1:</em><a id='member-provenance-source-digest-eg-1'></a><a id='sec-6-1-4-10-eg-1'></a><a id='example-28'></a></p>
 <pre><code>{
   &quot;algorithm&quot;: &quot;sha256&quot;,
@@ -1424,7 +1431,7 @@ fr</code></pre>
 <span id="cb75-8"><a href="#cb75-8" aria-hidden="true" tabindex="-1"></a><span class="co">    # ...</span></span>
 <span id="cb75-9"><a href="#cb75-9" aria-hidden="true" tabindex="-1"></a><span class="co">  # ...</span></span></code></pre></div>
 <p><em>Example 1:</em><a id='member-use-intended-purpose-eg-1'></a><a id='sec-6-1-5-1-eg-1'></a><a id='example-29'></a></p>
-<div class="sourceCode" id="cb76"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a><span class="ot">[</span></span>
+<div class="sourceCode" id="cb76" data-twin="data-model-05-member-use_member-use-intended-purpose_example-1.json"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a><span class="ot">[</span></span>
 <span id="cb76-2"><a href="#cb76-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">{</span></span>
 <span id="cb76-3"><a href="#cb76-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;code&quot;</span><span class="fu">:</span> <span class="st">&quot;research&quot;</span><span class="fu">,</span></span>
 <span id="cb76-4"><a href="#cb76-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;long-description&quot;</span><span class="fu">:</span> <span class="st">&quot;Use only for learning regression modeling. Not for production use.&quot;</span></span>
@@ -1444,7 +1451,7 @@ and an <code>evaluated</code> boolean. The optional <code>tool</code> member MAY
 <span id="cb77-9"><a href="#cb77-9" aria-hidden="true" tabindex="-1"></a><span class="co">    # ...</span></span>
 <span id="cb77-10"><a href="#cb77-10" aria-hidden="true" tabindex="-1"></a><span class="co">  # ...</span></span></code></pre></div>
 <p><em>Example 1:</em><a id='member-use-classification-eg-1'></a><a id='sec-6-1-5-2-eg-1'></a><a id='example-30'></a></p>
-<div class="sourceCode" id="cb78"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a><span class="ot">[</span></span>
+<div class="sourceCode" id="cb78" data-twin="data-model-05-member-use_member-use-classification_example-1.json"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a><span class="ot">[</span></span>
 <span id="cb78-2"><a href="#cb78-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">{</span><span class="dt">&quot;regulation&quot;</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">&quot;code&quot;</span><span class="fu">:</span> <span class="st">&quot;phi&quot;</span><span class="fu">},</span> <span class="dt">&quot;evaluated&quot;</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">}</span><span class="ot">,</span></span>
 <span id="cb78-3"><a href="#cb78-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">{</span><span class="dt">&quot;regulation&quot;</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">&quot;code&quot;</span><span class="fu">:</span> <span class="st">&quot;pii&quot;</span><span class="fu">},</span> <span class="dt">&quot;evaluated&quot;</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">}</span></span>
 <span id="cb78-4"><a href="#cb78-4" aria-hidden="true" tabindex="-1"></a><span class="ot">]</span></span></code></pre></div>
@@ -1459,7 +1466,7 @@ and an <code>evaluated</code> boolean. The optional <code>tool</code> member MAY
 <span id="cb79-7"><a href="#cb79-7" aria-hidden="true" tabindex="-1"></a><span class="co">    # ...</span></span>
 <span id="cb79-8"><a href="#cb79-8" aria-hidden="true" tabindex="-1"></a><span class="co">  # ...</span></span></code></pre></div>
 <p><em>Example 1:</em><a id='member-use-consents-eg-1'></a><a id='sec-6-1-5-3-eg-1'></a><a id='example-31'></a></p>
-<div class="sourceCode" id="cb80"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a><span class="ot">[</span><span class="st">&quot;https://example.com/consent-policy-2024&quot;</span><span class="ot">]</span></span></code></pre></div>
+<div class="sourceCode" id="cb80" data-twin="data-model-05-member-use_member-use-consents_example-1.json"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a><span class="ot">[</span><span class="st">&quot;https://example.com/consent-policy-2024&quot;</span><span class="ot">]</span></span></code></pre></div>
 <h4 id="member-use-data-risk-reducing">6.1.5.4 Member <code>use.data-risk-reducing</code> <a id='member-use-data-risk-reducing'></a></h4>
 <p>The <code>use.data-risk-reducing</code> member indicates the techniques used to reduce known data risk. The value is a sequence of objects. Each item MUST contain <code>tool-used</code>. The optional members <code>tool-category</code>, <code>technology</code>, <code>parameters</code>, and <code>results</code> MAY also be present. All
 entries MUST be unique.</p>
@@ -1479,7 +1486,7 @@ entries MUST be unique.</p>
 <span id="cb81-14"><a href="#cb81-14" aria-hidden="true" tabindex="-1"></a><span class="co">    # ...</span></span>
 <span id="cb81-15"><a href="#cb81-15" aria-hidden="true" tabindex="-1"></a><span class="co">  # ...</span></span></code></pre></div>
 <p><em>Example 1:</em><a id='member-use-data-risk-reducing-eg-1'></a><a id='sec-6-1-5-4-eg-1'></a><a id='example-32'></a></p>
-<div class="sourceCode" id="cb82"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a><span class="ot">[</span></span>
+<div class="sourceCode" id="cb82" data-twin="data-model-05-member-use_member-use-data-risk-reducing_example-1.json"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a><span class="ot">[</span></span>
 <span id="cb82-2"><a href="#cb82-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">{</span></span>
 <span id="cb82-3"><a href="#cb82-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;tool-used&quot;</span><span class="fu">:</span> <span class="st">&quot;DataMaskPro&quot;</span><span class="fu">,</span></span>
 <span id="cb82-4"><a href="#cb82-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;technology&quot;</span><span class="fu">:</span> <span class="st">&quot;data-masking&quot;</span><span class="fu">,</span></span>
@@ -1499,7 +1506,7 @@ entries MUST be unique.</p>
 <span id="cb83-8"><a href="#cb83-8" aria-hidden="true" tabindex="-1"></a><span class="co">    # ...</span></span>
 <span id="cb83-9"><a href="#cb83-9" aria-hidden="true" tabindex="-1"></a><span class="co">  # ...</span></span></code></pre></div>
 <p><em>Example 1:</em><a id='member-use-processing-included-eg-1'></a><a id='sec-6-1-5-5-eg-1'></a><a id='example-33'></a></p>
-<div class="sourceCode" id="cb84"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb84-1"><a href="#cb84-1" aria-hidden="true" tabindex="-1"></a><span class="ot">[</span><span class="fu">{</span><span class="dt">&quot;country&quot;</span><span class="fu">:</span> <span class="st">&quot;DE&quot;</span><span class="fu">}</span><span class="ot">,</span> <span class="fu">{</span><span class="dt">&quot;country&quot;</span><span class="fu">:</span> <span class="st">&quot;FR&quot;</span><span class="fu">}</span><span class="ot">]</span></span></code></pre></div>
+<div class="sourceCode" id="cb84" data-twin="data-model-05-member-use_member-use-processing-included_example-1.json"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb84-1"><a href="#cb84-1" aria-hidden="true" tabindex="-1"></a><span class="ot">[</span><span class="fu">{</span><span class="dt">&quot;country&quot;</span><span class="fu">:</span> <span class="st">&quot;DE&quot;</span><span class="fu">}</span><span class="ot">,</span> <span class="fu">{</span><span class="dt">&quot;country&quot;</span><span class="fu">:</span> <span class="st">&quot;FR&quot;</span><span class="fu">}</span><span class="ot">]</span></span></code></pre></div>
 <h4 id="member-use-processing-excluded">6.1.5.6 Member <code>use.processing-excluded</code> <a id='member-use-processing-excluded'></a></h4>
 <p>The <code>use.processing-excluded</code> member defines the geographical boundaries within which the data MUST NOT be processed. The value is a sequence of geographic region objects following the same structure as <code>provenance.origin-geography</code>.</p>
 <div class="sourceCode" id="cb85" data-json-path="$[&#39;$defs&#39;][&#39;use-type&#39;].properties[&#39;processing-excluded&#39;][&#39;$ref&#39;]"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb85-1"><a href="#cb85-1" aria-hidden="true" tabindex="-1"></a><span class="fu">DataProvenance</span><span class="kw">:</span></span>
@@ -1545,7 +1552,7 @@ unique.</p>
 <span id="cb88-7"><a href="#cb88-7" aria-hidden="true" tabindex="-1"></a><span class="co">    # ...</span></span>
 <span id="cb88-8"><a href="#cb88-8" aria-hidden="true" tabindex="-1"></a><span class="co">  # ...</span></span></code></pre></div>
 <p><em>Example 1:</em><a id='member-use-license-eg-1'></a><a id='sec-6-1-5-9-eg-1'></a><a id='example-34'></a></p>
-<div class="sourceCode" id="cb89"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb89-1"><a href="#cb89-1" aria-hidden="true" tabindex="-1"></a><span class="ot">[</span><span class="st">&quot;https://creativecommons.org/licenses/by/4.0/&quot;</span><span class="ot">]</span></span></code></pre></div>
+<div class="sourceCode" id="cb89" data-twin="data-model-05-member-use_member-use-license_example-1.json"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb89-1"><a href="#cb89-1" aria-hidden="true" tabindex="-1"></a><span class="ot">[</span><span class="st">&quot;https://creativecommons.org/licenses/by/4.0/&quot;</span><span class="ot">]</span></span></code></pre></div>
 <h4 id="member-use-copyright">6.1.5.10 Member <code>use.copyright</code> <a id='member-use-copyright'></a></h4>
 <p>The <code>use.copyright</code> member indicates whether the dataset contains proprietary information covered by a copyright, and the terms of that copyright. The value is a sequence of strings. The sequence MUST contain at least one entry and all entries MUST be unique.</p>
 <div class="sourceCode" id="cb90" data-json-path="$[&#39;$defs&#39;][&#39;use-type&#39;].properties.copyright"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb90-1"><a href="#cb90-1" aria-hidden="true" tabindex="-1"></a><span class="fu">DataProvenance</span><span class="kw">:</span></span>
@@ -1557,7 +1564,7 @@ unique.</p>
 <span id="cb90-7"><a href="#cb90-7" aria-hidden="true" tabindex="-1"></a><span class="co">    # ...</span></span>
 <span id="cb90-8"><a href="#cb90-8" aria-hidden="true" tabindex="-1"></a><span class="co">  # ...</span></span></code></pre></div>
 <p><em>Example 1:</em><a id='member-use-copyright-eg-1'></a><a id='sec-6-1-5-10-eg-1'></a><a id='example-35'></a></p>
-<div class="sourceCode" id="cb91"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb91-1"><a href="#cb91-1" aria-hidden="true" tabindex="-1"></a><span class="ot">[</span><span class="st">&quot;Copyright © 2024 Example Corp. All rights reserved.&quot;</span><span class="ot">]</span></span></code></pre></div>
+<div class="sourceCode" id="cb91" data-twin="data-model-05-member-use_member-use-copyright_example-1.json"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb91-1"><a href="#cb91-1" aria-hidden="true" tabindex="-1"></a><span class="ot">[</span><span class="st">&quot;Copyright © 2024 Example Corp. All rights reserved.&quot;</span><span class="ot">]</span></span></code></pre></div>
 <h4 id="member-use-patent">6.1.5.11 Member <code>use.patent</code> <a id='member-use-patent'></a></h4>
 <p>The <code>use.patent</code> member indicates whether the dataset contains proprietary information covered by a patent, and the patent number. The value is a sequence of strings. The sequence MUST contain at least one entry and all entries MUST be unique.</p>
 <div class="sourceCode" id="cb92" data-json-path="$[&#39;$defs&#39;][&#39;use-type&#39;].properties.patent"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb92-1"><a href="#cb92-1" aria-hidden="true" tabindex="-1"></a><span class="fu">DataProvenance</span><span class="kw">:</span></span>
@@ -1590,7 +1597,7 @@ href="#integrity-and-authenticity">8.1 “Integrity and Authenticity of Provenan
 <p>The Data Provenance Standards record metadata elements in three segmented categories: Source, Provenance, and Use.</p>
 <p><a href="#fig:metadata">Figure 1</a>, generated from the JSON schema like the tables, shows the root type with the type of each of its members.</p>
 <figure id="fig:metadata">
-<img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIKICJodHRwOi8vd3d3LnczLm9yZy9HcmFwaGljcy9TVkcvMS4xL0RURC9zdmcxMS5kdGQiPgo8IS0tIEdlbmVyYXRlZCBieSBncmFwaHZpeiB2ZXJzaW9uIDE2LjAuMCAoMjAyNjA4MTQuMTAxOCkKIC0tPgo8IS0tIFRpdGxlOiBtZXRhZGF0YSBQYWdlczogMSAtLT4KPHN2ZyB3aWR0aD0iODczcHQiIGhlaWdodD0iMzI3cHQiCiB2aWV3Qm94PSIwLjAwIDAuMDAgODczLjAwIDMyNy4wMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CjxnIGlkPSJncmFwaDAiIGNsYXNzPSJncmFwaCIgdHJhbnNmb3JtPSJzY2FsZSgxIDEpIHJvdGF0ZSgwKSB0cmFuc2xhdGUoNCAzMjIuNzUpIj4KPHRpdGxlPm1ldGFkYXRhPC90aXRsZT4KPHBvbHlnb24gZmlsbD0id2hpdGUiIHN0cm9rZT0ibm9uZSIgcG9pbnRzPSItNCw0IC00LC0zMjIuNzUgODY4Ljc1LC0zMjIuNzUgODY4Ljc1LDQgLTQsNCIvPgo8IS0tIERhdGFQcm92ZW5hbmNlIC0tPgo8ZyBpZD0ibm9kZTEiIGNsYXNzPSJub2RlIj4KPHRpdGxlPkRhdGFQcm92ZW5hbmNlPC90aXRsZT4KPHBvbHlnb24gZmlsbD0iI2RkZTZmMiIgc3Ryb2tlPSJub25lIiBwb2ludHM9IjM5My4zOCwtMjk1LjUgMzkzLjM4LC0zMTguNzUgNTMwLjYyLC0zMTguNzUgNTMwLjYyLC0yOTUuNSAzOTMuMzgsLTI5NS41Ii8+Cjxwb2x5Z29uIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHBvaW50cz0iMzkzLjM4LC0yOTUuNSAzOTMuMzgsLTMxOC43NSA1MzAuNjIsLTMxOC43NSA1MzAuNjIsLTI5NS41IDM5My4zOCwtMjk1LjUiLz4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSI0MjQuMTIiIHk9Ii0zMDQuMjUiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2Esc2Fucy1TZXJpZiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTAuMDAiPkRhdGFQcm92ZW5hbmNlPC90ZXh0Pgo8cG9seWdvbiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBwb2ludHM9IjM5My4zOCwtMjE2IDM5My4zOCwtMjk1LjUgNTMwLjYyLC0yOTUuNSA1MzAuNjIsLTIxNiAzOTMuMzgsLTIxNiIvPgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjM5OS4zOCIgeT0iLTI4MS4yNSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj4kc2NoZW1hIDogU3RyaW5nIC91cmkgWzFdPC90ZXh0Pgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjM5OS4zOCIgeT0iLTI3MCIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5zZXQgOiBTZXQgWzFdPC90ZXh0Pgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjM5OS4zOCIgeT0iLTI1OC43NSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5zb3VyY2UgOiBTb3VyY2UgWzFdPC90ZXh0Pgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjM5OS4zOCIgeT0iLTI0Ny41IiBmb250LWZhbWlseT0iSGVsdmV0aWNhLHNhbnMtU2VyaWYiIGZvbnQtc2l6ZT0iMTAuMDAiPnByb3ZlbmFuY2UgOiBQcm92ZW5hbmNlIFsxXTwvdGV4dD4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSIzOTkuMzgiIHk9Ii0yMzYuMjUiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2Esc2Fucy1TZXJpZiIgZm9udC1zaXplPSIxMC4wMCI+dXNlIDogVXNlIFsxXTwvdGV4dD4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSIzOTkuMzgiIHk9Ii0yMjUiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2Esc2Fucy1TZXJpZiIgZm9udC1zaXplPSIxMC4wMCI+cHJvb2YgOiBQcm9vZiBbMC4uMV08L3RleHQ+CjwvZz4KPCEtLSBTZXQgLS0+CjxnIGlkPSJub2RlMiIgY2xhc3M9Im5vZGUiPgo8dGl0bGU+U2V0PC90aXRsZT4KPHBvbHlnb24gZmlsbD0iI2RkZTZmMiIgc3Ryb2tlPSJub25lIiBwb2ludHM9IjAsLTEzNS43NSAwLC0xNTkgMTk4LC0xNTkgMTk4LC0xMzUuNzUgMCwtMTM1Ljc1Ii8+Cjxwb2x5Z29uIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHBvaW50cz0iMCwtMTM1Ljc1IDAsLTE1OSAxOTgsLTE1OSAxOTgsLTEzNS43NSAwLC0xMzUuNzUiLz4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSI5MS41IiB5PSItMTQ0LjUiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2Esc2Fucy1TZXJpZiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTAuMDAiPlNldDwvdGV4dD4KPHBvbHlnb24gZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgcG9pbnRzPSIwLC0xMS4yNSAwLC0xMzUuNzUgMTk4LC0xMzUuNzUgMTk4LC0xMS4yNSAwLC0xMS4yNSIvPgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjYiIHk9Ii0xMjEuNSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5jYXRlZ29yeSA6IFN0cmluZyBbMV08L3RleHQ+Cjx0ZXh0IHhtbDpzcGFjZT0icHJlc2VydmUiIHRleHQtYW5jaG9yPSJzdGFydCIgeD0iNiIgeT0iLTExMC4yNSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5zY2hlbWEmIzQ1O3ZlcnNpb24gOiBTdHJpbmcgWzFdPC90ZXh0Pgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjYiIHk9Ii05OSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5wdWJsaXNoZXIgOiBQdWJsaXNoZXIgWzFdPC90ZXh0Pgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjYiIHk9Ii04Ny43NSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5sYWJlbCA6IFN0cmluZyBbMV08L3RleHQ+Cjx0ZXh0IHhtbDpzcGFjZT0icHJlc2VydmUiIHRleHQtYW5jaG9yPSJzdGFydCIgeD0iNiIgeT0iLTc2LjUiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2Esc2Fucy1TZXJpZiIgZm9udC1zaXplPSIxMC4wMCI+dHJhY2tpbmcgOiBUcmFja2luZyBbMV08L3RleHQ+Cjx0ZXh0IHhtbDpzcGFjZT0icHJlc2VydmUiIHRleHQtYW5jaG9yPSJzdGFydCIgeD0iNiIgeT0iLTY1LjI1IiBmb250LWZhbWlseT0iSGVsdmV0aWNhLHNhbnMtU2VyaWYiIGZvbnQtc2l6ZT0iMTAuMDAiPmxhbmd1YWdlIDogTGFuZ3VhZ2UgWzAuLjFdPC90ZXh0Pgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjYiIHk9Ii01NCIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5zb3VyY2UmIzQ1O2xhbmd1YWdlIDogTGFuZ3VhZ2UgWzAuLjFdPC90ZXh0Pgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjYiIHk9Ii00Mi43NSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5hY2tub3dsZWRnbWVudHMgOiBBY2tub3dsZWRnbWVudCBbMC4uKl08L3RleHQ+Cjx0ZXh0IHhtbDpzcGFjZT0icHJlc2VydmUiIHRleHQtYW5jaG9yPSJzdGFydCIgeD0iNiIgeT0iLTMxLjUiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2Esc2Fucy1TZXJpZiIgZm9udC1zaXplPSIxMC4wMCI+bm90ZXMgOiBOb3RlIFswLi4qXTwvdGV4dD4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSI2IiB5PSItMjAuMjUiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2Esc2Fucy1TZXJpZiIgZm9udC1zaXplPSIxMC4wMCI+cmVmZXJlbmNlcyA6IFJlZmVyZW5jZSBbMC4uKl08L3RleHQ+CjwvZz4KPCEtLSBEYXRhUHJvdmVuYW5jZSYjNDU7Jmd0O1NldCAtLT4KPGcgaWQ9ImVkZ2UxIiBjbGFzcz0iZWRnZSI+Cjx0aXRsZT5EYXRhUHJvdmVuYW5jZSYjNDU7Jmd0O1NldDwvdGl0bGU+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIGQ9Ik0zODEuMDgsLTI0Mi44QzMyOS41MiwtMjI2LjEzIDI2Mi4yOCwtMjAxLjI1IDIwNywtMTcwLjI1IDIwMC43OCwtMTY2Ljc2IDE5NC41NCwtMTYyLjk0IDE4OC4zNiwtMTU4LjkiLz4KPHBvbHlnb24gZmlsbD0iYmxhY2siIHN0cm9rZT0iYmxhY2siIHBvaW50cz0iMzgxLjIxLC0yNDIuODQgMzg4LjE0LC0yNDAuODUgMzkyLjY0LC0yNDYuNDggMzg1LjcxLC0yNDguNDcgMzgxLjIxLC0yNDIuODQiLz4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgeD0iMjczLjQiIHk9Ii0xODkuNDUiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2Esc2Fucy1TZXJpZiIgZm9udC1zaXplPSI5LjAwIj4gc2V0IFsxXTwvdGV4dD4KPC9nPgo8IS0tIFNvdXJjZSAtLT4KPGcgaWQ9Im5vZGUzIiBjbGFzcz0ibm9kZSI+Cjx0aXRsZT5Tb3VyY2U8L3RpdGxlPgo8cG9seWdvbiBmaWxsPSIjZGRlNmYyIiBzdHJva2U9Im5vbmUiIHBvaW50cz0iMjE2LC0xMTMuMjUgMjE2LC0xMzYuNSAzNDIsLTEzNi41IDM0MiwtMTEzLjI1IDIxNiwtMTEzLjI1Ii8+Cjxwb2x5Z29uIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHBvaW50cz0iMjE2LC0xMTMuMjUgMjE2LC0xMzYuNSAzNDIsLTEzNi41IDM0MiwtMTEzLjI1IDIxNiwtMTEzLjI1Ii8+Cjx0ZXh0IHhtbDpzcGFjZT0icHJlc2VydmUiIHRleHQtYW5jaG9yPSJzdGFydCIgeD0iMjYyLjUiIHk9Ii0xMjIiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2Esc2Fucy1TZXJpZiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTAuMDAiPlNvdXJjZTwvdGV4dD4KPHBvbHlnb24gZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgcG9pbnRzPSIyMTYsLTMzLjc1IDIxNiwtMTEzLjI1IDM0MiwtMTEzLjI1IDM0MiwtMzMuNzUgMjE2LC0zMy43NSIvPgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjIyMiIgeT0iLTk5IiBmb250LWZhbWlseT0iSGVsdmV0aWNhLHNhbnMtU2VyaWYiIGZvbnQtc2l6ZT0iMTAuMDAiPmFib3V0IDogQWJvdXQgWzFdPC90ZXh0Pgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjIyMiIgeT0iLTg3Ljc1IiBmb250LWZhbWlseT0iSGVsdmV0aWNhLHNhbnMtU2VyaWYiIGZvbnQtc2l6ZT0iMTAuMDAiPmlkIDogSWRlbnRpdHkgWzFdPC90ZXh0Pgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjIyMiIgeT0iLTc2LjUiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2Esc2Fucy1TZXJpZiIgZm9udC1zaXplPSIxMC4wMCI+aXNzdWVyIDogT3JnYW5pemF0aW9uIFsxLi4qXTwvdGV4dD4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSIyMjIiIHk9Ii02NS4yNSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5sb2NhdGlvbiA6IFN0cmluZyAvdXJpIFsxXTwvdGV4dD4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSIyMjIiIHk9Ii01NCIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5uYW1lIDogU3RyaW5nIFsxXTwvdGV4dD4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSIyMjIiIHk9Ii00Mi43NSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5kYXRhJiM0NTt2ZXJzaW9uIDogVmVyc2lvbiBbMV08L3RleHQ+CjwvZz4KPCEtLSBEYXRhUHJvdmVuYW5jZSYjNDU7Jmd0O1NvdXJjZSAtLT4KPGcgaWQ9ImVkZ2UyIiBjbGFzcz0iZWRnZSI+Cjx0aXRsZT5EYXRhUHJvdmVuYW5jZSYjNDU7Jmd0O1NvdXJjZTwvdGl0bGU+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIGQ9Ik0zOTAuODIsLTIwNy41MUMzNzcuMjYsLTE5NS41MyAzNjMuNDQsLTE4Mi43NiAzNTEsLTE3MC4yNSAzNDAuNDMsLTE1OS42MiAzMjkuNjEsLTE0Ny42NSAzMTkuNjksLTEzNi4xNiIvPgo8cG9seWdvbiBmaWxsPSJibGFjayIgc3Ryb2tlPSJibGFjayIgcG9pbnRzPSIzOTAuOSwtMjA3LjU4IDM5OC4wNSwtMjA4LjUyIDM5OS45MywtMjE1LjQ4IDM5Mi43OCwtMjE0LjU0IDM5MC45LC0yMDcuNTgiLz4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgeD0iMzk4LjIiIHk9Ii0xODkuNDUiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2Esc2Fucy1TZXJpZiIgZm9udC1zaXplPSI5LjAwIj4gc291cmNlIFsxXTwvdGV4dD4KPC9nPgo8IS0tIFByb3ZlbmFuY2UgLS0+CjxnIGlkPSJub2RlNCIgY2xhc3M9Im5vZGUiPgo8dGl0bGU+UHJvdmVuYW5jZTwvdGl0bGU+Cjxwb2x5Z29uIGZpbGw9IiNkZGU2ZjIiIHN0cm9rZT0ibm9uZSIgcG9pbnRzPSIzNTkuNjIsLTEzNS43NSAzNTkuNjIsLTE1OSA1NjQuMzgsLTE1OSA1NjQuMzgsLTEzNS43NSAzNTkuNjIsLTEzNS43NSIvPgo8cG9seWdvbiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBwb2ludHM9IjM1OS42MiwtMTM1Ljc1IDM1OS42MiwtMTU5IDU2NC4zOCwtMTU5IDU2NC4zOCwtMTM1Ljc1IDM1OS42MiwtMTM1Ljc1Ii8+Cjx0ZXh0IHhtbDpzcGFjZT0icHJlc2VydmUiIHRleHQtYW5jaG9yPSJzdGFydCIgeD0iNDM0LjYyIiB5PSItMTQ0LjUiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2Esc2Fucy1TZXJpZiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTAuMDAiPlByb3ZlbmFuY2U8L3RleHQ+Cjxwb2x5Z29uIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHBvaW50cz0iMzU5LjYyLC0xMS4yNSAzNTkuNjIsLTEzNS43NSA1NjQuMzgsLTEzNS43NSA1NjQuMzgsLTExLjI1IDM1OS42MiwtMTEuMjUiLz4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSIzNjUuNjIiIHk9Ii0xMjEuNSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5vcmlnaW4mIzQ1O2dlb2dyYXBoeSA6IEdlb2dyYXBoaWNSZWdpb24gWzEuLipdPC90ZXh0Pgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjM2NS42MiIgeT0iLTExMC4yNSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5kYXRlIDogU3RyaW5nIC9kYXRlIFsxXTwvdGV4dD4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSIzNjUuNjIiIHk9Ii05OSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5nZW5lcmF0aW9uJiM0NTttZXRob2QgOiBHZW5lcmF0aW9uTWV0aG9kIFsxLi4qXTwvdGV4dD4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSIzNjUuNjIiIHk9Ii04Ny43NSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5zb3VyY2UgOiBTdHJpbmcgL3VyaSBbMC4uMV08L3RleHQ+Cjx0ZXh0IHhtbDpzcGFjZT0icHJlc2VydmUiIHRleHQtYW5jaG9yPSJzdGFydCIgeD0iMzY1LjYyIiB5PSItNzYuNSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5vcmlnaW4gOiBPcmdhbml6YXRpb24gWzAuLipdPC90ZXh0Pgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjM2NS42MiIgeT0iLTY1LjI1IiBmb250LWZhbWlseT0iSGVsdmV0aWNhLHNhbnMtU2VyaWYiIGZvbnQtc2l6ZT0iMTAuMDAiPnByZXZpb3VzJiM0NTtkYXRlIDogU3RyaW5nIC9kYXRlIFswLi4xXTwvdGV4dD4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSIzNjUuNjIiIHk9Ii01NCIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5nZW5lcmF0aW9uJiM0NTtwZXJpb2QgOiBHZW5lcmF0aW9uUGVyaW9kIFswLi4xXTwvdGV4dD4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSIzNjUuNjIiIHk9Ii00Mi43NSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5mb3JtYXQgOiBNb2RhbGl0eUZvcm1hdCBbMC4uKl08L3RleHQ+Cjx0ZXh0IHhtbDpzcGFjZT0icHJlc2VydmUiIHRleHQtYW5jaG9yPSJzdGFydCIgeD0iMzY1LjYyIiB5PSItMzEuNSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5zdWImIzQ1O3Byb3ZlbmFuY2UgOiBQcm92ZW5hbmNlIFswLi4xXTwvdGV4dD4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSIzNjUuNjIiIHk9Ii0yMC4yNSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5zb3VyY2UmIzQ1O2RpZ2VzdCA6IFNvdXJjZURpZ2VzdCBbMC4uMV08L3RleHQ+CjwvZz4KPCEtLSBEYXRhUHJvdmVuYW5jZSYjNDU7Jmd0O1Byb3ZlbmFuY2UgLS0+CjxnIGlkPSJlZGdlMyIgY2xhc3M9ImVkZ2UiPgo8dGl0bGU+RGF0YVByb3ZlbmFuY2UmIzQ1OyZndDtQcm92ZW5hbmNlPC90aXRsZT4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgZD0iTTQ2MiwtMjAzLjM0QzQ2MiwtMTg5LjAxIDQ2MiwtMTczLjY3IDQ2MiwtMTU4Ljk3Ii8+Cjxwb2x5Z29uIGZpbGw9ImJsYWNrIiBzdHJva2U9ImJsYWNrIiBwb2ludHM9IjQ2MiwtMjAzLjI2IDQ2NiwtMjA5LjI2IDQ2MiwtMjE1LjI2IDQ1OCwtMjA5LjI2IDQ2MiwtMjAzLjI2Ii8+Cjx0ZXh0IHhtbDpzcGFjZT0icHJlc2VydmUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjQ5My41IiB5PSItMTg5LjQ1IiBmb250LWZhbWlseT0iSGVsdmV0aWNhLHNhbnMtU2VyaWYiIGZvbnQtc2l6ZT0iOS4wMCI+IHByb3ZlbmFuY2UgWzFdPC90ZXh0Pgo8L2c+CjwhLS0gVXNlIC0tPgo8ZyBpZD0ibm9kZTUiIGNsYXNzPSJub2RlIj4KPHRpdGxlPlVzZTwvdGl0bGU+Cjxwb2x5Z29uIGZpbGw9IiNkZGU2ZjIiIHN0cm9rZT0ibm9uZSIgcG9pbnRzPSI1ODIuNzUsLTE0NyA1ODIuNzUsLTE3MC4yNSA3OTcuMjUsLTE3MC4yNSA3OTcuMjUsLTE0NyA1ODIuNzUsLTE0NyIvPgo8cG9seWdvbiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBwb2ludHM9IjU4Mi43NSwtMTQ3IDU4Mi43NSwtMTcwLjI1IDc5Ny4yNSwtMTcwLjI1IDc5Ny4yNSwtMTQ3IDU4Mi43NSwtMTQ3Ii8+Cjx0ZXh0IHhtbDpzcGFjZT0icHJlc2VydmUiIHRleHQtYW5jaG9yPSJzdGFydCIgeD0iNjgxIiB5PSItMTU1Ljc1IiBmb250LWZhbWlseT0iSGVsdmV0aWNhLHNhbnMtU2VyaWYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjEwLjAwIj5Vc2U8L3RleHQ+Cjxwb2x5Z29uIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHBvaW50cz0iNTgyLjc1LDAgNTgyLjc1LC0xNDcgNzk3LjI1LC0xNDcgNzk3LjI1LDAgNTgyLjc1LDAiLz4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSI1ODguNzUiIHk9Ii0xMzIuNzUiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2Esc2Fucy1TZXJpZiIgZm9udC1zaXplPSIxMC4wMCI+aW50ZW5kZWQmIzQ1O3B1cnBvc2UgOiBQdXJwb3NlIFsxLi4qXTwvdGV4dD4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSI1ODguNzUiIHk9Ii0xMjEuNSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5jbGFzc2lmaWNhdGlvbiA6IENsYXNzaWZpY2F0aW9uIFswLi4qXTwvdGV4dD4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSI1ODguNzUiIHk9Ii0xMTAuMjUiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2Esc2Fucy1TZXJpZiIgZm9udC1zaXplPSIxMC4wMCI+Y29uc2VudHMgOiBTdHJpbmcgWzAuLipdPC90ZXh0Pgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjU4OC43NSIgeT0iLTk5IiBmb250LWZhbWlseT0iSGVsdmV0aWNhLHNhbnMtU2VyaWYiIGZvbnQtc2l6ZT0iMTAuMDAiPmRhdGEmIzQ1O3Jpc2smIzQ1O3JlZHVjaW5nIDogRGF0YVJpc2tSZWR1Y2luZyBbMC4uKl08L3RleHQ+Cjx0ZXh0IHhtbDpzcGFjZT0icHJlc2VydmUiIHRleHQtYW5jaG9yPSJzdGFydCIgeD0iNTg4Ljc1IiB5PSItODcuNzUiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2Esc2Fucy1TZXJpZiIgZm9udC1zaXplPSIxMC4wMCI+cHJvY2Vzc2luZyYjNDU7aW5jbHVkZWQgOiBHZW9ncmFwaGljUmVnaW9uIFswLi4qXTwvdGV4dD4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSI1ODguNzUiIHk9Ii03Ni41IiBmb250LWZhbWlseT0iSGVsdmV0aWNhLHNhbnMtU2VyaWYiIGZvbnQtc2l6ZT0iMTAuMDAiPnByb2Nlc3NpbmcmIzQ1O2V4Y2x1ZGVkIDogR2VvZ3JhcGhpY1JlZ2lvbiBbMC4uKl08L3RleHQ+Cjx0ZXh0IHhtbDpzcGFjZT0icHJlc2VydmUiIHRleHQtYW5jaG9yPSJzdGFydCIgeD0iNTg4Ljc1IiB5PSItNjUuMjUiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2Esc2Fucy1TZXJpZiIgZm9udC1zaXplPSIxMC4wMCI+c3RvcmFnZSYjNDU7YWxsb3dlZCA6IEdlb2dyYXBoaWNSZWdpb24gWzAuLipdPC90ZXh0Pgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjU4OC43NSIgeT0iLTU0IiBmb250LWZhbWlseT0iSGVsdmV0aWNhLHNhbnMtU2VyaWYiIGZvbnQtc2l6ZT0iMTAuMDAiPnN0b3JhZ2UmIzQ1O2ZvcmJpZGRlbiA6IEdlb2dyYXBoaWNSZWdpb24gWzAuLipdPC90ZXh0Pgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjU4OC43NSIgeT0iLTQyLjc1IiBmb250LWZhbWlseT0iSGVsdmV0aWNhLHNhbnMtU2VyaWYiIGZvbnQtc2l6ZT0iMTAuMDAiPmxpY2Vuc2UgOiBTdHJpbmcgWzAuLipdPC90ZXh0Pgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjU4OC43NSIgeT0iLTMxLjUiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2Esc2Fucy1TZXJpZiIgZm9udC1zaXplPSIxMC4wMCI+Y29weXJpZ2h0IDogU3RyaW5nIFswLi4qXTwvdGV4dD4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSI1ODguNzUiIHk9Ii0yMC4yNSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5wYXRlbnQgOiBTdHJpbmcgWzAuLipdPC90ZXh0Pgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjU4OC43NSIgeT0iLTkiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2Esc2Fucy1TZXJpZiIgZm9udC1zaXplPSIxMC4wMCI+dHJhZGVtYXJrIDogU3RyaW5nIFswLi4qXTwvdGV4dD4KPC9nPgo8IS0tIERhdGFQcm92ZW5hbmNlJiM0NTsmZ3Q7VXNlIC0tPgo8ZyBpZD0iZWRnZTQiIGNsYXNzPSJlZGdlIj4KPHRpdGxlPkRhdGFQcm92ZW5hbmNlJiM0NTsmZ3Q7VXNlPC90aXRsZT4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgZD0iTTUzNS40MywtMjA4LjMyQzU1MC44LC0xOTYuMTcgNTY3LjMsLTE4My4xMyA1ODMuNTksLTE3MC4yNSIvPgo8cG9seWdvbiBmaWxsPSJibGFjayIgc3Ryb2tlPSJibGFjayIgcG9pbnRzPSI1MzUuNjMsLTIwOC4xNiA1MzMuNDEsLTIxNS4wMiA1MjYuMjIsLTIxNS42MSA1MjguNDQsLTIwOC43NSA1MzUuNjMsLTIwOC4xNiIvPgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSI1NzAuMiIgeT0iLTE4OS40NSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjkuMDAiPiB1c2UgWzFdPC90ZXh0Pgo8L2c+CjwhLS0gUHJvb2YgLS0+CjxnIGlkPSJub2RlNiIgY2xhc3M9Im5vZGUiPgo8dGl0bGU+UHJvb2Y8L3RpdGxlPgo8cG9seWdvbiBmaWxsPSIjZGRlNmYyIiBzdHJva2U9Im5vbmUiIHBvaW50cz0iODE1LjI1LC04NS4xMiA4MTUuMjUsLTEwOC4zOCA4NjQuNzUsLTEwOC4zOCA4NjQuNzUsLTg1LjEyIDgxNS4yNSwtODUuMTIiLz4KPHBvbHlnb24gZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgcG9pbnRzPSI4MTUuMjUsLTg1LjEyIDgxNS4yNSwtMTA4LjM4IDg2NC43NSwtMTA4LjM4IDg2NC43NSwtODUuMTIgODE1LjI1LC04NS4xMiIvPgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjgyNy4yNSIgeT0iLTkzLjg4IiBmb250LWZhbWlseT0iSGVsdmV0aWNhLHNhbnMtU2VyaWYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjEwLjAwIj5Qcm9vZjwvdGV4dD4KPHBvbHlnb24gZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgcG9pbnRzPSI4MTUuMjUsLTYxLjg4IDgxNS4yNSwtODUuMTIgODY0Ljc1LC04NS4xMiA4NjQuNzUsLTYxLjg4IDgxNS4yNSwtNjEuODgiLz4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSI4MjEuMjUiIHk9Ii03MC44OCIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj4ob3BhcXVlKTwvdGV4dD4KPC9nPgo8IS0tIERhdGFQcm92ZW5hbmNlJiM0NTsmZ3Q7UHJvb2YgLS0+CjxnIGlkPSJlZGdlNSIgY2xhc3M9ImVkZ2UiPgo8dGl0bGU+RGF0YVByb3ZlbmFuY2UmIzQ1OyZndDtQcm9vZjwvdGl0bGU+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIGQ9Ik01NDMuNDEsLTI2My41M0M2MTkuOTIsLTI1Ni43IDczMy4yNCwtMjM1LjMxIDgwNiwtMTcwLjI1IDgyMy45NywtMTU0LjE4IDgzMi42LC0xMjcuMjcgODM2LjY0LC0xMDguMjIiLz4KPHBvbHlnb24gZmlsbD0iYmxhY2siIHN0cm9rZT0iYmxhY2siIHBvaW50cz0iNTQzLjM4LC0yNjMuNTQgNTM3LjcyLC0yNjguMDEgNTMxLjQyLC0yNjQuNTEgNTM3LjA3LC0yNjAuMDMgNTQzLjM4LC0yNjMuNTQiLz4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgeD0iNzk4LjIxIiB5PSItMTg5LjQ1IiBmb250LWZhbWlseT0iSGVsdmV0aWNhLHNhbnMtU2VyaWYiIGZvbnQtc2l6ZT0iOS4wMCI+IHByb29mIFswLi4xXTwvdGV4dD4KPC9nPgo8L2c+Cjwvc3ZnPgo=" alt="Figure 1: Overview of the record: the root type and the type of each member" />
+<img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIKICJodHRwOi8vd3d3LnczLm9yZy9HcmFwaGljcy9TVkcvMS4xL0RURC9zdmcxMS5kdGQiPgo8IS0tIEdlbmVyYXRlZCBieSBncmFwaHZpeiB2ZXJzaW9uIDE2LjAuMCAoMjAyNjA4MTQuMTAxOCkKIC0tPgo8IS0tIFRpdGxlOiBtZXRhZGF0YSBQYWdlczogMSAtLT4KPHN2ZyB3aWR0aD0iODczcHQiIGhlaWdodD0iMzI3cHQiCiB2aWV3Qm94PSIwLjAwIDAuMDAgODczLjAwIDMyNy4wMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CjxnIGlkPSJncmFwaDAiIGNsYXNzPSJncmFwaCIgdHJhbnNmb3JtPSJzY2FsZSgxIDEpIHJvdGF0ZSgwKSB0cmFuc2xhdGUoNCAzMjIuNzUpIj4KPHRpdGxlPm1ldGFkYXRhPC90aXRsZT4KPHBvbHlnb24gZmlsbD0id2hpdGUiIHN0cm9rZT0ibm9uZSIgcG9pbnRzPSItNCw0IC00LC0zMjIuNzUgODY4Ljc1LC0zMjIuNzUgODY4Ljc1LDQgLTQsNCIvPgo8IS0tIERhdGFQcm92ZW5hbmNlIC0tPgo8ZyBpZD0ibm9kZTEiIGNsYXNzPSJub2RlIj4KPHRpdGxlPkRhdGFQcm92ZW5hbmNlPC90aXRsZT4KPHBvbHlnb24gZmlsbD0iI2RkZTZmMiIgc3Ryb2tlPSJub25lIiBwb2ludHM9IjM5My4zOCwtMjk1LjUgMzkzLjM4LC0zMTguNzUgNTMwLjYyLC0zMTguNzUgNTMwLjYyLC0yOTUuNSAzOTMuMzgsLTI5NS41Ii8+Cjxwb2x5Z29uIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHBvaW50cz0iMzkzLjM4LC0yOTUuNSAzOTMuMzgsLTMxOC43NSA1MzAuNjIsLTMxOC43NSA1MzAuNjIsLTI5NS41IDM5My4zOCwtMjk1LjUiLz4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSI0MjQuMTIiIHk9Ii0zMDQuMjUiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2Esc2Fucy1TZXJpZiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTAuMDAiPkRhdGFQcm92ZW5hbmNlPC90ZXh0Pgo8cG9seWdvbiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBwb2ludHM9IjM5My4zOCwtMjE2IDM5My4zOCwtMjk1LjUgNTMwLjYyLC0yOTUuNSA1MzAuNjIsLTIxNiAzOTMuMzgsLTIxNiIvPgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjM5OS4zOCIgeT0iLTI4MS4yNSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj4kc2NoZW1hIDogU3RyaW5nIC91cmkgWzFdPC90ZXh0Pgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjM5OS4zOCIgeT0iLTI3MCIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5zZXQgOiBTZXQgWzFdPC90ZXh0Pgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjM5OS4zOCIgeT0iLTI1OC43NSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5zb3VyY2UgOiBTb3VyY2UgWzFdPC90ZXh0Pgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjM5OS4zOCIgeT0iLTI0Ny41IiBmb250LWZhbWlseT0iSGVsdmV0aWNhLHNhbnMtU2VyaWYiIGZvbnQtc2l6ZT0iMTAuMDAiPnByb3ZlbmFuY2UgOiBQcm92ZW5hbmNlIFsxXTwvdGV4dD4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSIzOTkuMzgiIHk9Ii0yMzYuMjUiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2Esc2Fucy1TZXJpZiIgZm9udC1zaXplPSIxMC4wMCI+dXNlIDogVXNlIFsxXTwvdGV4dD4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSIzOTkuMzgiIHk9Ii0yMjUiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2Esc2Fucy1TZXJpZiIgZm9udC1zaXplPSIxMC4wMCI+cHJvb2YgOiBQcm9vZiBbMC4uMV08L3RleHQ+CjwvZz4KPCEtLSBTZXQgLS0+CjxnIGlkPSJub2RlMiIgY2xhc3M9Im5vZGUiPgo8dGl0bGU+U2V0PC90aXRsZT4KPHBvbHlnb24gZmlsbD0iI2RkZTZmMiIgc3Ryb2tlPSJub25lIiBwb2ludHM9IjAsLTEzNS43NSAwLC0xNTkgMTk4LC0xNTkgMTk4LC0xMzUuNzUgMCwtMTM1Ljc1Ii8+Cjxwb2x5Z29uIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHBvaW50cz0iMCwtMTM1Ljc1IDAsLTE1OSAxOTgsLTE1OSAxOTgsLTEzNS43NSAwLC0xMzUuNzUiLz4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSI5MS41IiB5PSItMTQ0LjUiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2Esc2Fucy1TZXJpZiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTAuMDAiPlNldDwvdGV4dD4KPHBvbHlnb24gZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgcG9pbnRzPSIwLC0xMS4yNSAwLC0xMzUuNzUgMTk4LC0xMzUuNzUgMTk4LC0xMS4yNSAwLC0xMS4yNSIvPgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjYiIHk9Ii0xMjEuNSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5jYXRlZ29yeSA6IFN0cmluZyBbMV08L3RleHQ+Cjx0ZXh0IHhtbDpzcGFjZT0icHJlc2VydmUiIHRleHQtYW5jaG9yPSJzdGFydCIgeD0iNiIgeT0iLTExMC4yNSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5zY2hlbWEmIzQ1O3ZlcnNpb24gOiBTdHJpbmcgWzFdPC90ZXh0Pgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjYiIHk9Ii05OSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5wdWJsaXNoZXIgOiBQdWJsaXNoZXIgWzFdPC90ZXh0Pgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjYiIHk9Ii04Ny43NSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5sYWJlbCA6IFN0cmluZyBbMV08L3RleHQ+Cjx0ZXh0IHhtbDpzcGFjZT0icHJlc2VydmUiIHRleHQtYW5jaG9yPSJzdGFydCIgeD0iNiIgeT0iLTc2LjUiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2Esc2Fucy1TZXJpZiIgZm9udC1zaXplPSIxMC4wMCI+dHJhY2tpbmcgOiBUcmFja2luZyBbMV08L3RleHQ+Cjx0ZXh0IHhtbDpzcGFjZT0icHJlc2VydmUiIHRleHQtYW5jaG9yPSJzdGFydCIgeD0iNiIgeT0iLTY1LjI1IiBmb250LWZhbWlseT0iSGVsdmV0aWNhLHNhbnMtU2VyaWYiIGZvbnQtc2l6ZT0iMTAuMDAiPmxhbmd1YWdlIDogTGFuZ3VhZ2UgWzAuLjFdPC90ZXh0Pgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjYiIHk9Ii01NCIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5zb3VyY2UmIzQ1O2xhbmd1YWdlIDogTGFuZ3VhZ2UgWzAuLjFdPC90ZXh0Pgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjYiIHk9Ii00Mi43NSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5hY2tub3dsZWRnbWVudHMgOiBBY2tub3dsZWRnbWVudCBbMC4uKl08L3RleHQ+Cjx0ZXh0IHhtbDpzcGFjZT0icHJlc2VydmUiIHRleHQtYW5jaG9yPSJzdGFydCIgeD0iNiIgeT0iLTMxLjUiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2Esc2Fucy1TZXJpZiIgZm9udC1zaXplPSIxMC4wMCI+bm90ZXMgOiBOb3RlIFswLi4qXTwvdGV4dD4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSI2IiB5PSItMjAuMjUiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2Esc2Fucy1TZXJpZiIgZm9udC1zaXplPSIxMC4wMCI+cmVmZXJlbmNlcyA6IFJlZmVyZW5jZSBbMC4uKl08L3RleHQ+CjwvZz4KPCEtLSBEYXRhUHJvdmVuYW5jZSYjNDU7Jmd0O1NldCAtLT4KPGcgaWQ9ImVkZ2UxIiBjbGFzcz0iZWRnZSI+Cjx0aXRsZT5EYXRhUHJvdmVuYW5jZSYjNDU7Jmd0O1NldDwvdGl0bGU+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIGQ9Ik0zODEuMDgsLTI0Mi44QzMyOS41MiwtMjI2LjEzIDI2Mi4yOCwtMjAxLjI1IDIwNywtMTcwLjI1IDIwMC43OCwtMTY2Ljc2IDE5NC41NCwtMTYyLjk0IDE4OC4zNiwtMTU4LjkiLz4KPHBvbHlnb24gZmlsbD0iYmxhY2siIHN0cm9rZT0iYmxhY2siIHBvaW50cz0iMzgxLjIxLC0yNDIuODQgMzg4LjE0LC0yNDAuODUgMzkyLjY0LC0yNDYuNDggMzg1LjcxLC0yNDguNDcgMzgxLjIxLC0yNDIuODQiLz4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgeD0iMjczLjQiIHk9Ii0xODkuNDUiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2Esc2Fucy1TZXJpZiIgZm9udC1zaXplPSI5LjAwIj4gc2V0IFsxXTwvdGV4dD4KPC9nPgo8IS0tIFNvdXJjZSAtLT4KPGcgaWQ9Im5vZGUzIiBjbGFzcz0ibm9kZSI+Cjx0aXRsZT5Tb3VyY2U8L3RpdGxlPgo8cG9seWdvbiBmaWxsPSIjZGRlNmYyIiBzdHJva2U9Im5vbmUiIHBvaW50cz0iMjE2LC0xMTMuMjUgMjE2LC0xMzYuNSAzNDIsLTEzNi41IDM0MiwtMTEzLjI1IDIxNiwtMTEzLjI1Ii8+Cjxwb2x5Z29uIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHBvaW50cz0iMjE2LC0xMTMuMjUgMjE2LC0xMzYuNSAzNDIsLTEzNi41IDM0MiwtMTEzLjI1IDIxNiwtMTEzLjI1Ii8+Cjx0ZXh0IHhtbDpzcGFjZT0icHJlc2VydmUiIHRleHQtYW5jaG9yPSJzdGFydCIgeD0iMjYyLjUiIHk9Ii0xMjIiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2Esc2Fucy1TZXJpZiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTAuMDAiPlNvdXJjZTwvdGV4dD4KPHBvbHlnb24gZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgcG9pbnRzPSIyMTYsLTMzLjc1IDIxNiwtMTEzLjI1IDM0MiwtMTEzLjI1IDM0MiwtMzMuNzUgMjE2LC0zMy43NSIvPgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjIyMiIgeT0iLTk5IiBmb250LWZhbWlseT0iSGVsdmV0aWNhLHNhbnMtU2VyaWYiIGZvbnQtc2l6ZT0iMTAuMDAiPmFib3V0IDogQWJvdXQgWzFdPC90ZXh0Pgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjIyMiIgeT0iLTg3Ljc1IiBmb250LWZhbWlseT0iSGVsdmV0aWNhLHNhbnMtU2VyaWYiIGZvbnQtc2l6ZT0iMTAuMDAiPmlkIDogSWRlbnRpdHkgWzFdPC90ZXh0Pgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjIyMiIgeT0iLTc2LjUiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2Esc2Fucy1TZXJpZiIgZm9udC1zaXplPSIxMC4wMCI+aXNzdWVyIDogT3JnYW5pemF0aW9uIFsxLi4qXTwvdGV4dD4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSIyMjIiIHk9Ii02NS4yNSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5sb2NhdGlvbiA6IFN0cmluZyAvdXJpIFsxXTwvdGV4dD4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSIyMjIiIHk9Ii01NCIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5uYW1lIDogU3RyaW5nIFsxXTwvdGV4dD4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSIyMjIiIHk9Ii00Mi43NSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5kYXRhJiM0NTt2ZXJzaW9uIDogVmVyc2lvbiBbMV08L3RleHQ+CjwvZz4KPCEtLSBEYXRhUHJvdmVuYW5jZSYjNDU7Jmd0O1NvdXJjZSAtLT4KPGcgaWQ9ImVkZ2UyIiBjbGFzcz0iZWRnZSI+Cjx0aXRsZT5EYXRhUHJvdmVuYW5jZSYjNDU7Jmd0O1NvdXJjZTwvdGl0bGU+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIGQ9Ik0zOTAuODIsLTIwNy41MUMzNzcuMjYsLTE5NS41MyAzNjMuNDQsLTE4Mi43NiAzNTEsLTE3MC4yNSAzNDAuNDMsLTE1OS42MiAzMjkuNjEsLTE0Ny42NSAzMTkuNjksLTEzNi4xNiIvPgo8cG9seWdvbiBmaWxsPSJibGFjayIgc3Ryb2tlPSJibGFjayIgcG9pbnRzPSIzOTAuOSwtMjA3LjU4IDM5OC4wNSwtMjA4LjUyIDM5OS45MywtMjE1LjQ4IDM5Mi43OCwtMjE0LjU0IDM5MC45LC0yMDcuNTgiLz4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgeD0iMzk4LjIiIHk9Ii0xODkuNDUiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2Esc2Fucy1TZXJpZiIgZm9udC1zaXplPSI5LjAwIj4gc291cmNlIFsxXTwvdGV4dD4KPC9nPgo8IS0tIFByb3ZlbmFuY2UgLS0+CjxnIGlkPSJub2RlNCIgY2xhc3M9Im5vZGUiPgo8dGl0bGU+UHJvdmVuYW5jZTwvdGl0bGU+Cjxwb2x5Z29uIGZpbGw9IiNkZGU2ZjIiIHN0cm9rZT0ibm9uZSIgcG9pbnRzPSIzNTkuNjIsLTEzNS43NSAzNTkuNjIsLTE1OSA1NjQuMzgsLTE1OSA1NjQuMzgsLTEzNS43NSAzNTkuNjIsLTEzNS43NSIvPgo8cG9seWdvbiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBwb2ludHM9IjM1OS42MiwtMTM1Ljc1IDM1OS42MiwtMTU5IDU2NC4zOCwtMTU5IDU2NC4zOCwtMTM1Ljc1IDM1OS42MiwtMTM1Ljc1Ii8+Cjx0ZXh0IHhtbDpzcGFjZT0icHJlc2VydmUiIHRleHQtYW5jaG9yPSJzdGFydCIgeD0iNDM0LjYyIiB5PSItMTQ0LjUiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2Esc2Fucy1TZXJpZiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTAuMDAiPlByb3ZlbmFuY2U8L3RleHQ+Cjxwb2x5Z29uIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHBvaW50cz0iMzU5LjYyLC0xMS4yNSAzNTkuNjIsLTEzNS43NSA1NjQuMzgsLTEzNS43NSA1NjQuMzgsLTExLjI1IDM1OS42MiwtMTEuMjUiLz4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSIzNjUuNjIiIHk9Ii0xMjEuNSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5vcmlnaW4mIzQ1O2dlb2dyYXBoeSA6IEdlb2dyYXBoaWNSZWdpb24gWzEuLipdPC90ZXh0Pgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjM2NS42MiIgeT0iLTExMC4yNSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5kYXRlIDogU3RyaW5nIC9kYXRlIFsxXTwvdGV4dD4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSIzNjUuNjIiIHk9Ii05OSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5nZW5lcmF0aW9uJiM0NTttZXRob2QgOiBHZW5lcmF0aW9uTWV0aG9kIFsxLi4qXTwvdGV4dD4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSIzNjUuNjIiIHk9Ii04Ny43NSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5zb3VyY2UgOiBTdHJpbmcgL3VyaSBbMC4uMV08L3RleHQ+Cjx0ZXh0IHhtbDpzcGFjZT0icHJlc2VydmUiIHRleHQtYW5jaG9yPSJzdGFydCIgeD0iMzY1LjYyIiB5PSItNzYuNSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5vcmlnaW4gOiBPcmdhbml6YXRpb24gWzAuLipdPC90ZXh0Pgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjM2NS42MiIgeT0iLTY1LjI1IiBmb250LWZhbWlseT0iSGVsdmV0aWNhLHNhbnMtU2VyaWYiIGZvbnQtc2l6ZT0iMTAuMDAiPnByZXZpb3VzJiM0NTtkYXRlIDogU3RyaW5nIC9kYXRlIFswLi4xXTwvdGV4dD4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSIzNjUuNjIiIHk9Ii01NCIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5nZW5lcmF0aW9uJiM0NTtwZXJpb2QgOiBHZW5lcmF0aW9uUGVyaW9kIFswLi4xXTwvdGV4dD4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSIzNjUuNjIiIHk9Ii00Mi43NSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5mb3JtYXQgOiBNb2RhbGl0eUZvcm1hdCBbMC4uKl08L3RleHQ+Cjx0ZXh0IHhtbDpzcGFjZT0icHJlc2VydmUiIHRleHQtYW5jaG9yPSJzdGFydCIgeD0iMzY1LjYyIiB5PSItMzEuNSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5zdWImIzQ1O3Byb3ZlbmFuY2UgOiBQcm92ZW5hbmNlIFswLi4xXTwvdGV4dD4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSIzNjUuNjIiIHk9Ii0yMC4yNSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5zb3VyY2UmIzQ1O2RpZ2VzdCA6IFJlY29yZERpZ2VzdCBbMC4uMV08L3RleHQ+CjwvZz4KPCEtLSBEYXRhUHJvdmVuYW5jZSYjNDU7Jmd0O1Byb3ZlbmFuY2UgLS0+CjxnIGlkPSJlZGdlMyIgY2xhc3M9ImVkZ2UiPgo8dGl0bGU+RGF0YVByb3ZlbmFuY2UmIzQ1OyZndDtQcm92ZW5hbmNlPC90aXRsZT4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgZD0iTTQ2MiwtMjAzLjM0QzQ2MiwtMTg5LjAxIDQ2MiwtMTczLjY3IDQ2MiwtMTU4Ljk3Ii8+Cjxwb2x5Z29uIGZpbGw9ImJsYWNrIiBzdHJva2U9ImJsYWNrIiBwb2ludHM9IjQ2MiwtMjAzLjI2IDQ2NiwtMjA5LjI2IDQ2MiwtMjE1LjI2IDQ1OCwtMjA5LjI2IDQ2MiwtMjAzLjI2Ii8+Cjx0ZXh0IHhtbDpzcGFjZT0icHJlc2VydmUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjQ5My41IiB5PSItMTg5LjQ1IiBmb250LWZhbWlseT0iSGVsdmV0aWNhLHNhbnMtU2VyaWYiIGZvbnQtc2l6ZT0iOS4wMCI+IHByb3ZlbmFuY2UgWzFdPC90ZXh0Pgo8L2c+CjwhLS0gVXNlIC0tPgo8ZyBpZD0ibm9kZTUiIGNsYXNzPSJub2RlIj4KPHRpdGxlPlVzZTwvdGl0bGU+Cjxwb2x5Z29uIGZpbGw9IiNkZGU2ZjIiIHN0cm9rZT0ibm9uZSIgcG9pbnRzPSI1ODIuNzUsLTE0NyA1ODIuNzUsLTE3MC4yNSA3OTcuMjUsLTE3MC4yNSA3OTcuMjUsLTE0NyA1ODIuNzUsLTE0NyIvPgo8cG9seWdvbiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBwb2ludHM9IjU4Mi43NSwtMTQ3IDU4Mi43NSwtMTcwLjI1IDc5Ny4yNSwtMTcwLjI1IDc5Ny4yNSwtMTQ3IDU4Mi43NSwtMTQ3Ii8+Cjx0ZXh0IHhtbDpzcGFjZT0icHJlc2VydmUiIHRleHQtYW5jaG9yPSJzdGFydCIgeD0iNjgxIiB5PSItMTU1Ljc1IiBmb250LWZhbWlseT0iSGVsdmV0aWNhLHNhbnMtU2VyaWYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjEwLjAwIj5Vc2U8L3RleHQ+Cjxwb2x5Z29uIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHBvaW50cz0iNTgyLjc1LDAgNTgyLjc1LC0xNDcgNzk3LjI1LC0xNDcgNzk3LjI1LDAgNTgyLjc1LDAiLz4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSI1ODguNzUiIHk9Ii0xMzIuNzUiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2Esc2Fucy1TZXJpZiIgZm9udC1zaXplPSIxMC4wMCI+aW50ZW5kZWQmIzQ1O3B1cnBvc2UgOiBQdXJwb3NlIFsxLi4qXTwvdGV4dD4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSI1ODguNzUiIHk9Ii0xMjEuNSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5jbGFzc2lmaWNhdGlvbiA6IENsYXNzaWZpY2F0aW9uIFswLi4qXTwvdGV4dD4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSI1ODguNzUiIHk9Ii0xMTAuMjUiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2Esc2Fucy1TZXJpZiIgZm9udC1zaXplPSIxMC4wMCI+Y29uc2VudHMgOiBTdHJpbmcgWzAuLipdPC90ZXh0Pgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjU4OC43NSIgeT0iLTk5IiBmb250LWZhbWlseT0iSGVsdmV0aWNhLHNhbnMtU2VyaWYiIGZvbnQtc2l6ZT0iMTAuMDAiPmRhdGEmIzQ1O3Jpc2smIzQ1O3JlZHVjaW5nIDogRGF0YVJpc2tSZWR1Y2luZyBbMC4uKl08L3RleHQ+Cjx0ZXh0IHhtbDpzcGFjZT0icHJlc2VydmUiIHRleHQtYW5jaG9yPSJzdGFydCIgeD0iNTg4Ljc1IiB5PSItODcuNzUiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2Esc2Fucy1TZXJpZiIgZm9udC1zaXplPSIxMC4wMCI+cHJvY2Vzc2luZyYjNDU7aW5jbHVkZWQgOiBHZW9ncmFwaGljUmVnaW9uIFswLi4qXTwvdGV4dD4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSI1ODguNzUiIHk9Ii03Ni41IiBmb250LWZhbWlseT0iSGVsdmV0aWNhLHNhbnMtU2VyaWYiIGZvbnQtc2l6ZT0iMTAuMDAiPnByb2Nlc3NpbmcmIzQ1O2V4Y2x1ZGVkIDogR2VvZ3JhcGhpY1JlZ2lvbiBbMC4uKl08L3RleHQ+Cjx0ZXh0IHhtbDpzcGFjZT0icHJlc2VydmUiIHRleHQtYW5jaG9yPSJzdGFydCIgeD0iNTg4Ljc1IiB5PSItNjUuMjUiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2Esc2Fucy1TZXJpZiIgZm9udC1zaXplPSIxMC4wMCI+c3RvcmFnZSYjNDU7YWxsb3dlZCA6IEdlb2dyYXBoaWNSZWdpb24gWzAuLipdPC90ZXh0Pgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjU4OC43NSIgeT0iLTU0IiBmb250LWZhbWlseT0iSGVsdmV0aWNhLHNhbnMtU2VyaWYiIGZvbnQtc2l6ZT0iMTAuMDAiPnN0b3JhZ2UmIzQ1O2ZvcmJpZGRlbiA6IEdlb2dyYXBoaWNSZWdpb24gWzAuLipdPC90ZXh0Pgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjU4OC43NSIgeT0iLTQyLjc1IiBmb250LWZhbWlseT0iSGVsdmV0aWNhLHNhbnMtU2VyaWYiIGZvbnQtc2l6ZT0iMTAuMDAiPmxpY2Vuc2UgOiBTdHJpbmcgWzAuLipdPC90ZXh0Pgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjU4OC43NSIgeT0iLTMxLjUiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2Esc2Fucy1TZXJpZiIgZm9udC1zaXplPSIxMC4wMCI+Y29weXJpZ2h0IDogU3RyaW5nIFswLi4qXTwvdGV4dD4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSI1ODguNzUiIHk9Ii0yMC4yNSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj5wYXRlbnQgOiBTdHJpbmcgWzAuLipdPC90ZXh0Pgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjU4OC43NSIgeT0iLTkiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2Esc2Fucy1TZXJpZiIgZm9udC1zaXplPSIxMC4wMCI+dHJhZGVtYXJrIDogU3RyaW5nIFswLi4qXTwvdGV4dD4KPC9nPgo8IS0tIERhdGFQcm92ZW5hbmNlJiM0NTsmZ3Q7VXNlIC0tPgo8ZyBpZD0iZWRnZTQiIGNsYXNzPSJlZGdlIj4KPHRpdGxlPkRhdGFQcm92ZW5hbmNlJiM0NTsmZ3Q7VXNlPC90aXRsZT4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgZD0iTTUzNS40MywtMjA4LjMyQzU1MC44LC0xOTYuMTcgNTY3LjMsLTE4My4xMyA1ODMuNTksLTE3MC4yNSIvPgo8cG9seWdvbiBmaWxsPSJibGFjayIgc3Ryb2tlPSJibGFjayIgcG9pbnRzPSI1MzUuNjMsLTIwOC4xNiA1MzMuNDEsLTIxNS4wMiA1MjYuMjIsLTIxNS42MSA1MjguNDQsLTIwOC43NSA1MzUuNjMsLTIwOC4xNiIvPgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSI1NzAuMiIgeT0iLTE4OS40NSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjkuMDAiPiB1c2UgWzFdPC90ZXh0Pgo8L2c+CjwhLS0gUHJvb2YgLS0+CjxnIGlkPSJub2RlNiIgY2xhc3M9Im5vZGUiPgo8dGl0bGU+UHJvb2Y8L3RpdGxlPgo8cG9seWdvbiBmaWxsPSIjZGRlNmYyIiBzdHJva2U9Im5vbmUiIHBvaW50cz0iODE1LjI1LC04NS4xMiA4MTUuMjUsLTEwOC4zOCA4NjQuNzUsLTEwOC4zOCA4NjQuNzUsLTg1LjEyIDgxNS4yNSwtODUuMTIiLz4KPHBvbHlnb24gZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgcG9pbnRzPSI4MTUuMjUsLTg1LjEyIDgxNS4yNSwtMTA4LjM4IDg2NC43NSwtMTA4LjM4IDg2NC43NSwtODUuMTIgODE1LjI1LC04NS4xMiIvPgo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjgyNy4yNSIgeT0iLTkzLjg4IiBmb250LWZhbWlseT0iSGVsdmV0aWNhLHNhbnMtU2VyaWYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjEwLjAwIj5Qcm9vZjwvdGV4dD4KPHBvbHlnb24gZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgcG9pbnRzPSI4MTUuMjUsLTYxLjg4IDgxNS4yNSwtODUuMTIgODY0Ljc1LC04NS4xMiA4NjQuNzUsLTYxLjg4IDgxNS4yNSwtNjEuODgiLz4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSI4MjEuMjUiIHk9Ii03MC44OCIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxzYW5zLVNlcmlmIiBmb250LXNpemU9IjEwLjAwIj4ob3BhcXVlKTwvdGV4dD4KPC9nPgo8IS0tIERhdGFQcm92ZW5hbmNlJiM0NTsmZ3Q7UHJvb2YgLS0+CjxnIGlkPSJlZGdlNSIgY2xhc3M9ImVkZ2UiPgo8dGl0bGU+RGF0YVByb3ZlbmFuY2UmIzQ1OyZndDtQcm9vZjwvdGl0bGU+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIGQ9Ik01NDMuNDEsLTI2My41M0M2MTkuOTIsLTI1Ni43IDczMy4yNCwtMjM1LjMxIDgwNiwtMTcwLjI1IDgyMy45NywtMTU0LjE4IDgzMi42LC0xMjcuMjcgODM2LjY0LC0xMDguMjIiLz4KPHBvbHlnb24gZmlsbD0iYmxhY2siIHN0cm9rZT0iYmxhY2siIHBvaW50cz0iNTQzLjM4LC0yNjMuNTQgNTM3LjcyLC0yNjguMDEgNTMxLjQyLC0yNjQuNTEgNTM3LjA3LC0yNjAuMDMgNTQzLjM4LC0yNjMuNTQiLz4KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgeD0iNzk4LjIxIiB5PSItMTg5LjQ1IiBmb250LWZhbWlseT0iSGVsdmV0aWNhLHNhbnMtU2VyaWYiIGZvbnQtc2l6ZT0iOS4wMCI+IHByb29mIFswLi4xXTwvdGV4dD4KPC9nPgo8L2c+Cjwvc3ZnPgo=" alt="Figure 1: Overview of the record: the root type and the type of each member" />
 <figcaption aria-hidden="true">Figure 1: Overview of the record: the root type and the type of each member</figcaption>
 </figure>
 <p>The property tables first define metadata about the specification itself, then describe how a record is made of the 3 primary metadata elements. The three segmented categories (Source, Provenance, and Use) are comprised of various metadata element input fields. Each field is described in more detail in section <a
@@ -2108,6 +2115,13 @@ href="#provenance-data-model-encoding">6 “Provenance Data Model Encoding”</a
 <td style="text-align: left;">0..1</td>
 <td style="text-align: left;">Whether this reference is external or self-referential.</td>
 </tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">digest</td>
+<td style="text-align: left;">RecordDigest</td>
+<td style="text-align: left;">0..1</td>
+<td style="text-align: left;">A cryptographic digest of the metadata record that <code>url</code> references, computed at issuance.</td>
+</tr>
 </tbody>
 </table>
 <table id="tab:reference-category-enum">
@@ -2446,42 +2460,14 @@ href="#provenance-data-model-encoding">6 “Provenance Data Model Encoding”</a
 <tr>
 <td style="text-align: right;">10</td>
 <td style="text-align: left;">source-digest</td>
-<td style="text-align: left;">SourceDigest</td>
+<td style="text-align: left;">RecordDigest</td>
 <td style="text-align: left;">0..1</td>
 <td style="text-align: left;">A cryptographic digest of the record referenced by <code>source</code>, computed at issuance.</td>
 </tr>
 </tbody>
 </table>
-<table id="tab:source-digest-record">
-<caption>Table 21: Type <code>SourceDigest</code> (Record)</caption>
-<thead>
-<tr>
-<th style="text-align: right;">ID</th>
-<th style="text-align: left;">Name</th>
-<th style="text-align: left;">Type</th>
-<th style="text-align: left;">#</th>
-<th style="text-align: left;">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: right;">1</td>
-<td style="text-align: left;">algorithm</td>
-<td style="text-align: left;">String</td>
-<td style="text-align: left;">1</td>
-<td style="text-align: left;">Digest algorithm identifier (e.g. sha256, sha384, sha512).</td>
-</tr>
-<tr>
-<td style="text-align: right;">2</td>
-<td style="text-align: left;">value</td>
-<td style="text-align: left;">String</td>
-<td style="text-align: left;">1</td>
-<td style="text-align: left;">The digest value, hex-encoded.</td>
-</tr>
-</tbody>
-</table>
 <table id="tab:generation-period-record">
-<caption>Table 22: Type <code>GenerationPeriod</code> (Record)</caption>
+<caption>Table 21: Type <code>GenerationPeriod</code> (Record)</caption>
 <thead>
 <tr>
 <th style="text-align: right;">ID</th>
@@ -2509,7 +2495,7 @@ href="#provenance-data-model-encoding">6 “Provenance Data Model Encoding”</a
 </tbody>
 </table>
 <table id="tab:generation-method-record">
-<caption>Table 23: Type <code>GenerationMethod</code> (Record)</caption>
+<caption>Table 22: Type <code>GenerationMethod</code> (Record)</caption>
 <thead>
 <tr>
 <th style="text-align: right;">ID</th>
@@ -2544,7 +2530,7 @@ href="#provenance-data-model-encoding">6 “Provenance Data Model Encoding”</a
 </tbody>
 </table>
 <table id="tab:generation-method-code-enum">
-<caption>Table 24: Type <code>GenerationMethodCode</code> (Enumerated)</caption>
+<caption>Table 23: Type <code>GenerationMethodCode</code> (Enumerated)</caption>
 <thead>
 <tr>
 <th style="text-align: right;">ID</th>
@@ -2616,7 +2602,7 @@ href="#provenance-data-model-encoding">6 “Provenance Data Model Encoding”</a
 </tbody>
 </table>
 <table id="tab:modality-format-enum">
-<caption>Table 25: Type <code>ModalityFormat</code> (Enumerated)</caption>
+<caption>Table 24: Type <code>ModalityFormat</code> (Enumerated)</caption>
 <thead>
 <tr>
 <th style="text-align: right;">ID</th>
@@ -2695,7 +2681,7 @@ href="#provenance-data-model-encoding">6 “Provenance Data Model Encoding”</a
 <h2 id="use">7.5 Use <a id='use'></a></h2>
 <p>The <code>use</code> member describes the legal use and restrictions applicable to the dataset.</p>
 <table id="tab:use-record">
-<caption>Table 26: Type <code>Use</code> (Record)</caption>
+<caption>Table 25: Type <code>Use</code> (Record)</caption>
 <thead>
 <tr>
 <th style="text-align: right;">ID</th>
@@ -2793,7 +2779,7 @@ href="#provenance-data-model-encoding">6 “Provenance Data Model Encoding”</a
 </tbody>
 </table>
 <table id="tab:purpose-record">
-<caption>Table 27: Type <code>Purpose</code> (Record)</caption>
+<caption>Table 26: Type <code>Purpose</code> (Record)</caption>
 <thead>
 <tr>
 <th style="text-align: right;">ID</th>
@@ -2828,7 +2814,7 @@ href="#provenance-data-model-encoding">6 “Provenance Data Model Encoding”</a
 </tbody>
 </table>
 <table id="tab:classification-record">
-<caption>Table 28: Type <code>Classification</code> (Record)</caption>
+<caption>Table 27: Type <code>Classification</code> (Record)</caption>
 <thead>
 <tr>
 <th style="text-align: right;">ID</th>
@@ -2863,7 +2849,7 @@ href="#provenance-data-model-encoding">6 “Provenance Data Model Encoding”</a
 </tbody>
 </table>
 <table id="tab:regulation-record">
-<caption>Table 29: Type <code>Regulation</code> (Record)</caption>
+<caption>Table 28: Type <code>Regulation</code> (Record)</caption>
 <thead>
 <tr>
 <th style="text-align: right;">ID</th>
@@ -2898,7 +2884,7 @@ href="#provenance-data-model-encoding">6 “Provenance Data Model Encoding”</a
 </tbody>
 </table>
 <table id="tab:confidentiality-code-enum">
-<caption>Table 30: Type <code>ConfidentialityCode</code> (Enumerated)</caption>
+<caption>Table 29: Type <code>ConfidentialityCode</code> (Enumerated)</caption>
 <thead>
 <tr>
 <th style="text-align: right;">ID</th>
@@ -2945,7 +2931,7 @@ href="#provenance-data-model-encoding">6 “Provenance Data Model Encoding”</a
 </tbody>
 </table>
 <table id="tab:purpose-code-enum">
-<caption>Table 31: Type <code>PurposeCode</code> (Enumerated)</caption>
+<caption>Table 30: Type <code>PurposeCode</code> (Enumerated)</caption>
 <thead>
 <tr>
 <th style="text-align: right;">ID</th>
@@ -3002,7 +2988,7 @@ href="#provenance-data-model-encoding">6 “Provenance Data Model Encoding”</a
 </tbody>
 </table>
 <table id="tab:data-risk-reducing-record">
-<caption>Table 32: Type <code>DataRiskReducing</code> (Record)</caption>
+<caption>Table 31: Type <code>DataRiskReducing</code> (Record)</caption>
 <thead>
 <tr>
 <th style="text-align: right;">ID</th>
@@ -3051,7 +3037,7 @@ href="#provenance-data-model-encoding">6 “Provenance Data Model Encoding”</a
 </tbody>
 </table>
 <table id="tab:parameter-record">
-<caption>Table 33: Type <code>Parameter</code> (Record)</caption>
+<caption>Table 32: Type <code>Parameter</code> (Record)</caption>
 <thead>
 <tr>
 <th style="text-align: right;">ID</th>
@@ -3079,7 +3065,7 @@ href="#provenance-data-model-encoding">6 “Provenance Data Model Encoding”</a
 </tbody>
 </table>
 <table id="tab:data-technology-enum">
-<caption>Table 34: Type <code>DataTechnology</code> (Enumerated)</caption>
+<caption>Table 33: Type <code>DataTechnology</code> (Enumerated)</caption>
 <thead>
 <tr>
 <th style="text-align: right;">ID</th>
@@ -3167,6 +3153,34 @@ href="#provenance-data-model-encoding">6 “Provenance Data Model Encoding”</a
 </table>
 <h2 id="shared-types">7.6 Shared Types <a id='shared-types'></a></h2>
 <p>The following types are used in more than one of the sections above.</p>
+<table id="tab:record-digest-record">
+<caption>Table 34: Type <code>RecordDigest</code> (Record)</caption>
+<thead>
+<tr>
+<th style="text-align: right;">ID</th>
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">algorithm</td>
+<td style="text-align: left;">String</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">Digest algorithm identifier (e.g. sha256, sha384, sha512).</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">value</td>
+<td style="text-align: left;">String</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">The full digest value, hex-encoded.</td>
+</tr>
+</tbody>
+</table>
 <table id="tab:organization-record">
 <caption>Table 35: Type <code>Organization</code> (Record)</caption>
 <thead>
@@ -3375,6 +3389,12 @@ security risk, since the text could contain executable code along with data decl
 <code>set.publisher</code>.</p>
 <p>A Data Provenance Metadata document can also be carried inside an external signing envelope, for example a JSON Web Signature [<a href="#RFC7515">RFC7515</a>], a COSE structure [<a href="#RFC9052">RFC9052</a>], or a W3C Verifiable Credential [<a href="#VC-DATA-MODEL-2.0">VC-DATA-MODEL-2.0</a>]. This specification does not prescribe an
 envelope; the <code>proof</code> member (<a href="#member-proof">6.1.6 “Member <code>proof</code>”</a>) remains available for proof material carried within the record itself.</p>
+<blockquote>
+<p>A provenance record is issued once, when the publisher releases the dataset, and its <code>use</code> member states what may be done with the data. Decisions to use the data come later, from many downstream parties, and a single dataset may lead to many of them. Records outside this specification, such as the decision records of those
+parties, can therefore refer to a provenance record by its URI and a digest of it, computed as for <code>provenance.source-digest</code> (<a href="#member-provenance-source-digest">6.1.4.10 “Member <code>provenance.source-digest</code>”</a>), which binds the outside record to the provenance record as issued. Where a dataset itself results from
+an authorized action, for example an agent generating or transforming data under an approval, the record of that action is part of the dataset’s history and belongs in its provenance, for example as an entry of <code>set.references</code> with a <code>digest</code> (<a href="#member-set-references">6.1.2.10 “Member
+<code>set.references</code>”</a>).</p>
+</blockquote>
 <p>The <code>set.tracking.id</code> and <code>source.id</code> fields provide identifiers for the record and the described dataset respectively, but do not themselves provide integrity protection.</p>
 <p>Digests within a record, such as <code>source.id.hashes</code> and <code>provenance.source-digest</code>, are computed by the producer of the record. They allow a consumer to detect accidental change and to check consistency. They do not by themselves establish that the claims in the record are true. Absent a signature or other proof, the
 contents of a record do not attest to its own claims. Where a regulation or law requires the attestation of a party independent of the producer, such a signature or proof has to come from that party.</p>
@@ -3443,6 +3463,7 @@ While any hyperlinks included in this section were valid at the time of publicat
 <p><strong>[</strong><span id="RFC2119" class="anchor"></span><strong>RFC2119]</strong> <em>Key Words for Use in RFCs to Indicate Requirement Levels</em>, BCP 14, RFC 2119, March 1997. [Online]. Available: https://www.rfc-editor.org/info/rfc2119</p>
 <p><strong>[</strong><span id="RFC8174" class="anchor"></span><strong>RFC8174]</strong> <em>Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words</em>, BCP 14, RFC 8174, May 2017. [Online]. Available: https://www.rfc-editor.org/info/rfc8174</p>
 <p><strong>[</strong><span id="RFC8259" class="anchor"></span><strong>RFC8259]</strong> Bray, T., “The JavaScript Object Notation (JSON) Data Interchange Format”, RFC 8259, DOI 10.17487/RFC8259, December 2017, <a href="http://www.rfc-editor.org/info/rfc8259" class="uri">http://www.rfc-editor.org/info/rfc8259</a>.</p>
+<p><strong>[</strong><span id="RFC8785" class="anchor"></span><strong>RFC8785]</strong> Rundgren, A., Jordan, B., and S. Erdtman, “JSON Canonicalization Scheme (JCS)”, RFC 8785, DOI 10.17487/RFC8785, June 2020, <a href="https://www.rfc-editor.org/info/rfc8785" class="uri">https://www.rfc-editor.org/info/rfc8785</a>.</p>
 <h2 id="informative-references">B.2 Informative References <a id='informative-references'></a></h2>
 <p>The following referenced documents are not required for the application of this document but may assist the reader with regard to a particular subject area.</p>
 <p><strong>[</strong><span id="CNSSI-4009" class="anchor"></span><strong>CNSSI-4009]</strong> <em>Committee on National Security Systems (CNSS) Glossary</em>, Committee on National Security Systems, CNSSI No. 4009, April 6, 2015, Available: https://nsarchive.gwu.edu/document/22385-document-08-committee-national-security</p>
@@ -3462,7 +3483,7 @@ completeness and for authors checking field semantics under realistic conditions
 <p>All four instances are available as JSON files in the <code>examples/</code> directory of the specification distribution.</p>
 <h2 id="minimal-example">C.1 Minimal Example <a id='minimal-example'></a></h2>
 <p>The following instance contains only the fields required by the schema. The scenario is a single-issuer survey dataset with one generation method and one intended purpose.</p>
-<div class="sourceCode" id="cb95"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb95-1"><a href="#cb95-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<div class="sourceCode" id="cb95" data-twin="examples_minimal-example_example-1.json"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb95-1"><a href="#cb95-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
 <span id="cb95-2"><a href="#cb95-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;$schema&quot;</span><span class="fu">:</span> <span class="st">&quot;https://docs.oasis-open.org/dps/prov-meta/v1.0/schema/data-provenance.json&quot;</span><span class="fu">,</span></span>
 <span id="cb95-3"><a href="#cb95-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;set&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
 <span id="cb95-4"><a href="#cb95-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;category&quot;</span><span class="fu">:</span> <span class="st">&quot;training-data&quot;</span><span class="fu">,</span></span>
@@ -3568,7 +3589,7 @@ records the provenance of the initial PubMed-only sub-corpus from the v1 release
 <li><strong>Provenance level</strong>: the lineage to the previous record is expressed by <code>source</code>, the URI of that record, <code>source-digest</code>, the digest of that record computed at issuance, and <code>previous-date</code>. <code>generation-method</code> and <code>intended-purpose</code> use <code>code</code> together with
 an implementation-specific <code>system</code>.</li>
 </ul>
-<div class="sourceCode" id="cb96"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb96-1"><a href="#cb96-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<div class="sourceCode" id="cb96" data-twin="examples_lineage-example_example-1.json"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb96-1"><a href="#cb96-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
 <span id="cb96-2"><a href="#cb96-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;set&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
 <span id="cb96-3"><a href="#cb96-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;label&quot;</span><span class="fu">:</span> <span class="st">&quot;Project Document: kestrel-northfield-q3-2026-compliance.pdf&quot;</span><span class="fu">,</span></span>
 <span id="cb96-4"><a href="#cb96-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;category&quot;</span><span class="fu">:</span> <span class="st">&quot;general&quot;</span><span class="fu">,</span></span>

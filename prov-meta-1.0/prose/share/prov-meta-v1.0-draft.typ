@@ -962,8 +962,8 @@ DataProvenance:
 <member-set-references>
 The `set.references` member contains a list of references associated
 with this metadata set. Each reference MUST have a `summary` and a
-`url`. The optional member `category` MAY also be present. The
-`category` value MUST be one of: `external`, `self`.
+`url`. The optional members `category` and `digest` MAY also be present.
+The `category` value MUST be one of: `external`, `self`.
 
 ```yaml
 DataProvenance:
@@ -973,7 +973,8 @@ DataProvenance:
     references:  # optional
       - summary: String
         url: String.URI
-        category: String.Enum  # optional
+        category: String.Enum             # optional
+        digest: $defs.record-digest-type  # optional
   # ...
 ```
 
@@ -981,6 +982,14 @@ DataProvenance:
 - `url`: The URL of the referenced resource.
 - `category`: Whether this reference is external or self-referential
   (default: `external`).
+- `digest`: A cryptographic digest of the metadata record that `url`
+  references, computed at issuance.
+
+A `digest` is only meaningful when `url` references a metadata record.
+It is computed as for `provenance.source-digest` (section
+#link(<member-provenance-source-digest>)[6.1.4.10 "Member `provenance.source-digest`"])
+and binds the reference to the record as issued, for example to the
+record of an authorized action from which the dataset results.
 
 === Member `source`
 <member-source>
@@ -1224,13 +1233,13 @@ DataProvenance:
     origin-geography: $defs.geographic-regions-type
     date: String.Date
     generation-method: Sequence
-    source: String.URI                     # optional
-    origin: $defs.orga-type                # optional
-    previous-date: String.Date             # optional
-    generation-period: Mapping             # optional
-    format: Sequence                       # optional
-    sub-provenance: $defs.provenance-type  # optional
-    source-digest: Mapping                 # optional
+    source: String.URI                       # optional
+    origin: $defs.orga-type                  # optional
+    previous-date: String.Date               # optional
+    generation-period: Mapping               # optional
+    format: Sequence                         # optional
+    sub-provenance: $defs.provenance-type    # optional
+    source-digest: $defs.record-digest-type  # optional
   # ...
 ```
 
@@ -1477,10 +1486,8 @@ DataProvenance:
         end: String.DateTime    # optional
       format:  # optional
         - String.Enum
-      sub-provenance: $defs.provenance-type  # optional
-      source-digest:  # optional
-        algorithm: String
-        value: String.Pattern
+      sub-provenance: $defs.provenance-type    # optional
+      source-digest: $defs.record-digest-type  # optional
     # ...
   # ...
 ```
@@ -1491,7 +1498,8 @@ The `provenance.source-digest` member records a cryptographic digest of
 the metadata record that `provenance.source` references, computed when
 the current record is issued. It lets a consumer who retrieves the
 referenced record check that it is the record the current one was issued
-against.
+against. If `provenance.source-digest` is present, `provenance.source`
+MUST be present.
 
 ```yaml
 DataProvenance:
@@ -1507,7 +1515,14 @@ DataProvenance:
 The value MUST contain the members `algorithm` and `value`. The
 `algorithm` member names the digest algorithm, for example `sha256`, and
 MUST be a non-empty string. The `value` member MUST be the hex-encoded
-digest value with at least 32 hexadecimal digits.
+digest value with at least 32 hexadecimal digits. The `value` member
+MUST be the full, untruncated output of the algorithm.
+
+The digest MUST be computed over the referenced metadata record in the
+canonical form of the JSON Canonicalization Scheme
+\[#link(<RFC8785>)[RFC8785]\], encoded in UTF-8, without any compression
+or signing envelope applied. A consumer who retrieves the record in any
+serialization or envelope can thus recompute the digest and compare it.
 
 #emph[Example 1:]#box()<member-provenance-source-digest-eg-1>
 
@@ -2134,6 +2149,8 @@ itself.
     resource.],
     [3], [category], [ReferenceCategory], [0..1], [Whether this
     reference is external or self-referential.],
+    [4], [digest], [RecordDigest], [0..1], [A cryptographic digest of
+    the metadata record that `url` references, computed at issuance.],
   )]
   , caption: [Type `Reference` (Record)]
   , kind: table
@@ -2302,28 +2319,13 @@ The `provenance` member describes the provenance of the dataset.
     media type of the data within the dataset.],
     [9], [sub-provenance], [Provenance], [0..1], [Nested provenance
     information for a component of this dataset.],
-    [10], [source-digest], [SourceDigest], [0..1], [A cryptographic
+    [10], [source-digest], [RecordDigest], [0..1], [A cryptographic
     digest of the record referenced by `source`, computed at issuance.],
   )]
   , caption: [Type `Provenance` (Record)]
   , kind: table
   )
 <tab:provenance-record>
-
-#figure(
-  align(center)[#table(
-    columns: (4%, 22%, 22%, 6%, 46%),
-    align: (right,left,left,left,left,),
-    table.header([ID], [Name], [Type], [\#], [Description],),
-    table.hline(),
-    [1], [algorithm], [String], [1], [Digest algorithm identifier
-    (e.g.~sha256, sha384, sha512).],
-    [2], [value], [String], [1], [The digest value, hex-encoded.],
-  )]
-  , caption: [Type `SourceDigest` (Record)]
-  , kind: table
-  )
-<tab:source-digest-record>
 
 #figure(
   align(center)[#table(
@@ -2656,6 +2658,21 @@ The following types are used in more than one of the sections above.
     align: (right,left,left,left,left,),
     table.header([ID], [Name], [Type], [\#], [Description],),
     table.hline(),
+    [1], [algorithm], [String], [1], [Digest algorithm identifier
+    (e.g.~sha256, sha384, sha512).],
+    [2], [value], [String], [1], [The full digest value, hex-encoded.],
+  )]
+  , caption: [Type `RecordDigest` (Record)]
+  , kind: table
+  )
+<tab:record-digest-record>
+
+#figure(
+  align(center)[#table(
+    columns: (4%, 22%, 22%, 6%, 46%),
+    align: (right,left,left,left,left,),
+    table.header([ID], [Name], [Type], [\#], [Description],),
+    table.hline(),
     [1], [legal-name], [String], [1], [The legal name of the
     organization.],
     [2], [address], [Address], [0..1], [The postal address of the
@@ -2820,6 +2837,23 @@ external signing envelope, for example a JSON Web Signature
 does not prescribe an envelope; the `proof` member
 (#link(<member-proof>)[6.1.6 "Member `proof`"]) remains available for
 proof material carried within the record itself.
+
+#quote(block: true)[
+A provenance record is issued once, when the publisher releases the
+dataset, and its `use` member states what may be done with the data.
+Decisions to use the data come later, from many downstream parties, and
+a single dataset may lead to many of them. Records outside this
+specification, such as the decision records of those parties, can
+therefore refer to a provenance record by its URI and a digest of it,
+computed as for `provenance.source-digest`
+(#link(<member-provenance-source-digest>)[6.1.4.10 "Member `provenance.source-digest`"]),
+which binds the outside record to the provenance record as issued. Where
+a dataset itself results from an authorized action, for example an agent
+generating or transforming data under an approval, the record of that
+action is part of the dataset's history and belongs in its provenance,
+for example as an entry of `set.references` with a `digest`
+(#link(<member-set-references>)[6.1.2.10 "Member `set.references`"]).
+]
 
 The `set.tracking.id` and `source.id` fields provide identifiers for the
 record and the described dataset respectively, but do not themselves
@@ -3034,6 +3068,11 @@ Lowercase in RFC 2119 Key Words], BCP 14, RFC 8174, May 2017.
 Notation (JSON) Data Interchange Format", RFC 8259, DOI
 10.17487/RFC8259, December 2017,
 #link("http://www.rfc-editor.org/info/rfc8259").
+
+#strong[\[]<RFC8785>#strong[RFC8785\]] Rundgren, A., Jordan, B., and S.
+Erdtman, "JSON Canonicalization Scheme (JCS)", RFC 8785, DOI
+10.17487/RFC8785, June 2020,
+#link("https://www.rfc-editor.org/info/rfc8785").
 
 #heading(level: 2, numbering: none)[B.2 Informative References]
 <informative-references>

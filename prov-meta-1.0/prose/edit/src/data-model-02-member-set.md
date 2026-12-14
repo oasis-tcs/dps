@@ -308,7 +308,7 @@ The optional `legacy-version` member traces entries back to historic, DP-Core-un
 
 *Example 1:*
 
-```json
+```{.json twin="data-model-02-member-set_member-set-tracking-revision-history_example-1.json"}
 [
   {
     "date": "2000-01-01T01:01:01Z",
@@ -395,7 +395,7 @@ DataProvenance:
 
 *Example 1:*
 
-```json
+```{.json twin="data-model-02-member-set_member-set-tracking-aliases_example-1.json"}
 ["0bacba95-ceb9-4fae-bf07-d5683a9481c1"]
 ```
 
@@ -426,7 +426,7 @@ DataProvenance:
 
 *Example 1:*
 
-```json
+```{.json twin="data-model-02-member-set_member-set-tracking-generator_example-1.json"}
 {
   "engine": {"name": "DPCoreX", "version": "1.0.0"},
   "date": "2025-01-15T10:00:00Z"
@@ -492,7 +492,7 @@ DataProvenance:
 
 *Example 1:*
 
-```json
+```{.json twin="data-model-02-member-set_member-set-acknowledgments_example-1.json"}
 [
   {
     "names": ["A. Big Data"],
@@ -530,7 +530,7 @@ DataProvenance:
 #### Member `set.references` {#member-set-references}
 
 The `set.references` member contains a list of references associated with this metadata set.
-Each reference MUST have a `summary` and a `url`. The optional member `category` MAY also be present.
+Each reference MUST have a `summary` and a `url`. The optional members `category` and `digest` MAY also be present.
 The `category` value MUST be one of: `external`, `self`.
 
 ```{.yaml json-path="$..set.properties.references['$ref']"}
@@ -541,10 +541,16 @@ DataProvenance:
     references:  # optional
       - summary: String
         url: String.URI
-        category: String.Enum  # optional
+        category: String.Enum             # optional
+        digest: $defs.record-digest-type  # optional
   # ...
 ```
 
 - `summary`: A short description of what this reference refers to.
 - `url`: The URL of the referenced resource.
 - `category`: Whether this reference is external or self-referential (default: `external`).
+- `digest`: A cryptographic digest of the metadata record that `url` references, computed at issuance.
+
+A `digest` is only meaningful when `url` references a metadata record.
+It is computed as for `provenance.source-digest` (section [sec](#member-provenance-source-digest)) and binds the reference
+to the record as issued, for example to the record of an authorized action from which the dataset results.

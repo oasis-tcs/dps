@@ -25,6 +25,11 @@ Implementations that rely on provenance metadata for access control, compliance,
 A Data Provenance Metadata document can also be carried inside an external signing envelope, for example a JSON Web Signature [cite](#RFC7515), a COSE structure [cite](#RFC9052), or a W3C Verifiable Credential [cite](#VC-DATA-MODEL-2.0).
 This specification does not prescribe an envelope; the `proof` member ([sec](#member-proof)) remains available for proof material carried within the record itself.
 
+> A provenance record is issued once, when the publisher releases the dataset, and its `use` member states what may be done with the data.
+> Decisions to use the data come later, from many downstream parties, and a single dataset may lead to many of them.
+> Records outside this specification, such as the decision records of those parties, can therefore refer to a provenance record by its URI and a digest of it, computed as for `provenance.source-digest` ([sec](#member-provenance-source-digest)), which binds the outside record to the provenance record as issued.
+> Where a dataset itself results from an authorized action, for example an agent generating or transforming data under an approval, the record of that action is part of the dataset's history and belongs in its provenance, for example as an entry of `set.references` with a `digest` ([sec](#member-set-references)).
+
 The `set.tracking.id` and `source.id` fields provide identifiers for the record and the described dataset respectively, but do not themselves provide integrity protection.
 
 Digests within a record, such as `source.id.hashes` and `provenance.source-digest`, are computed by the producer of the record.

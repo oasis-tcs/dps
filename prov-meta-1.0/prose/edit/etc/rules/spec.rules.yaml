@@ -101,6 +101,31 @@ rules:
       schemas:
         - ../../json/data-provenance.json
 
+  - id: DPS-TWINS
+    severity: BLOCKER
+    description: >-
+      Every JSON example is a twin (src/json-examples) its code block is derived from (nide derive), valid
+      as the schema member its Member heading names, or as a complete document
+    check:
+      type: twins
+      known:
+        - kind: content
+          key: data-model-05-member-use_member-use-classification_example-1.json
+          reason: >-
+            the example classifies a regulation as "pii", which the regulation code enum lacks (it has "pi"):
+            fix the example, or add the value to the schema
+
+  - id: DPS-SCHEMA-HEADINGS
+    severity: BLOCKER
+    description: >-
+      Every Member heading names a member of the JSON schema by its dotted path, and a heading that seems
+      to name a member gives it as Member `a.b.c` (a renamed member must not leave its section behind)
+    check:
+      type: schema-headings
+      schema: ../../json/data-provenance.json
+      property-heading: '^Member `(?P<path>\$?[\w.-]+)`$'
+      looks-like: '^Member\b|^`[\w.-]+`$'
+
   # The two HTML checks read build/injected.html: run them after rendering (make html quality).
   - id: DPS-HTML-WELLFORMED
     severity: BLOCKER
