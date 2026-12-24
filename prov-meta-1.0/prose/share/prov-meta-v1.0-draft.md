@@ -141,6 +141,8 @@ For license and copyright information, and complete status, please see [Annex A]
 			6.1.3.4 [Member `source.location`](#member-source-location)  
 			6.1.3.5 [Member `source.name`](#member-source-name)  
 			6.1.3.6 [Member `source.data-version`](#member-source-data-version)  
+			6.1.3.7 [Member `source.notes`](#member-source-notes)  
+			6.1.3.8 [Member `source.references`](#member-source-references)  
 		6.1.4 [Member `provenance`](#member-provenance)  
 			6.1.4.1 [Member `provenance.origin-geography`](#member-provenance-origin-geography)  
 			6.1.4.2 [Member `provenance.date`](#member-provenance-date)  
@@ -152,6 +154,7 @@ For license and copyright information, and complete status, please see [Annex A]
 			6.1.4.8 [Member `provenance.format`](#member-provenance-format)  
 			6.1.4.9 [Member `provenance.sub-provenance`](#member-provenance-sub-provenance)  
 			6.1.4.10 [Member `provenance.source-digest`](#member-provenance-source-digest)  
+			6.1.4.11 [Member `provenance.notes`](#member-provenance-notes)  
 		6.1.5 [Member `use`](#member-use)  
 			6.1.5.1 [Member `use.intended-purpose`](#member-use-intended-purpose)  
 			6.1.5.2 [Member `use.classification`](#member-use-classification)  
@@ -165,6 +168,7 @@ For license and copyright information, and complete status, please see [Annex A]
 			6.1.5.10 [Member `use.copyright`](#member-use-copyright)  
 			6.1.5.11 [Member `use.patent`](#member-use-patent)  
 			6.1.5.12 [Member `use.trademark`](#member-use-trademark)  
+			6.1.5.13 [Member `use.notes`](#member-use-notes)  
 		6.1.6 [Member `proof`](#member-proof)  
 7. [Provenance Schema](#provenance-schema)  
 	7.1 [Primary Metadata Elements](#primary-metadata-elements)  
@@ -590,7 +594,7 @@ DataProvenance:
       initial-release-date: String.DateTime
       revision-history: Sequence
       status: String.Enum
-      version: $defs.version-type
+      version: $defs.record-version-type
       aliases: Sequence   # optional
       generator: Mapping  # optional
     # ...
@@ -686,9 +690,9 @@ DataProvenance:
       # ...
       revision-history:
         - date: String.DateTime
-          number: $defs.version-type
+          version: $defs.record-version-type
           summary: String
-          legacy-version: String  # optional
+          legacy-version: $defs.version-label-type  # optional
       # ...
     # ...
   # ...
@@ -697,10 +701,20 @@ DataProvenance:
 Each revision item MUST contain the following members:
 
 - `date`: The date of the revision entry. MUST be a valid date-time string conforming to \[RFC 3339\].
-- `number`: The version number of the revision. MUST conform to `$defs.version-type` (integer or semantic versioning string).
+- `version`: The version of the DP-Core set that the revision produced. MUST conform to `$defs.record-version-type`.
 - `summary`: A short description of the changes made in this revision.
 
-The optional `legacy-version` member traces entries back to historic, DP-Core-unaware version strings.
+The versions of one DP-Core set form a chain that a consumer can order without knowing the producer:
+
+- Each value of `version` MUST occur only once in `set.tracking.revision-history`.
+- Versions are compared as integers, so `10` is greater than `9`.
+- An item with a greater `version` MUST NOT have an earlier `date` than an item with a smaller `version`.
+
+A producer MAY leave out versions, for example of revisions it never released.
+The order of the items in the sequence carries no meaning; a consumer orders them by `version`.
+
+The optional `legacy-version` member traces entries back to historic, DP-Core-unaware version labels.
+The value of `legacy-version` MUST conform to `$defs.version-label-type` when present; it is compared only for equality.
 
 *Example 1:*<a id='member-set-tracking-revision-history-eg-1'></a><a id='sec-6-1-2-5-4-eg-1'></a><a id='example-9'></a>
 
@@ -708,7 +722,7 @@ The optional `legacy-version` member traces entries back to historic, DP-Core-un
 [
   {
     "date": "2000-01-01T01:01:01Z",
-    "number": "1",
+    "version": "1",
     "summary": "Initial version."
   }
 ]
@@ -716,7 +730,8 @@ The optional `legacy-version` member traces entries back to historic, DP-Core-un
 
 ##### 6.1.2.5.5 Member `set.tracking.status`<a id='member-set-tracking-status'></a>
 
-The `set.tracking.status` member defines the draft status of the metadata set. This allows processing DP-Core sets of various maturity per version.
+The `set.tracking.status` member states how far the publisher stands behind the metadata set in its current version.
+This allows processing DP-Core sets of various maturity per version.
 
 ```yaml
 DataProvenance:
@@ -725,7 +740,7 @@ DataProvenance:
     # ...
     tracking:
       # ...
-      status: String.Enum  # draft | final | interim
+      status: String.Enum  # draft | final | interim | withdrawn
       # ...
     # ...
   # ...
@@ -736,6 +751,24 @@ The value of `set.tracking.status` MUST be one of the following:
 - `draft`
 - `final`
 - `interim`
+- `withdrawn`
+
+The values mean:
+
+- `draft`: the metadata set is in preparation; its statements may change without notice.
+- `final`: the publisher stands behind the statements of the metadata set.
+- `interim`: the publisher stands behind the statements known so far and expects to revise them.
+- `withdrawn`: the publisher no longer stands behind the statements of the metadata set,
+  for example because they turned out to be wrong or because the dataset must no longer be used.
+
+A withdrawal is a revision: the producer MUST advance `set.tracking.version` and add an item to
+`set.tracking.revision-history` whose `summary` states why the metadata set is withdrawn.
+A withdrawn metadata set MUST NOT be revised again; a producer who wants to make its statements again issues a new metadata set.
+Where a metadata set replaces the withdrawn one, the producer SHOULD reference it in `set.references`.
+
+A consumer MUST NOT treat the statements of a withdrawn metadata set as current.
+It MAY keep the metadata set, for example for audit; records that name it in `provenance.source` stay valid,
+and their consumers SHOULD check whether the metadata set they build on is withdrawn.
 
 ##### 6.1.2.5.6 Member `set.tracking.version`<a id='member-set-tracking-version'></a>
 
@@ -748,15 +781,16 @@ DataProvenance:
     # ...
     tracking:
       # ...
-      version: $defs.version-type
+      version: $defs.record-version-type
       # ...
     # ...
   # ...
 ```
 
-The value of `set.tracking.version` MUST conform to `$defs.version-type`, which requires either an integer or a semantic versioning string.
+The value of `set.tracking.version` MUST conform to `$defs.record-version-type`, a positive integer written as a string.
 
-The value of `set.tracking.version` MUST equal the value of `number` in the most recent item of `set.tracking.revision-history`, that is the item with the latest `date`.
+The value of `set.tracking.version` MUST equal the greatest `version` in `set.tracking.revision-history`.
+By the rules of that member, this is also the version of the item with the latest `date`.
 
 The `set.tracking.version` member versions the metadata set, not the dataset it describes, whose version is `source.data-version` ([6.1.3.6 "Member `source.data-version`"](#member-source-data-version)).
 A revision that changes only the metadata advances `set.tracking.version` and need not change `source.data-version`,
@@ -810,14 +844,15 @@ DataProvenance:
       generator:  # optional
         engine:
           name: String
-          version: $defs.version-type  # optional
+          version: $defs.version-label-type  # optional
         date: String.DateTime  # optional
     # ...
   # ...
 ```
 
 - `engine.name`: The name of the tool or system that produced the metadata set.
-- `engine.version`: The version of that tool. MUST conform to `$defs.version-type` when present.
+- `engine.version`: The version of that tool, as its maker writes it. MUST conform to `$defs.version-label-type` when present.
+  It is compared only for equality.
 - `date`: The date-time at which the metadata set was generated. MUST conform to \[RFC 3339\] when present.
 
 *Example 1:*<a id='member-set-tracking-generator-eg-1'></a><a id='sec-6-1-2-5-8-eg-1'></a><a id='example-12'></a>
@@ -901,8 +936,9 @@ DataProvenance:
 #### 6.1.2.9 Member `set.notes`<a id='member-set-notes'></a>
 
 The `set.notes` member contains a list of notes associated with this metadata set.
-Each note MUST have a `category` and `text`. The optional members `audience` and `title` MAY also be present.
-The `category` value MUST be one of: `description`, `details`, `faq`, `general`, `legal_disclaimer`, `other`, `summary`.
+Each note MUST have a `text`. The optional members `category`, `audience`, and `title` MAY also be present.
+The `category` value MUST be one of: `details`, `legal`, `limitation`, `summary`.
+A note without `category` is a `details` note.
 
 ```yaml
 DataProvenance:
@@ -910,16 +946,26 @@ DataProvenance:
   set:
     # ...
     notes:  # optional
-      - category: String.Enum
-        text: String
-        audience: String  # optional
-        title: String     # optional
+      - text: String
+        category: String.Enum  # optional
+        audience: String       # optional
+        title: String          # optional
     # ...
   # ...
 ```
 
-- `category`: The category of the note.
-- `text`: The content of the note, varying depending on type.
+- `text`: The content of the note.
+- `category`: What the note does for the reader:
+  - `summary`: a short overview, to be read first;
+  - `details`: supplemental information, the default; a question and its answer has the question as `title`;
+  - `limitation`: a known gap, bias, error, or caveat of the dataset or of a step in its provenance;
+  - `legal`: a legal statement that the structured members of `use` do not express,
+    such as a disclaimer or a condition of a data use agreement.
+
+A `legal` note applies to what the member it appears in describes:
+in `set.notes` to the metadata set itself, for example the terms under which the record may be redistributed;
+in `use.notes` and `source.notes` to the dataset.
+The license of the dataset belongs in `use.license` ([6.1.5.9 "Member `use.license`"](#member-use-license)), not in a note.
 - `audience`: The intended audience for the note.
 - `title`: A concise description of what is contained in the text of the note.
 
@@ -937,8 +983,8 @@ DataProvenance:
     references:  # optional
       - summary: String
         url: String.URI
-        category: String.Enum             # optional
-        digest: $defs.record-digest-type  # optional
+        category: String.Enum      # optional
+        digest: $defs.digest-type  # optional
   # ...
 ```
 
@@ -954,7 +1000,9 @@ to the record as issued, for example to the record of an authorized action from 
 ### 6.1.3 Member `source`<a id='member-source'></a>
 
 The `source` member characterizes the content and source of the dataset.
-All six of its members are required.
+The members `about`, `id`, `issuer`, `location`, and `name` are required.
+The member `data-version` is required when the dataset has a version of its own.
+The optional members `notes` and `references` MAY also be present.
 
 ```yaml
 DataProvenance:
@@ -965,7 +1013,9 @@ DataProvenance:
     issuer: $defs.orga-type
     location: String.URI
     name: String
-    data-version: $defs.version-type
+    data-version: $defs.version-label-type  # optional
+    notes: $defs.notes-type                 # optional
+    references: $defs.references-type       # optional
   # ...
 ```
 
@@ -1014,8 +1064,7 @@ DataProvenance:
     id:  # at least one of these members
       hashes:
         - tree-hashes:
-            - algorithm: String
-              value: String.Pattern
+            - $defs.digest-type
           path: String
       uris:
         - String.URI
@@ -1038,15 +1087,67 @@ The following identification methods are available:
 - `uuids`: A list of identifiers in UUID format.
 - `custom-ids`: A list of identifiers in any text format, each with a required `method` and `value`, and optional `tool` and `parameter-list`.
 
-The value of `algorithm` MUST be lowercase.
+The value of `algorithm` MUST conform to `$defs.digest-algorithm-type`:
+lowercase letters and digits, in parts separated by single hyphens or underscores.
+It is the name of a hash function or the name of a tree hash.
 
-*Examples:*
+With the name of a hash function, the value depends on what `path` names:
 
-- sha256
-- sha384
-- sha512
-- blake2b512
-- sha3-512
+- For a file, the value is the hash function over the content of the file.
+- For a folder, the value is the root of a Merkle tree \[[MERKLE](#MERKLE)\] of the folder.
+  The digest of a file is the hash function over its content.
+  The digest of a folder is the hash function over the canonical JSON \[[RFC8785](#RFC8785)\], encoded in UTF-8,
+  of an array with one item for each regular file and each folder directly in it, empty folders included:
+  the array `[name, kind, digest]` of its name, `"file"` or `"folder"`, and its digest in lowercase hexadecimal digits.
+  The items are in the order of their names, compared by UTF-16 code units as in \[[RFC8785](#RFC8785)\] section 3.2.3.
+  Symbolic links and other entries are left out.
+A producer SHOULD use the following names for the functions they name;
+they are the names of an in-toto digest set \[[IN-TOTO-DIGEST](#IN-TOTO-DIGEST)\]:
+
+| Name       | Hash function                            | Hexadecimal digits |
+|:-----------|:-----------------------------------------|-------------------:|
+| `blake2b`  | BLAKE2b, 512-bit output \[[RFC7693](#RFC7693)\] |                128 |
+| `blake3`   | BLAKE3, 256-bit output \[[BLAKE3](#BLAKE3)\]   |                 64 |
+| `sha256`   | SHA-256 \[[FIPS180-4](#FIPS180-4)\]               |                 64 |
+| `sha384`   | SHA-384 \[[FIPS180-4](#FIPS180-4)\]               |                 96 |
+| `sha512`   | SHA-512 \[[FIPS180-4](#FIPS180-4)\]               |                128 |
+| `sha3-256` | SHA3-256 \[[FIPS202](#FIPS202)\]                |                 64 |
+| `sha3-512` | SHA3-512 \[[FIPS202](#FIPS202)\]                |                128 |
+
+The names `md5` \[[RFC1321](#RFC1321)\] (32 hexadecimal digits), `sha1` \[[FIPS180-4](#FIPS180-4)\] (40),
+and `sha224` \[[FIPS180-4](#FIPS180-4)\] (56) also name the functions given.
+The functions `md5` and `sha1` no longer resist collisions;
+a producer MAY record such a hash where the issuer of the dataset publishes one,
+but SHOULD NOT let it be the only entry in `tree-hashes`.
+
+A tree hash gives one value for the regular files below the folder at `path`, by their names and contents,
+without the structure of a Merkle tree.
+Its name has the form `sha512-<combination>-<function>`, where `<combination>` is `xor` or `sorted`
+and `<function>` is the hash function of each file, one of
+`blake2` (BLAKE2b, 512-bit output), `blake3`, `md5`, `sha1`, `sha224`, `sha256`, `sha384`, or `sha512`.
+The value is calculated as follows:
+
+1. The files are the regular files below the folder, at any depth; symbolic links and other entries are not files.
+   The name of a file is its path relative to the folder, with `/` separating the parts, encoded in UTF-8.
+2. With `xor`, the hash of each file is the hash function over its name followed by its content,
+   and the hashes of all files are combined by bitwise exclusive or (no files: the empty byte string).
+3. With `sorted`, the hash of each file is the hash function over the length of its name in bytes
+   (an unsigned integer of 8 bytes, most significant byte first), its name, and its content,
+   and the hashes of all files are concatenated in the order of their names,
+   compared by UTF-16 code units as in \[[RFC8785](#RFC8785)\] section 3.2.3.
+4. The value is the SHA-512 hash \[[FIPS180-4](#FIPS180-4)\] of the result of step 2 or 3.
+
+A tree hash with `xor` notices accidental change: equal file hashes cancel each other,
+and nothing separates a name from the content that follows it.
+A consumer MUST NOT rely on a tree hash with `xor` against a party who chooses the files;
+a producer SHOULD use `sorted` where that matters.
+
+The entries of `tree-hashes` are digests of the type `$defs.digest-type`.
+Its `value` MUST be the full, untruncated output of the algorithm, hex-encoded:
+for the names of hash functions above exactly the number of hexadecimal digits given,
+for a tree hash 128 hexadecimal digits (the output of SHA-512),
+and for any other name at least 32 hexadecimal digits.
+A consumer that meets a shorter value for a name it knows MUST treat the entry as not matching.
 
 `source.id` identifies the dataset itself. It is distinct from `set.tracking.id`, which identifies this metadata record.
 
@@ -1139,11 +1240,19 @@ DataProvenance:
   # ...
   source:
     # ...
-    data-version: $defs.version-type
+    data-version: $defs.version-label-type  # optional
+    # ...
   # ...
 ```
 
-The value of `source.data-version` MUST conform to `$defs.version-type`, which requires either an integer or a semantic versioning string.
+The value of `source.data-version` MUST conform to `$defs.version-label-type`.
+It is the version as the issuer of the dataset writes it, for example `5.0`, `2026-09-17`, `v1.0.0`, a commit hash, or a release tag.
+
+A consumer MUST compare values of `source.data-version` only for equality and MUST NOT infer an order from them;
+whether one version of a dataset supersedes another is stated by the provenance chain ([6.1.4.4 "Member `provenance.source`"](#member-provenance-source)), not by the label.
+
+When the dataset has no version of its own, a producer MUST omit `source.data-version` and MUST NOT invent one;
+`source.id` ([6.1.3.2 "Member `source.id`"](#member-source-id)) then identifies the dataset, and `source.id.hashes` pins its content.
 
 The `source.data-version` member versions the dataset, independently of the version of the metadata set in `set.tracking.version` ([6.1.2.5.6 "Member `set.tracking.version`"](#member-set-tracking-version)).
 A revision that changes only the metadata need not advance it, so the two values can differ (see the lineage example in [C.4 "Lineage Example"](#lineage-example)).
@@ -1155,12 +1264,56 @@ A revision that changes only the metadata need not advance it, so the two values
 2.0.0
 ```
 
+#### 6.1.3.7 Member `source.notes`<a id='member-source-notes'></a>
+
+The `source.notes` member contains notes about the dataset itself,
+for example which files a tree hash in `source.id.hashes` leaves out and why, or how the dataset is organized.
+
+```yaml
+DataProvenance:
+  # ...
+  source:
+    # ...
+    notes:  # optional
+      - text: String
+        category: String.Enum  # optional
+        audience: String       # optional
+        title: String          # optional
+    # ...
+  # ...
+```
+
+The value of `source.notes` MUST conform to `$defs.notes-type`; the members of a note are described in [6.1.2.9 "Member `set.notes`"](#member-set-notes).
+A note belongs to the member it appears in. It explains, and it does not change what the other members state;
+where a note and a member disagree, the member applies.
+
+#### 6.1.3.8 Member `source.references`<a id='member-source-references'></a>
+
+The `source.references` member contains references to documentation of the dataset,
+for example a datasheet, a data card, a paper that describes the dataset, or a manifest of its files.
+
+```yaml
+DataProvenance:
+  # ...
+  source:
+    # ...
+    references:  # optional
+      - summary: String
+        url: String.URI
+        category: String.Enum      # optional
+        digest: $defs.digest-type  # optional
+  # ...
+```
+
+The value of `source.references` MUST conform to `$defs.references-type`; the members of a reference are described in [6.1.2.10 "Member `set.references`"](#member-set-references).
+References about the metadata set rather than the dataset belong in `set.references`.
+
 ### 6.1.4 Member `provenance`<a id='member-provenance'></a>
 
 The `provenance` member describes the provenance of the dataset.
 
 The required members are `origin-geography`, `date`, and `generation-method`.
-The optional members `source`, `origin`, `previous-date`, `generation-period`, `format`, and `sub-provenance` MAY also be present.
+The optional members `source`, `origin`, `previous-date`, `generation-period`, `format`, `sub-provenance`, `source-digest`, and `notes` MAY also be present.
 
 ```yaml
 DataProvenance:
@@ -1169,17 +1322,18 @@ DataProvenance:
     origin-geography: $defs.geographic-regions-type
     date: String.Date
     generation-method: Sequence
-    source: String.URI                       # optional
-    origin: $defs.orga-type                  # optional
-    previous-date: String.Date               # optional
-    generation-period: Mapping               # optional
-    format: Sequence                         # optional
-    sub-provenance: $defs.provenance-type    # optional
-    source-digest: $defs.record-digest-type  # optional
+    source: String.URI                     # optional
+    origin: $defs.orga-type                # optional
+    previous-date: String.Date             # optional
+    generation-period: Mapping             # optional
+    format: Sequence                       # optional
+    sub-provenance: $defs.provenance-type  # optional
+    source-digest: $defs.digest-type       # optional
+    notes: $defs.notes-type                # optional
   # ...
 ```
 
-The required members of `provenance` are described in subsections 7.1.4.1–7.1.4.3; optional members in 7.1.4.4–7.1.4.9.
+The members of `provenance` are described in the following subsections, the required ones first.
 
 #### 6.1.4.1 Member `provenance.origin-geography`<a id='member-provenance-origin-geography'></a>
 
@@ -1396,8 +1550,9 @@ DataProvenance:
         end: String.DateTime    # optional
       format:  # optional
         - String.Enum
-      sub-provenance: $defs.provenance-type    # optional
-      source-digest: $defs.record-digest-type  # optional
+      sub-provenance: $defs.provenance-type  # optional
+      source-digest: $defs.digest-type       # optional
+      notes: $defs.notes-type                # optional
     # ...
   # ...
 ```
@@ -1415,15 +1570,17 @@ DataProvenance:
   provenance:
     # ...
     source-digest:  # optional
-      algorithm: String
+      algorithm: $defs.digest-algorithm-type
       value: String.Pattern
+    # ...
   # ...
 ```
 
 The value MUST contain the members `algorithm` and `value`.
-The `algorithm` member names the digest algorithm, for example `sha256`, and MUST be a non-empty string.
+The `algorithm` member names the hash function, for example `sha256`, and MUST conform to `$defs.digest-algorithm-type`; it SHOULD be one of the names of hash functions in [6.1.3.2 "Member `source.id`"](#member-source-id).
 The `value` member MUST be the hex-encoded digest value with at least 32 hexadecimal digits.
-The `value` member MUST be the full, untruncated output of the algorithm.
+The `value` member MUST be the full, untruncated output of the algorithm;
+for the names of hash functions in [6.1.3.2 "Member `source.id`"](#member-source-id) it has exactly the number of hexadecimal digits given there.
 
 The digest MUST be computed over the referenced metadata record in the canonical form of the JSON Canonicalization Scheme
 \[[RFC8785](#RFC8785)\], encoded in UTF-8, without any compression or signing envelope applied.
@@ -1438,11 +1595,34 @@ A consumer who retrieves the record in any serialization or envelope can thus re
 }
 ```
 
+#### 6.1.4.11 Member `provenance.notes`<a id='member-provenance-notes'></a>
+
+The `provenance.notes` member contains notes about how the data came to be,
+for example a processing step that the structured members cannot express.
+In `provenance.sub-provenance`, the notes belong to that earlier step.
+
+```yaml
+DataProvenance:
+  # ...
+  provenance:
+    # ...
+    notes:  # optional
+      - text: String
+        category: String.Enum  # optional
+        audience: String       # optional
+        title: String          # optional
+  # ...
+```
+
+The value of `provenance.notes` MUST conform to `$defs.notes-type`; the members of a note are described in [6.1.2.9 "Member `set.notes`"](#member-set-notes).
+A note belongs to the member it appears in. It explains, and it does not change what the other members state;
+where a note and a member disagree, the member applies.
+
 ### 6.1.5 Member `use`<a id='member-use'></a>
 
 The `use` member describes legal use and restrictions that apply to the dataset.
 
-The only required member is `intended-purpose`. All other members are optional.
+The only required member is `intended-purpose`. All other members are optional, `notes` among them.
 
 ```yaml
 DataProvenance:
@@ -1460,6 +1640,7 @@ DataProvenance:
     copyright: Sequence                                 # optional
     patent: Sequence                                    # optional
     trademark: Sequence                                 # optional
+    notes: $defs.notes-type                             # optional
   # ...
 ```
 
@@ -1724,8 +1905,31 @@ DataProvenance:
     # ...
     trademark:  # optional
       - String
+    # ...
   # ...
 ```
+
+#### 6.1.5.13 Member `use.notes`<a id='member-use-notes'></a>
+
+The `use.notes` member contains notes about the use of the dataset and its restrictions,
+for example conditions that apply in addition to a license.
+
+```yaml
+DataProvenance:
+  # ...
+  use:
+    # ...
+    notes:  # optional
+      - text: String
+        category: String.Enum  # optional
+        audience: String       # optional
+        title: String          # optional
+  # ...
+```
+
+The value of `use.notes` MUST conform to `$defs.notes-type`; the members of a note are described in [6.1.2.9 "Member `set.notes`"](#member-set-notes).
+A note belongs to the member it appears in. It explains, and it does not change what the other members state;
+where a note and a member disagree, the member applies.
 
 ### 6.1.6 Member `proof`<a id='member-proof'></a>
 
@@ -1832,9 +2036,9 @@ Table 5: Type `Tracking` (Record)
 |  1 | current-release-date | String /date-time | 1     | The date when the current revision of this document was released.                                                                            |
 |  2 | id                   | String            | 1     | A unique identifier for this metadata set, assigned and maintained by the original issuing authority. MUST NOT start or end with whitespace. |
 |  3 | initial-release-date | String /date-time | 1     | The date when this metadata set was first published.                                                                                         |
-|  4 | revision-history     | Revision          | 1..\* | One revision item for each version of the metadata set, including the initial one.                                                           |
-|  5 | status               | TrackingStatus    | 1     | The draft status of the metadata set.                                                                                                        |
-|  6 | version              | Version           | 1     | The version of the current metadata set.                                                                                                     |
+|  4 | revision-history     | Revision          | 1..\* | One revision item for each version of the metadata set, including the initial one; each version appears once.                                |
+|  5 | status               | TrackingStatus    | 1     | The status of the metadata set: how far its publisher stands behind it.                                                                      |
+|  6 | version              | RecordVersion     | 1     | The version of the current metadata set; it equals the greatest `version` in `revision-history`.                                             |
 |  7 | aliases              | String            | 0..\* | Alternate names for this metadata set.                                                                                                       |
 |  8 | generator            | Generator         | 0..1  | Information about the engine that generated this metadata set.                                                                               |
 
@@ -1843,23 +2047,24 @@ Table 5: Type `Tracking` (Record)
 <a id="tab:tracking-status-enum"></a>
 Table 6: Type `TrackingStatus` (Enumerated)
 
-| ID | Item    | Description                          |
-|---:|:--------|:-------------------------------------|
-|  1 | draft   | The metadata set is a draft.         |
-|  2 | final   | The metadata set is final.           |
-|  3 | interim | The metadata set has interim status. |
+| ID | Item      | Description                                                                         |
+|---:|:----------|:------------------------------------------------------------------------------------|
+|  1 | draft     | The metadata set is in preparation; its statements may change without notice.       |
+|  2 | final     | The publisher stands behind the statements of the metadata set.                     |
+|  3 | interim   | The publisher stands behind the statements known so far and expects to revise them. |
+|  4 | withdrawn | The publisher no longer stands behind the statements of the metadata set.           |
 
 
 
 <a id="tab:revision-record"></a>
 Table 7: Type `Revision` (Record)
 
-| ID | Name           | Type              | \#   | Description                                                                                                    |
-|---:|:---------------|:------------------|:-----|:---------------------------------------------------------------------------------------------------------------|
-|  1 | date           | String /date-time | 1    | The date of this revision entry.                                                                               |
-|  2 | number         | Version           | 1    | The version number of this revision.                                                                           |
-|  3 | summary        | String            | 1    | A short description of the changes in this revision.                                                           |
-|  4 | legacy-version | String            | 0..1 | A version string from an existing set with the same content, tracing from DP-Core compliant to historic items. |
+| ID | Name           | Type              | \#   | Description                                                                                                   |
+|---:|:---------------|:------------------|:-----|:--------------------------------------------------------------------------------------------------------------|
+|  1 | date           | String /date-time | 1    | The date of this revision entry.                                                                              |
+|  2 | version        | RecordVersion     | 1    | The version of the metadata set that this revision produced.                                                  |
+|  3 | summary        | String            | 1    | A short description of the changes in this revision.                                                          |
+|  4 | legacy-version | VersionLabel      | 0..1 | A version label from an existing set with the same content, tracing from DP-Core compliant to historic items. |
 
 
 
@@ -1876,37 +2081,34 @@ Table 8: Type `Generator` (Record)
 <a id="tab:generator-engine-record"></a>
 Table 9: Type `GeneratorEngine` (Record)
 
-| ID | Name    | Type    | \#   | Description                                                 |
-|---:|:--------|:--------|:-----|:------------------------------------------------------------|
-|  1 | name    | String  | 1    | The name of the engine that generated this metadata set.    |
-|  2 | version | Version | 0..1 | The version of the engine that generated this metadata set. |
+| ID | Name    | Type         | \#   | Description                                                                         |
+|---:|:--------|:-------------|:-----|:------------------------------------------------------------------------------------|
+|  1 | name    | String       | 1    | The name of the engine that generated this metadata set.                            |
+|  2 | version | VersionLabel | 0..1 | The version of the engine that generated this metadata set, as its maker writes it. |
 
 
 
 <a id="tab:note-record"></a>
 Table 10: Type `Note` (Record)
 
-| ID | Name     | Type         | \#   | Description                                                         |
-|---:|:---------|:-------------|:-----|:--------------------------------------------------------------------|
-|  1 | category | NoteCategory | 1    | The category of the note.                                           |
-|  2 | text     | String       | 1    | The content of the note, varying depending on type.                 |
-|  3 | audience | String       | 0..1 | The intended audience for the note.                                 |
-|  4 | title    | String       | 0..1 | A concise description of what is contained in the text of the note. |
+| ID | Name     | Type         | \#   | Description                                                                       |
+|---:|:---------|:-------------|:-----|:----------------------------------------------------------------------------------|
+|  1 | text     | String       | 1    | The content of the note.                                                          |
+|  2 | category | NoteCategory | 0..1 | What the note does for the reader; a note without a category is a `details` note. |
+|  3 | audience | String       | 0..1 | The intended audience for the note.                                               |
+|  4 | title    | String       | 0..1 | A concise description of what is contained in the text of the note.               |
 
 
 
 <a id="tab:note-category-enum"></a>
 Table 11: Type `NoteCategory` (Enumerated)
 
-| ID | Item             | Description                                    |
-|---:|:-----------------|:-----------------------------------------------|
-|  1 | description      | A descriptive note about the subject.          |
-|  2 | details          | A note with detailed supplemental information. |
-|  3 | faq              | A note in frequently-asked-questions format.   |
-|  4 | general          | A general note.                                |
-|  5 | legal_disclaimer | A note containing a legal disclaimer.          |
-|  6 | other            | A note that does not fit other categories.     |
-|  7 | summary          | A summary note.                                |
+| ID | Item       | Description                                                                                                                         |
+|---:|:-----------|:------------------------------------------------------------------------------------------------------------------------------------|
+|  1 | details    | Supplemental information; a question and its answer has the question as title.                                                      |
+|  2 | legal      | A legal statement that the structured members of `use` do not express, such as a disclaimer or a condition of a data use agreement. |
+|  3 | limitation | A known gap, bias, error, or caveat of the dataset or of a step in its provenance.                                                  |
+|  4 | summary    | A short overview, to be read first.                                                                                                 |
 
 
 
@@ -1918,7 +2120,7 @@ Table 12: Type `Reference` (Record)
 |  1 | summary  | String            | 1    | A short description of what this reference refers to.                                      |
 |  2 | url      | String /uri       | 1    | The URL of the referenced resource.                                                        |
 |  3 | category | ReferenceCategory | 0..1 | Whether this reference is external or self-referential.                                    |
-|  4 | digest   | RecordDigest      | 0..1 | A cryptographic digest of the metadata record that `url` references, computed at issuance. |
+|  4 | digest   | Digest            | 0..1 | A cryptographic digest of the metadata record that `url` references, computed at issuance. |
 
 
 
@@ -1939,14 +2141,16 @@ The `source` member characterizes the content and source of the dataset.
 <a id="tab:source-record"></a>
 Table 14: Type `Source` (Record)
 
-| ID | Name         | Type         | \#    | Description                                                                      |
-|---:|:-------------|:-------------|:------|:---------------------------------------------------------------------------------|
-|  1 | about        | About        | 1     | A detailed narrative explaining the contents, scope, and purpose of the dataset. |
-|  2 | id           | Identity     | 1     | A unique identifier for this dataset, using at least one identification method.  |
-|  3 | issuer       | Organization | 1..\* | The legal entity or entities responsible for creating the dataset.               |
-|  4 | location     | String /uri  | 1     | The web address where this dataset's metadata is published and can be accessed.  |
-|  5 | name         | String       | 1     | The official name of the dataset.                                                |
-|  6 | data-version | Version      | 1     | The version of the dataset this metadata set describes.                          |
+| ID | Name         | Type         | \#    | Description                                                                                                                         |
+|---:|:-------------|:-------------|:------|:------------------------------------------------------------------------------------------------------------------------------------|
+|  1 | about        | About        | 1     | A detailed narrative explaining the contents, scope, and purpose of the dataset.                                                    |
+|  2 | id           | Identity     | 1     | A unique identifier for this dataset, using at least one identification method.                                                     |
+|  3 | issuer       | Organization | 1..\* | The legal entity or entities responsible for creating the dataset.                                                                  |
+|  4 | location     | String /uri  | 1     | The web address where this dataset's metadata is published and can be accessed.                                                     |
+|  5 | name         | String       | 1     | The official name of the dataset.                                                                                                   |
+|  6 | data-version | VersionLabel | 0..1  | The version of the dataset this metadata set describes, as its issuer writes it; absent when the dataset has no version of its own. |
+|  7 | notes        | Note         | 0..\* | Notes about the dataset itself.                                                                                                     |
+|  8 | references   | Reference    | 0..\* | References to documentation of the dataset, such as datasheets, data cards, papers, or manifests.                                   |
 
 
 
@@ -1978,25 +2182,15 @@ Table 16: Type `Identity` (Map)
 <a id="tab:hash-entry-record"></a>
 Table 17: Type `HashEntry` (Record)
 
-| ID | Name        | Type     | \#    | Description                                                              |
-|---:|:------------|:---------|:------|:-------------------------------------------------------------------------|
-|  1 | tree-hashes | TreeHash | 1..\* | The cryptographic hash values for this file or tree.                     |
-|  2 | path        | String   | 1     | The path (file or filesystem tree root) identified by these hash values. |
-
-
-
-<a id="tab:tree-hash-record"></a>
-Table 18: Type `TreeHash` (Record)
-
-| ID | Name      | Type   | \# | Description                                                              |
-|---:|:----------|:-------|:---|:-------------------------------------------------------------------------|
-|  1 | algorithm | String | 1  | The name of the hash or tree/seal algorithm used to calculate the value. |
-|  2 | value     | String | 1  | The cryptographic hash value in hexadecimal representation.              |
+| ID | Name        | Type   | \#    | Description                                                              |
+|---:|:------------|:-------|:------|:-------------------------------------------------------------------------|
+|  1 | tree-hashes | Digest | 1..\* | The cryptographic hash values for this file or tree.                     |
+|  2 | path        | String | 1     | The path (file or filesystem tree root) identified by these hash values. |
 
 
 
 <a id="tab:custom-id-record"></a>
-Table 19: Type `CustomId` (Record)
+Table 18: Type `CustomId` (Record)
 
 | ID | Name           | Type   | \#    | Description                                            |
 |---:|:---------------|:-------|:------|:-------------------------------------------------------|
@@ -2012,7 +2206,7 @@ The `provenance` member describes the provenance of the dataset.
 
 
 <a id="tab:provenance-record"></a>
-Table 20: Type `Provenance` (Record)
+Table 19: Type `Provenance` (Record)
 
 | ID | Name              | Type             | \#    | Description                                                                                  |
 |---:|:------------------|:-----------------|:------|:---------------------------------------------------------------------------------------------|
@@ -2025,12 +2219,13 @@ Table 20: Type `Provenance` (Record)
 |  7 | generation-period | GenerationPeriod | 0..1  | The span of time during which the data was collected or generated.                           |
 |  8 | format            | ModalityFormat   | 0..\* | Describes the modality or media type of the data within the dataset.                         |
 |  9 | sub-provenance    | Provenance       | 0..1  | Nested provenance information for a component of this dataset.                               |
-| 10 | source-digest     | RecordDigest     | 0..1  | A cryptographic digest of the record referenced by `source`, computed at issuance.           |
+| 10 | source-digest     | Digest           | 0..1  | A cryptographic digest of the record referenced by `source`, computed at issuance.           |
+| 11 | notes             | Note             | 0..\* | Notes about how the data came to be, at the step of the provenance chain they appear in.     |
 
 
 
 <a id="tab:generation-period-record"></a>
-Table 21: Type `GenerationPeriod` (Record)
+Table 20: Type `GenerationPeriod` (Record)
 
 | ID | Name  | Type              | \#   | Description                                            |
 |---:|:------|:------------------|:-----|:-------------------------------------------------------|
@@ -2040,7 +2235,7 @@ Table 21: Type `GenerationPeriod` (Record)
 
 
 <a id="tab:generation-method-record"></a>
-Table 22: Type `GenerationMethod` (Record)
+Table 21: Type `GenerationMethod` (Record)
 
 | ID | Name             | Type                 | \#   | Description                                       |
 |---:|:-----------------|:---------------------|:-----|:--------------------------------------------------|
@@ -2051,7 +2246,7 @@ Table 22: Type `GenerationMethod` (Record)
 
 
 <a id="tab:generation-method-code-enum"></a>
-Table 23: Type `GenerationMethodCode` (Enumerated)
+Table 22: Type `GenerationMethodCode` (Enumerated)
 
 | ID | Item                     | Description                                            |
 |---:|:-------------------------|:-------------------------------------------------------|
@@ -2071,7 +2266,7 @@ Table 23: Type `GenerationMethodCode` (Enumerated)
 
 
 <a id="tab:modality-format-enum"></a>
-Table 24: Type `ModalityFormat` (Enumerated)
+Table 23: Type `ModalityFormat` (Enumerated)
 
 | ID | Item                     | Description                           |
 |---:|:-------------------------|:--------------------------------------|
@@ -2096,7 +2291,7 @@ The `use` member describes the legal use and restrictions applicable to the data
 
 
 <a id="tab:use-record"></a>
-Table 25: Type `Use` (Record)
+Table 24: Type `Use` (Record)
 
 | ID | Name                | Type             | \#    | Description                                                                               |
 |---:|:--------------------|:-----------------|:------|:------------------------------------------------------------------------------------------|
@@ -2112,11 +2307,12 @@ Table 25: Type `Use` (Record)
 | 10 | copyright           | String           | 0..\* | Copyright information covering proprietary information in the dataset.                    |
 | 11 | patent              | String           | 0..\* | Patent information covering proprietary information in the dataset.                       |
 | 12 | trademark           | String           | 0..\* | Trademark information covering proprietary information in the dataset.                    |
+| 13 | notes               | Note             | 0..\* | Notes about the use of the dataset and its restrictions.                                  |
 
 
 
 <a id="tab:purpose-record"></a>
-Table 26: Type `Purpose` (Record)
+Table 25: Type `Purpose` (Record)
 
 | ID | Name             | Type        | \#   | Description                                       |
 |---:|:-----------------|:------------|:-----|:--------------------------------------------------|
@@ -2127,7 +2323,7 @@ Table 26: Type `Purpose` (Record)
 
 
 <a id="tab:classification-record"></a>
-Table 27: Type `Classification` (Record)
+Table 26: Type `Classification` (Record)
 
 | ID | Name       | Type       | \#   | Description                                                                                   |
 |---:|:-----------|:-----------|:-----|:----------------------------------------------------------------------------------------------|
@@ -2138,7 +2334,7 @@ Table 27: Type `Classification` (Record)
 
 
 <a id="tab:regulation-record"></a>
-Table 28: Type `Regulation` (Record)
+Table 27: Type `Regulation` (Record)
 
 | ID | Name             | Type                | \#   | Description                                                  |
 |---:|:-----------------|:--------------------|:-----|:-------------------------------------------------------------|
@@ -2149,7 +2345,7 @@ Table 28: Type `Regulation` (Record)
 
 
 <a id="tab:confidentiality-code-enum"></a>
-Table 29: Type `ConfidentialityCode` (Enumerated)
+Table 28: Type `ConfidentialityCode` (Enumerated)
 
 | ID | Item  | Description                                       |
 |---:|:------|:--------------------------------------------------|
@@ -2164,7 +2360,7 @@ Table 29: Type `ConfidentialityCode` (Enumerated)
 
 
 <a id="tab:purpose-code-enum"></a>
-Table 30: Type `PurposeCode` (Enumerated)
+Table 29: Type `PurposeCode` (Enumerated)
 
 | ID | Item                      | Description                                           |
 |---:|:--------------------------|:------------------------------------------------------|
@@ -2181,7 +2377,7 @@ Table 30: Type `PurposeCode` (Enumerated)
 
 
 <a id="tab:data-risk-reducing-record"></a>
-Table 31: Type `DataRiskReducing` (Record)
+Table 30: Type `DataRiskReducing` (Record)
 
 | ID | Name          | Type           | \#    | Description                                                |
 |---:|:--------------|:---------------|:------|:-----------------------------------------------------------|
@@ -2194,7 +2390,7 @@ Table 31: Type `DataRiskReducing` (Record)
 
 
 <a id="tab:parameter-record"></a>
-Table 32: Type `Parameter` (Record)
+Table 31: Type `Parameter` (Record)
 
 | ID | Name  | Type   | \#   | Description          |
 |---:|:------|:-------|:-----|:---------------------|
@@ -2204,7 +2400,7 @@ Table 32: Type `Parameter` (Record)
 
 
 <a id="tab:data-technology-enum"></a>
-Table 33: Type `DataTechnology` (Enumerated)
+Table 32: Type `DataTechnology` (Enumerated)
 
 | ID | Item                           | Description                                                                                                                                                         |
 |---:|:-------------------------------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -2230,18 +2426,18 @@ Table 33: Type `DataTechnology` (Enumerated)
 The following types are used in more than one of the sections above.
 
 
-<a id="tab:record-digest-record"></a>
-Table 34: Type `RecordDigest` (Record)
+<a id="tab:digest-record"></a>
+Table 33: Type `Digest` (Record)
 
-| ID | Name      | Type   | \# | Description                                                |
-|---:|:----------|:-------|:---|:-----------------------------------------------------------|
-|  1 | algorithm | String | 1  | Digest algorithm identifier (e.g. sha256, sha384, sha512). |
-|  2 | value     | String | 1  | The full digest value, hex-encoded.                        |
+| ID | Name      | Type            | \# | Description                                                                                                   |
+|---:|:----------|:----------------|:---|:--------------------------------------------------------------------------------------------------------------|
+|  1 | algorithm | DigestAlgorithm | 1  | The hash function or tree hash that calculated the value (e.g. sha256, sha384, sha512, sha512-sorted-blake3). |
+|  2 | value     | String          | 1  | The full, untruncated digest value, hex-encoded.                                                              |
 
 
 
 <a id="tab:organization-record"></a>
-Table 35: Type `Organization` (Record)
+Table 34: Type `Organization` (Record)
 
 | ID | Name       | Type        | \#   | Description                             |
 |---:|:-----------|:------------|:-----|:----------------------------------------|
@@ -2254,7 +2450,7 @@ The value of `url` SHOULD use the `https` scheme.
 
 
 <a id="tab:address-array"></a>
-Table 36: Type `Address` (ArrayOf(String))
+Table 35: Type `Address` (ArrayOf(String))
 
 | Type Name | Type Definition | Description                                       |
 |:----------|:----------------|:--------------------------------------------------|
@@ -2263,7 +2459,7 @@ Table 36: Type `Address` (ArrayOf(String))
 
 
 <a id="tab:geographic-region-record"></a>
-Table 37: Type `GeographicRegion` (Record)
+Table 36: Type `GeographicRegion` (Record)
 
 | ID | Name    | Type   | \#   | Description                         |
 |---:|:--------|:-------|:-----|:------------------------------------|
@@ -2273,7 +2469,7 @@ Table 37: Type `GeographicRegion` (Record)
 
 
 <a id="tab:method-record"></a>
-Table 38: Type `Method` (Record)
+Table 37: Type `Method` (Record)
 
 | ID | Name             | Type   | \#   | Description                                                          |
 |---:|:-----------------|:-------|:-----|:---------------------------------------------------------------------|
@@ -2286,7 +2482,7 @@ The `Acknowledgment` type describes a contributor. At least one of its fields MU
 
 
 <a id="tab:acknowledgment-map"></a>
-Table 39: Type `Acknowledgment` (Map)
+Table 38: Type `Acknowledgment` (Map)
 
 | ID | Name         | Type        | \#    | Description                                             |
 |---:|:-------------|:------------|:------|:--------------------------------------------------------|
@@ -2297,17 +2493,35 @@ Table 39: Type `Acknowledgment` (Map)
 
 
 
-<a id="tab:version-string"></a>
-Table 40: Type `Version` (String)
+<a id="tab:digest-algorithm-string"></a>
+Table 39: Type `DigestAlgorithm` (String)
 
-| Type Name | Type Definition | Description                                                                           |
-|:----------|:----------------|:--------------------------------------------------------------------------------------|
-| Version   | String          | An integer or semantic versioning string. Examples: `"1"`, `"2.0.0"`, `"1.0.0-beta"`. |
+| Type Name       | Type Definition | Description                                                                                                                                                    |
+|:----------------|:----------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| DigestAlgorithm | String          | The name of a hash function, or of a tree hash over the files below a path: lowercase letters and digits, in parts separated by single hyphens or underscores. |
+
+
+
+<a id="tab:record-version-string"></a>
+Table 40: Type `RecordVersion` (String)
+
+| Type Name     | Type Definition | Description                                                                                                                                                 |
+|:--------------|:----------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| RecordVersion | String          | A version of the metadata set itself: a positive integer, written as a string without leading zeros. Versions of one metadata set are compared as integers. |
+
+
+
+<a id="tab:version-label-string"></a>
+Table 41: Type `VersionLabel` (String)
+
+| Type Name    | Type Definition | Description                                                                                                                                                                                                                     |
+|:-------------|:----------------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| VersionLabel | String          | A version of something a metadata set describes or names, such as a dataset or a tool, written as whoever versions it writes it. A label is compared only for equality, never for order. MUST NOT start or end with whitespace. |
 
 
 
 <a id="tab:language-string"></a>
-Table 41: Type `Language` (String)
+Table 42: Type `Language` (String)
 
 | Type Name | Type Definition | Description                                          |
 |:----------|:----------------|:-----------------------------------------------------|
@@ -2444,7 +2658,19 @@ Normative references are specific (identified by date of publication and/or edit
 
 The following documents are referenced in such a way that some or all of their content constitutes requirements of this document.
 
+**\[**<span id="BLAKE3" class="anchor"></span>**BLAKE3\]** O'Connor, J., Aumasson, J.-P., Neves, S., and Z. Wilcox-O'Hearn, "BLAKE3: One Function, Fast Everywhere", January 2020, <https://github.com/BLAKE3-team/BLAKE3-specs/blob/master/blake3.pdf>.
+
+**\[**<span id="FIPS180-4" class="anchor"></span>**FIPS180-4\]** National Institute of Standards and Technology, "Secure Hash Standard (SHS)", FIPS PUB 180-4, DOI 10.6028/NIST.FIPS.180-4, August 2015, <https://doi.org/10.6028/NIST.FIPS.180-4>.
+
+**\[**<span id="FIPS202" class="anchor"></span>**FIPS202\]** National Institute of Standards and Technology, "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions", FIPS PUB 202, DOI 10.6028/NIST.FIPS.202, August 2015, <https://doi.org/10.6028/NIST.FIPS.202>.
+
+**\[**<span id="IN-TOTO-DIGEST" class="anchor"></span>**IN-TOTO-DIGEST\]** in-toto, "DigestSet field type", in-toto Attestation Framework, specification version 1, <https://github.com/in-toto/attestation/blob/main/spec/v1/digest_set.md>.
+
+**\[**<span id="RFC1321" class="anchor"></span>**RFC1321\]** Rivest, R., "The MD5 Message-Digest Algorithm", RFC 1321, DOI 10.17487/RFC1321, April 1992, <https://www.rfc-editor.org/info/rfc1321>.
+
 **\[**<span id="RFC2119" class="anchor"></span>**RFC2119\]** _Key Words for Use in RFCs to Indicate Requirement Levels_, BCP 14, RFC 2119, March 1997\. \[Online\]. Available: https://www.rfc-editor.org/info/rfc2119
+
+**\[**<span id="RFC7693" class="anchor"></span>**RFC7693\]** Saarinen, M-J., Ed., and J-P. Aumasson, "The BLAKE2 Cryptographic Hash and Message Authentication Code (MAC)", RFC 7693, DOI 10.17487/RFC7693, November 2015, <https://www.rfc-editor.org/info/rfc7693>.
 
 **\[**<span id="RFC8174" class="anchor"></span>**RFC8174\]** _Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words_, BCP 14, RFC 8174, May 2017\. \[Online\]. Available: https://www.rfc-editor.org/info/rfc8174
 
@@ -2458,6 +2684,8 @@ The following referenced documents are not required for the application of this 
 
 
 **\[**<span id="CNSSI-4009" class="anchor"></span>**CNSSI-4009\]** _Committee on National Security Systems (CNSS) Glossary_, Committee on National Security Systems, CNSSI No. 4009, April 6, 2015, Available: https://nsarchive.gwu.edu/document/22385-document-08-committee-national-security
+
+**\[**<span id="MERKLE" class="anchor"></span>**MERKLE\]** Merkle, R., "A Digital Signature Based on a Conventional Encryption Function", Advances in Cryptology - CRYPTO '87, LNCS 293, pp. 369-378, DOI 10.1007/3-540-48184-2_32, 1988.
 
 **\[**<span id="RFC7515" class="anchor"></span>**RFC7515\]** Jones, M., Bradley, J., and N. Sakimura, "JSON Web Signature (JWS)", RFC 7515, DOI 10.17487/RFC7515, May 2015, <https://www.rfc-editor.org/info/rfc7515>.
 
@@ -2519,7 +2747,7 @@ The scenario is a single-issuer survey dataset with one generation method and on
       "revision-history": [
         {
           "date": "2026-06-30T00:00:00Z",
-          "number": "1",
+          "version": "1",
           "summary": "Initial release."
         }
       ],
@@ -2604,30 +2832,34 @@ Key features illustrated by this instance that are not present in the moderate e
 
 - **Set level**: All optional tracking fields are used, including `aliases` and `generator`
   (with engine name, version, and generation date). `source-language`, `notes`, and `references`
-  are present. The `notes` array contains two entries — a `legal_disclaimer` for the clinical
-  content and a `summary` note describing what changed in version 3. The `references` array
+  are present. The `notes` array contains two entries — a `legal` note with the terms of use of the record
+  itself and a `summary` note describing what changed in version 3. The `references` array
   demonstrates both `external` and `self` category values.
 - **Source level**: All four `identity` methods are used: `uuids`, `uris`, `hashes` (with a
   SHA-256 tree hash), and `custom-ids` (a DataCite DOI with tool parameters). Two `issuer`
   entries reflect the dual institutional origin. `scope` in `about` explicitly excludes
-  document types not covered.
+  document types not covered. Notes state what the tree hash covers and, as a `limitation`, where coverage is uneven; a reference points to the datasheet.
 - **Provenance level**: Three `generation-method` entries with different codes cover the full
   collection pipeline. `format` lists three media types. `origin` names the upstream data
   providers. `previous-date` establishes continuity with the prior version. `sub-provenance`
   records the provenance of the initial PubMed-only sub-corpus from the v1 release.
+  A note records where the de-identification happened.
 - **Use level**: Three `intended-purpose` entries (`pre-training`, `alignment`, `evaluation`).
   Three `classification` entries cover PHI, PI, and a free-text GDPR Article 9 entry using
   `code: other` with a `long-description`. Two `data-risk-reducing` entries document the NER-based
   redaction tool and the k-anonymity pipeline, each with `technology`, `parameters`, and `results`.
   All four geography restriction fields are populated (`processing-included`, `processing-excluded`,
   `storage-allowed`, `storage-forbidden`). `copyright`, `patent`, and `trademark` are present.
+  Two `legal` notes apply to the dataset: a disclaimer for the clinical content, and a restriction
+  from the data use agreements that applies whatever the license permits.
 
 The file `examples/dp-core-complete.json` contains this instance.
 
 ## C.4 Lineage Example<a id='lineage-example'></a>
 
 The lineage example is a real record exported from a live implementation (mnēSara);
-two internal identifiers in `source.about.content` are redacted, nothing else is changed.
+two internal identifiers in `source.about.content` are redacted,
+and the member `number` of each revision item is renamed to `version` as this specification now names it; nothing else is changed.
 It describes one document, a compliance report, across three revisions of the record:
 
 1. **Initial upload**: the record is created.
@@ -2646,7 +2878,7 @@ Values that differ, as here (`3` and `2`), are permitted, not an error.
 
 Key features illustrated by this instance:
 
-- **Set level**: three `revision-history` entries, the latest of which carries the `number` that
+- **Set level**: three `revision-history` entries, the latest of which carries the `version` that
   `set.tracking.version` repeats, and a publisher `namespace` under the implementer's own domain.
 - **Source level**: the document is identified both by a `uuids` entry and by a SHA-256 tree hash in `hashes`,
   and `location` uses the implementation's own URI scheme.
@@ -2666,17 +2898,17 @@ Key features illustrated by this instance:
       "revision-history": [
         {
           "date": "2026-10-16T15:12:50.009Z",
-          "number": "1",
+          "version": "1",
           "summary": "Initial version."
         },
         {
           "date": "2026-10-16T15:13:10.568Z",
-          "number": "2",
+          "version": "2",
           "summary": "Issuer and origin populated from extracted document entities."
         },
         {
           "date": "2026-10-16T15:16:57.452Z",
-          "number": "3",
+          "version": "3",
           "summary": "updated compliance report"
         }
       ],

@@ -100,6 +100,12 @@ rules:
       type: schema-enums
       schemas:
         - ../../json/data-provenance.json
+      known:
+        - kind: near-miss
+          value: blake2
+          reason: >-
+            the per-file function of a tree hash (sha512-<xor|sorted>-blake2) has the name the Go blowdown and
+            taksonomia give BLAKE2b-512; the plain name of the same function is blake2b (in-toto digest set)
 
   - id: DPS-TWINS
     severity: BLOCKER
