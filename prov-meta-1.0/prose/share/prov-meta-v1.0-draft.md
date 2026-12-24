@@ -1116,7 +1116,7 @@ they are the names of an in-toto digest set \[[IN-TOTO-DIGEST](#IN-TOTO-DIGEST)\
 
 The names `md5` \[[RFC1321](#RFC1321)\] (32 hexadecimal digits), `sha1` \[[FIPS180-4](#FIPS180-4)\] (40),
 and `sha224` \[[FIPS180-4](#FIPS180-4)\] (56) also name the functions given.
-The functions `md5` and `sha1` no longer resist collisions;
+The functions `md5` \[[RFC6151](#RFC6151)\] and `sha1` no longer resist collisions;
 a producer MAY record such a hash where the issuer of the dataset publishes one,
 but SHOULD NOT let it be the only entry in `tree-hashes`.
 
@@ -2658,7 +2658,7 @@ Normative references are specific (identified by date of publication and/or edit
 
 The following documents are referenced in such a way that some or all of their content constitutes requirements of this document.
 
-**\[**<span id="BLAKE3" class="anchor"></span>**BLAKE3\]** O'Connor, J., Aumasson, J.-P., Neves, S., and Z. Wilcox-O'Hearn, "BLAKE3: One Function, Fast Everywhere", January 2020, <https://github.com/BLAKE3-team/BLAKE3-specs/blob/master/blake3.pdf>.
+**\[**<span id="BLAKE3" class="anchor"></span>**BLAKE3\]** O'Connor, J., Aumasson, J.-P., Neves, S., and Z. Wilcox-O'Hearn, "BLAKE3: One Function, Fast Everywhere", January 2020, <https://github.com/BLAKE3-team/BLAKE3-specs>.
 
 **\[**<span id="FIPS180-4" class="anchor"></span>**FIPS180-4\]** National Institute of Standards and Technology, "Secure Hash Standard (SHS)", FIPS PUB 180-4, DOI 10.6028/NIST.FIPS.180-4, August 2015, <https://doi.org/10.6028/NIST.FIPS.180-4>.
 
@@ -2685,7 +2685,9 @@ The following referenced documents are not required for the application of this 
 
 **\[**<span id="CNSSI-4009" class="anchor"></span>**CNSSI-4009\]** _Committee on National Security Systems (CNSS) Glossary_, Committee on National Security Systems, CNSSI No. 4009, April 6, 2015, Available: https://nsarchive.gwu.edu/document/22385-document-08-committee-national-security
 
-**\[**<span id="MERKLE" class="anchor"></span>**MERKLE\]** Merkle, R., "A Digital Signature Based on a Conventional Encryption Function", Advances in Cryptology - CRYPTO '87, LNCS 293, pp. 369-378, DOI 10.1007/3-540-48184-2_32, 1988.
+**\[**<span id="MERKLE" class="anchor"></span>**MERKLE\]** Merkle, R.C., "A Digital Signature Based on a Conventional Encryption Function", in: Pomerance, C., Ed., Advances in Cryptology - CRYPTO '87, Lecture Notes in Computer Science, Vol. 293, Springer, Berlin, Heidelberg, 1987, <https://doi.org/10.1007/3-540-48184-2_32>.
+
+**\[**<span id="RFC6151" class="anchor"></span>**RFC6151\]** Turner, S. and L. Chen, "Updated Security Considerations for the MD5 Message-Digest and the HMAC-MD5 Algorithms", RFC 6151, DOI 10.17487/RFC6151, March 2011, <https://www.rfc-editor.org/info/rfc6151>.
 
 **\[**<span id="RFC7515" class="anchor"></span>**RFC7515\]** Jones, M., Bradley, J., and N. Sakimura, "JSON Web Signature (JWS)", RFC 7515, DOI 10.17487/RFC7515, May 2015, <https://www.rfc-editor.org/info/rfc7515>.
 

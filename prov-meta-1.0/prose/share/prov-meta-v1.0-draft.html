@@ -1235,8 +1235,8 @@ other entries are left out. A producer SHOULD use the following names for the fu
 </tr>
 </tbody>
 </table>
-<p>The names <code>md5</code> [<a href="#RFC1321">RFC1321</a>] (32 hexadecimal digits), <code>sha1</code> [<a href="#FIPS180-4">FIPS180-4</a>] (40), and <code>sha224</code> [<a href="#FIPS180-4">FIPS180-4</a>] (56) also name the functions given. The functions <code>md5</code> and <code>sha1</code> no longer resist collisions; a producer MAY
-record such a hash where the issuer of the dataset publishes one, but SHOULD NOT let it be the only entry in <code>tree-hashes</code>.</p>
+<p>The names <code>md5</code> [<a href="#RFC1321">RFC1321</a>] (32 hexadecimal digits), <code>sha1</code> [<a href="#FIPS180-4">FIPS180-4</a>] (40), and <code>sha224</code> [<a href="#FIPS180-4">FIPS180-4</a>] (56) also name the functions given. The functions <code>md5</code> [<a href="#RFC6151">RFC6151</a>] and <code>sha1</code> no longer
+resist collisions; a producer MAY record such a hash where the issuer of the dataset publishes one, but SHOULD NOT let it be the only entry in <code>tree-hashes</code>.</p>
 <p>A tree hash gives one value for the regular files below the folder at <code>path</code>, by their names and contents, without the structure of a Merkle tree. Its name has the form <code>sha512-&lt;combination&gt;-&lt;function&gt;</code>, where <code>&lt;combination&gt;</code> is <code>xor</code> or <code>sorted</code> and
 <code>&lt;function&gt;</code> is the hash function of each file, one of <code>blake2</code> (BLAKE2b, 512-bit output), <code>blake3</code>, <code>md5</code>, <code>sha1</code>, <code>sha224</code>, <code>sha256</code>, <code>sha384</code>, or <code>sha512</code>. The value is calculated as follows:</p>
 <ol type="1">
@@ -3639,8 +3639,7 @@ href="https://www.oasis-open.org/policies-guidelines/trademark/">https://www.oas
 While any hyperlinks included in this section were valid at the time of publication, OASIS cannot guarantee their long term validity.</p>
 <h2 id="normative-references">B.1 Normative References <a id='normative-references'></a></h2>
 <p>The following documents are referenced in such a way that some or all of their content constitutes requirements of this document.</p>
-<p><strong>[</strong><span id="BLAKE3" class="anchor"></span><strong>BLAKE3]</strong> O’Connor, J., Aumasson, J.-P., Neves, S., and Z. Wilcox-O’Hearn, “BLAKE3: One Function, Fast Everywhere”, January 2020, <a href="https://github.com/BLAKE3-team/BLAKE3-specs/blob/master/blake3.pdf"
-class="uri">https://github.com/BLAKE3-team/BLAKE3-specs/blob/master/blake3.pdf</a>.</p>
+<p><strong>[</strong><span id="BLAKE3" class="anchor"></span><strong>BLAKE3]</strong> O’Connor, J., Aumasson, J.-P., Neves, S., and Z. Wilcox-O’Hearn, “BLAKE3: One Function, Fast Everywhere”, January 2020, <a href="https://github.com/BLAKE3-team/BLAKE3-specs" class="uri">https://github.com/BLAKE3-team/BLAKE3-specs</a>.</p>
 <p><strong>[</strong><span id="FIPS180-4" class="anchor"></span><strong>FIPS180-4]</strong> National Institute of Standards and Technology, “Secure Hash Standard (SHS)”, FIPS PUB 180-4, DOI 10.6028/NIST.FIPS.180-4, August 2015, <a href="https://doi.org/10.6028/NIST.FIPS.180-4" class="uri">https://doi.org/10.6028/NIST.FIPS.180-4</a>.</p>
 <p><strong>[</strong><span id="FIPS202" class="anchor"></span><strong>FIPS202]</strong> National Institute of Standards and Technology, “SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions”, FIPS PUB 202, DOI 10.6028/NIST.FIPS.202, August 2015, <a href="https://doi.org/10.6028/NIST.FIPS.202"
 class="uri">https://doi.org/10.6028/NIST.FIPS.202</a>.</p>
@@ -3656,7 +3655,10 @@ class="uri">https://www.rfc-editor.org/info/rfc7693</a>.</p>
 <h2 id="informative-references">B.2 Informative References <a id='informative-references'></a></h2>
 <p>The following referenced documents are not required for the application of this document but may assist the reader with regard to a particular subject area.</p>
 <p><strong>[</strong><span id="CNSSI-4009" class="anchor"></span><strong>CNSSI-4009]</strong> <em>Committee on National Security Systems (CNSS) Glossary</em>, Committee on National Security Systems, CNSSI No. 4009, April 6, 2015, Available: https://nsarchive.gwu.edu/document/22385-document-08-committee-national-security</p>
-<p><strong>[</strong><span id="MERKLE" class="anchor"></span><strong>MERKLE]</strong> Merkle, R., “A Digital Signature Based on a Conventional Encryption Function”, Advances in Cryptology - CRYPTO ’87, LNCS 293, pp. 369-378, DOI 10.1007/3-540-48184-2_32, 1988.</p>
+<p><strong>[</strong><span id="MERKLE" class="anchor"></span><strong>MERKLE]</strong> Merkle, R.C., “A Digital Signature Based on a Conventional Encryption Function”, in: Pomerance, C., Ed., Advances in Cryptology - CRYPTO ’87, Lecture Notes in Computer Science, Vol. 293, Springer, Berlin, Heidelberg, 1987, <a
+href="https://doi.org/10.1007/3-540-48184-2_32" class="uri">https://doi.org/10.1007/3-540-48184-2_32</a>.</p>
+<p><strong>[</strong><span id="RFC6151" class="anchor"></span><strong>RFC6151]</strong> Turner, S. and L. Chen, “Updated Security Considerations for the MD5 Message-Digest and the HMAC-MD5 Algorithms”, RFC 6151, DOI 10.17487/RFC6151, March 2011, <a href="https://www.rfc-editor.org/info/rfc6151"
+class="uri">https://www.rfc-editor.org/info/rfc6151</a>.</p>
 <p><strong>[</strong><span id="RFC7515" class="anchor"></span><strong>RFC7515]</strong> Jones, M., Bradley, J., and N. Sakimura, “JSON Web Signature (JWS)”, RFC 7515, DOI 10.17487/RFC7515, May 2015, <a href="https://www.rfc-editor.org/info/rfc7515" class="uri">https://www.rfc-editor.org/info/rfc7515</a>.</p>
 <p><strong>[</strong><span id="RFC9052" class="anchor"></span><strong>RFC9052]</strong> Schaad, J., “CBOR Object Signing and Encryption (COSE): Structures and Process”, STD 96, RFC 9052, DOI 10.17487/RFC9052, August 2022, <a href="https://www.rfc-editor.org/info/rfc9052" class="uri">https://www.rfc-editor.org/info/rfc9052</a>.</p>
 <p><strong>[</strong><span id="VC-DATA-MODEL-2.0" class="anchor"></span><strong>VC-DATA-MODEL-2.0]</strong> Sporny, M., Thibodeau Jr, T., Herman, I., Cohen, G., and M. B. Jones, “Verifiable Credentials Data Model v2.0”, W3C Recommendation, 15 May 2025, <a href="https://www.w3.org/TR/vc-data-model-2.0/"

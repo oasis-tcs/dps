@@ -117,7 +117,7 @@ they are the names of an in-toto digest set [cite](#IN-TOTO-DIGEST):
 
 The names `md5` [cite](#RFC1321) (32 hexadecimal digits), `sha1` [cite](#FIPS180-4) (40),
 and `sha224` [cite](#FIPS180-4) (56) also name the functions given.
-The functions `md5` and `sha1` no longer resist collisions;
+The functions `md5` [cite](#RFC6151) and `sha1` no longer resist collisions;
 a producer MAY record such a hash where the issuer of the dataset publishes one,
 but SHOULD NOT let it be the only entry in `tree-hashes`.
 
