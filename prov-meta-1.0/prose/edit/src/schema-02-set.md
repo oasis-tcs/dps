@@ -85,26 +85,23 @@ Table: Type `GeneratorEngine` (Record){#tab:generator-engine-record}
 
 \columns=iiii,nnnnnnnnnnnnnnnnnnnnnn,tttttttttttttttttttttt,hhhhhh,dddddddddddddddddddddddddddddddddddddddddddddd
 
-| ID | Name     | Type         | \#   | Description                                                         |
-|---:|:---------|:-------------|:-----|:--------------------------------------------------------------------|
-|  1 | category | NoteCategory | 1    | The category of the note.                                           |
-|  2 | text     | String       | 1    | The content of the note, varying depending on type.                 |
-|  3 | audience | String       | 0..1 | The intended audience for the note.                                 |
-|  4 | title    | String       | 0..1 | A concise description of what is contained in the text of the note. |
+| ID | Name     | Type         | \#   | Description                                                                       |
+|---:|:---------|:-------------|:-----|:----------------------------------------------------------------------------------|
+|  1 | text     | String       | 1    | The content of the note.                                                          |
+|  2 | category | NoteCategory | 0..1 | What the note does for the reader; a note without a category is a `details` note. |
+|  3 | audience | String       | 0..1 | The intended audience for the note.                                               |
+|  4 | title    | String       | 0..1 | A concise description of what is contained in the text of the note.               |
 
 Table: Type `Note` (Record){#tab:note-record}
 
 \columns=iiii,nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn,dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
 
-| ID | Item             | Description                                    |
-|---:|:-----------------|:-----------------------------------------------|
-|  1 | description      | A descriptive note about the subject.          |
-|  2 | details          | A note with detailed supplemental information. |
-|  3 | faq              | A note in frequently-asked-questions format.   |
-|  4 | general          | A general note.                                |
-|  5 | legal_disclaimer | A note containing a legal disclaimer.          |
-|  6 | other            | A note that does not fit other categories.     |
-|  7 | summary          | A summary note.                                |
+| ID | Item       | Description                                                                                                                         |
+|---:|:-----------|:------------------------------------------------------------------------------------------------------------------------------------|
+|  1 | details    | Supplemental information; a question and its answer has the question as title.                                                      |
+|  2 | legal      | A legal statement that the structured members of `use` do not express, such as a disclaimer or a condition of a data use agreement. |
+|  3 | limitation | A known gap, bias, error, or caveat of the dataset or of a step in its provenance.                                                  |
+|  4 | summary    | A short overview, to be read first.                                                                                                 |
 
 Table: Type `NoteCategory` (Enumerated){#tab:note-category-enum}
 

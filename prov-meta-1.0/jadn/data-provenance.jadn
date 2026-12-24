@@ -267,20 +267,17 @@
     ]],
 
     ["Note", "Record", [], "Is a place to put all manner of text blobs related to the member it appears in.", [
-      [1, "category", "NoteCategory", [],     "The category of the note."],
-      [2, "text",     "String",       [],     "The content of the note, varying depending on type."],
+      [1, "text",     "String",       [],     "The content of the note."],
+      [2, "category", "NoteCategory", ["[0"], "What the note does for the reader; a note without a category is a `details` note."],
       [3, "audience", "String",       ["[0"], "The intended audience for the note."],
       [4, "title",    "String",       ["[0"], "A concise description of what is contained in the text of the note."]
     ]],
 
-    ["NoteCategory", "Enumerated", [], "The category of the note.", [
-      [1, "description",      "A descriptive note about the subject."],
-      [2, "details",          "A note with detailed supplemental information."],
-      [3, "faq",              "A note in frequently-asked-questions format."],
-      [4, "general",          "A general note."],
-      [5, "legal_disclaimer", "A note containing a legal disclaimer."],
-      [6, "other",            "A note that does not fit other categories."],
-      [7, "summary",          "A summary note."]
+    ["NoteCategory", "Enumerated", [], "What the note does for the reader; a note without a category is a `details` note.", [
+      [1, "details",    "Supplemental information; a question and its answer has the question as title."],
+      [2, "legal",      "A legal statement that the structured members of `use` do not express, such as a disclaimer or a condition of a data use agreement."],
+      [3, "limitation", "A known gap, bias, error, or caveat of the dataset or of a step in its provenance."],
+      [4, "summary",    "A short overview, to be read first."]
     ]],
 
     ["Reference", "Record", [], "Holds any reference to conferences, papers, advisories, rulings, directives, and other resources that are related to the member it appears in and of value to the DP-Core set consumer.", [

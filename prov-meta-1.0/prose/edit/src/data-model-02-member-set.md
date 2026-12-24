@@ -517,8 +517,9 @@ DataProvenance:
 #### Member `set.notes` {#member-set-notes}
 
 The `set.notes` member contains a list of notes associated with this metadata set.
-Each note MUST have a `category` and `text`. The optional members `audience` and `title` MAY also be present.
-The `category` value MUST be one of: `description`, `details`, `faq`, `general`, `legal_disclaimer`, `other`, `summary`.
+Each note MUST have a `text`. The optional members `category`, `audience`, and `title` MAY also be present.
+The `category` value MUST be one of: `details`, `legal`, `limitation`, `summary`.
+A note without `category` is a `details` note.
 
 ```{.yaml json-path="$..set.properties.notes['$ref']"}
 DataProvenance:
@@ -526,16 +527,26 @@ DataProvenance:
   set:
     # ...
     notes:  # optional
-      - category: String.Enum
-        text: String
-        audience: String  # optional
-        title: String     # optional
+      - text: String
+        category: String.Enum  # optional
+        audience: String       # optional
+        title: String          # optional
     # ...
   # ...
 ```
 
-- `category`: The category of the note.
-- `text`: The content of the note, varying depending on type.
+- `text`: The content of the note.
+- `category`: What the note does for the reader:
+  - `summary`: a short overview, to be read first;
+  - `details`: supplemental information, the default; a question and its answer has the question as `title`;
+  - `limitation`: a known gap, bias, error, or caveat of the dataset or of a step in its provenance;
+  - `legal`: a legal statement that the structured members of `use` do not express,
+    such as a disclaimer or a condition of a data use agreement.
+
+A `legal` note applies to what the member it appears in describes:
+in `set.notes` to the metadata set itself, for example the terms under which the record may be redistributed;
+in `use.notes` and `source.notes` to the dataset.
+The license of the dataset belongs in `use.license` ([sec](#member-use-license)), not in a note.
 - `audience`: The intended audience for the note.
 - `title`: A concise description of what is contained in the text of the note.
 

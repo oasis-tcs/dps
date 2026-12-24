@@ -137,13 +137,13 @@ Key features illustrated by this instance that are not present in the moderate e
 
 - **Set level**: All optional tracking fields are used, including `aliases` and `generator`
   (with engine name, version, and generation date). `source-language`, `notes`, and `references`
-  are present. The `notes` array contains two entries — a `legal_disclaimer` for the clinical
-  content and a `summary` note describing what changed in version 3. The `references` array
+  are present. The `notes` array contains two entries — a `legal` note with the terms of use of the record
+  itself and a `summary` note describing what changed in version 3. The `references` array
   demonstrates both `external` and `self` category values.
 - **Source level**: All four `identity` methods are used: `uuids`, `uris`, `hashes` (with a
   SHA-256 tree hash), and `custom-ids` (a DataCite DOI with tool parameters). Two `issuer`
   entries reflect the dual institutional origin. `scope` in `about` explicitly excludes
-  document types not covered. A note states what the tree hash covers, and a reference points to the datasheet.
+  document types not covered. Notes state what the tree hash covers and, as a `limitation`, where coverage is uneven; a reference points to the datasheet.
 - **Provenance level**: Three `generation-method` entries with different codes cover the full
   collection pipeline. `format` lists three media types. `origin` names the upstream data
   providers. `previous-date` establishes continuity with the prior version. `sub-provenance`
@@ -155,7 +155,8 @@ Key features illustrated by this instance that are not present in the moderate e
   redaction tool and the k-anonymity pipeline, each with `technology`, `parameters`, and `results`.
   All four geography restriction fields are populated (`processing-included`, `processing-excluded`,
   `storage-allowed`, `storage-forbidden`). `copyright`, `patent`, and `trademark` are present.
-  A note states a restriction from the data use agreements that applies whatever the license permits.
+  Two `legal` notes apply to the dataset: a disclaimer for the clinical content, and a restriction
+  from the data use agreements that applies whatever the license permits.
 
 The file `examples/dp-core-complete.json` contains this instance.
 

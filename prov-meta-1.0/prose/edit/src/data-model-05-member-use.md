@@ -300,10 +300,10 @@ DataProvenance:
   use:
     # ...
     notes:  # optional
-      - category: String.Enum
-        text: String
-        audience: String  # optional
-        title: String     # optional
+      - text: String
+        category: String.Enum  # optional
+        audience: String       # optional
+        title: String          # optional
   # ...
 ```
 

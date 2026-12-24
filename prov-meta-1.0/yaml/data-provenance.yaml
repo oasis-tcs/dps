@@ -681,35 +681,33 @@ $defs:
         it appears in.
       type: object
       required:
-      - category
       - text
       properties:
+        text:
+          title: Note content
+          description: The content of the note.
+          type: string
+          minLength: 1
         category:
           title: Note category
           x-jadn-type: NoteCategory
-          description: The category of the note.
+          description: What the note does for the reader; a note without a category
+            is a `details` note.
           type: string
           enum:
-          - description
           - details
-          - faq
-          - general
-          - legal_disclaimer
-          - other
+          - legal
+          - limitation
           - summary
           x-jadn-enum:
-            description: A descriptive note about the subject.
-            details: A note with detailed supplemental information.
-            faq: A note in frequently-asked-questions format.
-            general: A general note.
-            legal_disclaimer: A note containing a legal disclaimer.
-            other: A note that does not fit other categories.
-            summary: A summary note.
-        text:
-          title: Note content
-          description: The content of the note, varying depending on type.
-          type: string
-          minLength: 1
+            details: Supplemental information; a question and its answer has the question
+              as title.
+            legal: A legal statement that the structured members of `use` do not express,
+              such as a disclaimer or a condition of a data use agreement.
+            limitation: A known gap, bias, error, or caveat of the dataset or of a
+              step in its provenance.
+            summary: A short overview, to be read first.
+          default: details
         audience:
           title: Audience of note
           description: The intended audience for the note.
