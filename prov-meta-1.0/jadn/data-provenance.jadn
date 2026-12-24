@@ -41,18 +41,18 @@
       [1, "current-release-date", "DateTime",       [],           "The date when the current revision of this document was released."],
       [2, "id",                   "String",         [],           "A unique identifier for this metadata set, assigned and maintained by the original issuing authority. MUST NOT start or end with whitespace."],
       [3, "initial-release-date", "DateTime",       [],           "The date when this metadata set was first published."],
-      [4, "revision-history",     "Revision",       ["[1", "]0"], "One revision item for each version of the metadata set, including the initial one."],
+      [4, "revision-history",     "Revision",       ["[1", "]0"], "One revision item for each version of the metadata set, including the initial one; each version appears once."],
       [5, "status",               "TrackingStatus", [],           "The draft status of the metadata set."],
-      [6, "version",              "Version",        [],           "The version of the current metadata set."],
+      [6, "version",              "RecordVersion",  [],           "The version of the current metadata set; it equals the greatest `version` in `revision-history`."],
       [7, "aliases",              "String",         ["[0", "]0"], "Alternate names for this metadata set."],
       [8, "generator",            "Generator",      ["[0"],       "Information about the engine that generated this metadata set."]
     ]],
 
     ["Revision", "Record", [], "Contains all the information elements required to track the evolution of a DP-Core set.", [
-      [1, "date",           "DateTime", [],     "The date of this revision entry."],
-      [2, "number",         "Version",  [],     "The version number of this revision."],
-      [3, "summary",        "String",   [],     "A short description of the changes in this revision."],
-      [4, "legacy-version", "String",   ["[0"], "A version string from an existing set with the same content, tracing from DP-Core compliant to historic items."]
+      [1, "date",           "DateTime",      [],     "The date of this revision entry."],
+      [2, "version",        "RecordVersion", [],     "The version of the metadata set that this revision produced."],
+      [3, "summary",        "String",        [],     "A short description of the changes in this revision."],
+      [4, "legacy-version", "VersionLabel",  ["[0"], "A version label from an existing set with the same content, tracing from DP-Core compliant to historic items."]
     ]],
 
     ["TrackingStatus", "Enumerated", [], "The draft status of the metadata set.", [
@@ -67,8 +67,8 @@
     ]],
 
     ["GeneratorEngine", "Record", [], "Information about the engine used to generate this metadata set.", [
-      [1, "name",    "String",  [],     "The name of the engine that generated this metadata set."],
-      [2, "version", "Version", ["[0"], "The version of the engine that generated this metadata set."]
+      [1, "name",    "String",       [],     "The name of the engine that generated this metadata set."],
+      [2, "version", "VersionLabel", ["[0"], "The version of the engine that generated this metadata set, as its maker writes it."]
     ]],
 
     ["Acknowledgment", "Map", ["{1"], "Acknowledges contributions by describing those that contributed.", [
@@ -113,7 +113,7 @@
       [3, "issuer",       "Organization", ["[1", "]0"], "The legal entity or entities responsible for creating the dataset."],
       [4, "location",     "URI",          [],           "The web address where this dataset's metadata is published and can be accessed."],
       [5, "name",         "String",       [],           "The official name of the dataset."],
-      [6, "data-version", "Version",      [],           "The version of the dataset this metadata set describes."]
+      [6, "data-version", "VersionLabel", ["[0"],       "The version of the dataset this metadata set describes, as its issuer writes it; absent when the dataset has no version of its own."]
     ]],
 
     ["About", "Record", [], "Contains a detailed narrative that explains the contents, scope, and purpose of the dataset. It provides essential contextual information that helps users understand what the data represents, how it was collected, and any limitations or recommended uses.", [
@@ -314,12 +314,13 @@
       [2, "state",   "String", ["[0"], "The state or province name or code."]
     ]],
 
-    ["Version",  "String", [],             "An integer or semantic versioning string. Examples: `\"1\"`, `\"2.0.0\"`, `\"1.0.0-beta\"`."],
-    ["Language", "String", [],             "A language tag conforming to IETF BCP 47 / RFC 5646."],
-    ["URI",      "String", ["/uri"],       "A Uniform Resource Identifier (RFC 3986)."],
-    ["UUID",     "String", ["/uuid"],      "A Universally Unique Identifier (RFC 4122)."],
-    ["DateTime", "String", ["/date-time"], "An RFC 3339 date-time string."],
-    ["Date",     "String", ["/date"],      "An RFC 3339 full-date string (YYYY-MM-DD)."]
+    ["VersionLabel",  "String", [],             "A version of something a metadata set describes or names, such as a dataset or a tool, written as whoever versions it writes it. A label is compared only for equality, never for order. MUST NOT start or end with whitespace."],
+    ["RecordVersion", "String", [],             "A version of the metadata set itself: a positive integer, written as a string without leading zeros. Versions of one metadata set are compared as integers."],
+    ["Language",      "String", [],             "A language tag conforming to IETF BCP 47 / RFC 5646."],
+    ["URI",           "String", ["/uri"],       "A Uniform Resource Identifier (RFC 3986)."],
+    ["UUID",          "String", ["/uuid"],      "A Universally Unique Identifier (RFC 4122)."],
+    ["DateTime",      "String", ["/date-time"], "An RFC 3339 date-time string."],
+    ["Date",          "String", ["/date"],      "An RFC 3339 full-date string (YYYY-MM-DD)."]
 
   ]
 }

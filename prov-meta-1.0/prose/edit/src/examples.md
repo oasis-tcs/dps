@@ -52,7 +52,7 @@ The scenario is a single-issuer survey dataset with one generation method and on
       "revision-history": [
         {
           "date": "2026-06-30T00:00:00Z",
-          "number": "1",
+          "version": "1",
           "summary": "Initial release."
         }
       ],
@@ -160,7 +160,8 @@ The file `examples/dp-core-complete.json` contains this instance.
 ## C.4 Lineage Example {#lineage-example}
 
 The lineage example is a real record exported from a live implementation (mnēSara);
-two internal identifiers in `source.about.content` are redacted, nothing else is changed.
+two internal identifiers in `source.about.content` are redacted,
+and the member `number` of each revision item is renamed to `version` as this specification now names it; nothing else is changed.
 It describes one document, a compliance report, across three revisions of the record:
 
 1. **Initial upload**: the record is created.
@@ -179,7 +180,7 @@ Values that differ, as here (`3` and `2`), are permitted, not an error.
 
 Key features illustrated by this instance:
 
-- **Set level**: three `revision-history` entries, the latest of which carries the `number` that
+- **Set level**: three `revision-history` entries, the latest of which carries the `version` that
   `set.tracking.version` repeats, and a publisher `namespace` under the implementer's own domain.
 - **Source level**: the document is identified both by a `uuids` entry and by a SHA-256 tree hash in `hashes`,
   and `location` uses the implementation's own URI scheme.
@@ -199,17 +200,17 @@ Key features illustrated by this instance:
       "revision-history": [
         {
           "date": "2026-10-16T15:12:50.009Z",
-          "number": "1",
+          "version": "1",
           "summary": "Initial version."
         },
         {
           "date": "2026-10-16T15:13:10.568Z",
-          "number": "2",
+          "version": "2",
           "summary": "Issuer and origin populated from extracted document entities."
         },
         {
           "date": "2026-10-16T15:16:57.452Z",
-          "number": "3",
+          "version": "3",
           "summary": "updated compliance report"
         }
       ],

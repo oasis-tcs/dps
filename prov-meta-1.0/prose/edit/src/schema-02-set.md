@@ -36,9 +36,9 @@ Table: Type `Publisher` (Record){#tab:publisher-record}
 |  1 | current-release-date | String /date-time | 1     | The date when the current revision of this document was released.                                                                            |
 |  2 | id                   | String            | 1     | A unique identifier for this metadata set, assigned and maintained by the original issuing authority. MUST NOT start or end with whitespace. |
 |  3 | initial-release-date | String /date-time | 1     | The date when this metadata set was first published.                                                                                         |
-|  4 | revision-history     | Revision          | 1..\* | One revision item for each version of the metadata set, including the initial one.                                                           |
+|  4 | revision-history     | Revision          | 1..\* | One revision item for each version of the metadata set, including the initial one; each version appears once.                                |
 |  5 | status               | TrackingStatus    | 1     | The draft status of the metadata set.                                                                                                        |
-|  6 | version              | Version           | 1     | The version of the current metadata set.                                                                                                     |
+|  6 | version              | RecordVersion     | 1     | The version of the current metadata set; it equals the greatest `version` in `revision-history`.                                             |
 |  7 | aliases              | String            | 0..\* | Alternate names for this metadata set.                                                                                                       |
 |  8 | generator            | Generator         | 0..1  | Information about the engine that generated this metadata set.                                                                               |
 
@@ -56,12 +56,12 @@ Table: Type `TrackingStatus` (Enumerated){#tab:tracking-status-enum}
 
 \columns=iiii,nnnnnnnnnnnnnnnnnnnnnn,tttttttttttttttttttttt,hhhhhh,dddddddddddddddddddddddddddddddddddddddddddddd
 
-| ID | Name           | Type              | \#   | Description                                                                                                    |
-|---:|:---------------|:------------------|:-----|:---------------------------------------------------------------------------------------------------------------|
-|  1 | date           | String /date-time | 1    | The date of this revision entry.                                                                               |
-|  2 | number         | Version           | 1    | The version number of this revision.                                                                           |
-|  3 | summary        | String            | 1    | A short description of the changes in this revision.                                                           |
-|  4 | legacy-version | String            | 0..1 | A version string from an existing set with the same content, tracing from DP-Core compliant to historic items. |
+| ID | Name           | Type              | \#   | Description                                                                                                   |
+|---:|:---------------|:------------------|:-----|:--------------------------------------------------------------------------------------------------------------|
+|  1 | date           | String /date-time | 1    | The date of this revision entry.                                                                              |
+|  2 | version        | RecordVersion     | 1    | The version of the metadata set that this revision produced.                                                  |
+|  3 | summary        | String            | 1    | A short description of the changes in this revision.                                                          |
+|  4 | legacy-version | VersionLabel      | 0..1 | A version label from an existing set with the same content, tracing from DP-Core compliant to historic items. |
 
 Table: Type `Revision` (Record){#tab:revision-record}
 
@@ -76,10 +76,10 @@ Table: Type `Generator` (Record){#tab:generator-record}
 
 \columns=iiii,nnnnnnnnnnnnnnnnnnnnnn,tttttttttttttttttttttt,hhhhhh,dddddddddddddddddddddddddddddddddddddddddddddd
 
-| ID | Name    | Type    | \#   | Description                                                 |
-|---:|:--------|:--------|:-----|:------------------------------------------------------------|
-|  1 | name    | String  | 1    | The name of the engine that generated this metadata set.    |
-|  2 | version | Version | 0..1 | The version of the engine that generated this metadata set. |
+| ID | Name    | Type         | \#   | Description                                                                         |
+|---:|:--------|:-------------|:-----|:------------------------------------------------------------------------------------|
+|  1 | name    | String       | 1    | The name of the engine that generated this metadata set.                            |
+|  2 | version | VersionLabel | 0..1 | The version of the engine that generated this metadata set, as its maker writes it. |
 
 Table: Type `GeneratorEngine` (Record){#tab:generator-engine-record}
 

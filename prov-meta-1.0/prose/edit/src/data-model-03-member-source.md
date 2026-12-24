@@ -1,7 +1,8 @@
 ### Member `source` {#member-source}
 
 The `source` member characterizes the content and source of the dataset.
-All six of its members are required.
+The members `about`, `id`, `issuer`, `location`, and `name` are required.
+The member `data-version` is required when the dataset has a version of its own.
 
 ```{.yaml json-path="$['$defs']['source-type'].properties"}
 DataProvenance:
@@ -12,7 +13,7 @@ DataProvenance:
     issuer: $defs.orga-type
     location: String.URI
     name: String
-    data-version: $defs.version-type
+    data-version: $defs.version-label-type  # optional
   # ...
 ```
 
@@ -186,11 +187,18 @@ DataProvenance:
   # ...
   source:
     # ...
-    data-version: $defs.version-type
+    data-version: $defs.version-label-type  # optional
   # ...
 ```
 
-The value of `source.data-version` MUST conform to `$defs.version-type`, which requires either an integer or a semantic versioning string.
+The value of `source.data-version` MUST conform to `$defs.version-label-type`.
+It is the version as the issuer of the dataset writes it, for example `5.0`, `2026-09-17`, `v1.0.0`, a commit hash, or a release tag.
+
+A consumer MUST compare values of `source.data-version` only for equality and MUST NOT infer an order from them;
+whether one version of a dataset supersedes another is stated by the provenance chain ([sec](#member-provenance-source)), not by the label.
+
+When the dataset has no version of its own, a producer MUST omit `source.data-version` and MUST NOT invent one;
+`source.id` ([sec](#member-source-id)) then identifies the dataset, and `source.id.hashes` pins its content.
 
 The `source.data-version` member versions the dataset, independently of the version of the metadata set in `set.tracking.version` ([sec](#member-set-tracking-version)).
 A revision that changes only the metadata need not advance it, so the two values can differ (see the lineage example in [sec](#lineage-example)).

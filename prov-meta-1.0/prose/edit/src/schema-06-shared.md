@@ -23,7 +23,7 @@ Table: Type `Organization` (Record){#tab:organization-record}
 
 The value of `url` SHOULD use the `https` scheme.
 
-\columns=nnnnnnnnnnn,ttttttttttttttttt,dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+\columns=nnnnnnnnnnnnnnn,ttttttttttttttttt,dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
 
 | Type Name | Type Definition | Description                                       |
 |:----------|:----------------|:--------------------------------------------------|
@@ -63,15 +63,23 @@ The `Acknowledgment` type describes a contributor. At least one of its fields MU
 
 Table: Type `Acknowledgment` (Map){#tab:acknowledgment-map}
 
-\columns=nnnnnnnnnnn,ttttttttttttttttt,dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+\columns=nnnnnnnnnnnnnnn,ttttttttttttttttt,dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
 
-| Type Name | Type Definition | Description                                                                           |
-|:----------|:----------------|:--------------------------------------------------------------------------------------|
-| Version   | String          | An integer or semantic versioning string. Examples: `"1"`, `"2.0.0"`, `"1.0.0-beta"`. |
+| Type Name     | Type Definition | Description                                                                                                                                                 |
+|:--------------|:----------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| RecordVersion | String          | A version of the metadata set itself: a positive integer, written as a string without leading zeros. Versions of one metadata set are compared as integers. |
 
-Table: Type `Version` (String){#tab:version-string}
+Table: Type `RecordVersion` (String){#tab:record-version-string}
 
-\columns=nnnnnnnnnnn,ttttttttttttttttt,dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+\columns=nnnnnnnnnnnnnnn,ttttttttttttttttt,dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+
+| Type Name    | Type Definition | Description                                                                                                                                                                                                                     |
+|:-------------|:----------------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| VersionLabel | String          | A version of something a metadata set describes or names, such as a dataset or a tool, written as whoever versions it writes it. A label is compared only for equality, never for order. MUST NOT start or end with whitespace. |
+
+Table: Type `VersionLabel` (String){#tab:version-label-string}
+
+\columns=nnnnnnnnnnnnnnn,ttttttttttttttttt,dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
 
 | Type Name | Type Definition | Description                                          |
 |:----------|:----------------|:-----------------------------------------------------|

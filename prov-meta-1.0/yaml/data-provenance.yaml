@@ -133,7 +133,7 @@ properties:
           revision-history:
             title: Revision history
             description: One revision item for each version of the metadata set, including
-              the initial one.
+              the initial one; each version appears once.
             type: array
             minItems: 1
             items:
@@ -144,7 +144,7 @@ properties:
               type: object
               required:
               - date
-              - number
+              - version
               - summary
               properties:
                 date:
@@ -152,9 +152,11 @@ properties:
                   description: The date of this revision entry.
                   type: string
                   format: date-time
-                number:
-                  description: The version number of this revision.
-                  $ref: '#/$defs/version-type'
+                version:
+                  title: Version of the revision
+                  description: The version of the metadata set that this revision
+                    produced.
+                  $ref: '#/$defs/record-version-type'
                 summary:
                   title: Summary of the revision
                   description: A short description of the changes in this revision.
@@ -164,10 +166,9 @@ properties:
                   - Initial version.
                 legacy-version:
                   title: Legacy version of the revision
-                  description: A version string from an existing set with the same
+                  description: A version label from an existing set with the same
                     content, tracing from DP-Core compliant to historic items.
-                  type: string
-                  minLength: 1
+                  $ref: '#/$defs/version-label-type'
           status:
             title: Set status
             x-jadn-type: TrackingStatus
@@ -183,8 +184,9 @@ properties:
               interim: The metadata set has interim status.
           version:
             title: Set version
-            description: The version of the current metadata set.
-            $ref: '#/$defs/version-type'
+            description: The version of the current metadata set; it equals the greatest
+              `version` in `revision-history`.
+            $ref: '#/$defs/record-version-type'
           aliases:
             title: Aliases
             description: Alternate names for this metadata set.
@@ -230,12 +232,13 @@ properties:
                   version:
                     title: Engine version
                     description: The version of the engine that generated this metadata
-                      set.
-                    $ref: '#/$defs/version-type'
+                      set, as its maker writes it.
+                    $ref: '#/$defs/version-label-type'
                     examples:
                     - 0.42.0
                     - 1.0.0-beta+exp.sha.a1c44f85
                     - '2'
+                    - 2026.12.24
               date:
                 title: Date of set generation
                 description: The date this metadata set was generated.
@@ -959,15 +962,15 @@ $defs:
         type: string
       data-version:
         title: The data version
-        description: The version of the dataset this metadata set describes.
-        $ref: '#/$defs/version-type'
+        description: The version of the dataset this metadata set describes, as its
+          issuer writes it; absent when the dataset has no version of its own.
+        $ref: '#/$defs/version-label-type'
     required:
     - about
     - id
     - issuer
     - location
     - name
-    - data-version
     type: object
   references-type:
     title: List of references
@@ -1262,17 +1265,32 @@ $defs:
         uniqueItems: true
     required:
     - intended-purpose
-  version-type:
-    title: Version
-    x-jadn-type: Version
-    description: 'An integer or semantic versioning string. Examples: `"1"`, `"2.0.0"`,
-      `"1.0.0-beta"`.'
+  record-version-type:
+    title: Record version
+    x-jadn-type: RecordVersion
+    description: 'A version of the metadata set itself: a positive integer, written
+      as a string without leading zeros. Versions of one metadata set are compared
+      as integers.'
     type: string
-    pattern: ^(0|[1-9][0-9]*)$|^((0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?)$
+    pattern: ^[1-9][0-9]*$
     examples:
     - '1'
-    - '4'
-    - 0.9.0
-    - 1.4.3
-    - 2.40.0+21AF26D3
-    - 2025.7.31
+    - '2'
+    - '42'
+  version-label-type:
+    title: Version label
+    x-jadn-type: VersionLabel
+    description: A version of something a metadata set describes or names, such as
+      a dataset or a tool, written as whoever versions it writes it. A label is compared
+      only for equality, never for order. MUST NOT start or end with whitespace.
+    type: string
+    pattern: ^[\S](.*[\S])?$
+    minLength: 1
+    examples:
+    - '1'
+    - 2.0.0
+    - '2026-09-17'
+    - '5.0'
+    - b0930b4bb6f6a3e46d0bc04ad9b1e8a2b6c4d7e1
+    - v1.0.0
+    - dps-prov-meta-1.0-csd-02-20261111-rc1

@@ -16,18 +16,18 @@
       "revision-history": [
         {
           "date": "2024-11-20T00:00:00Z",
-          "number": "1",
+          "version": "1",
           "summary": "Initial release covering the primary PubMed-derived subset."
         },
         {
           "date": "2025-06-30T00:00:00Z",
-          "number": "2",
+          "version": "2",
           "summary": "Added clinical trial abstracts sub-corpus; updated classification evaluation results.",
           "legacy-version": "garc-bmc-2025-alpha"
         },
         {
           "date": "2026-06-01T00:00:00Z",
-          "number": "3",
+          "version": "3",
           "summary": "Incorporated de-identified discharge summaries; updated data-risk-reducing record."
         }
       ],

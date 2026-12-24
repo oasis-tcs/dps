@@ -194,7 +194,7 @@ DataProvenance:
       initial-release-date: String.DateTime
       revision-history: Sequence
       status: String.Enum
-      version: $defs.version-type
+      version: $defs.record-version-type
       aliases: Sequence   # optional
       generator: Mapping  # optional
     # ...
@@ -290,9 +290,9 @@ DataProvenance:
       # ...
       revision-history:
         - date: String.DateTime
-          number: $defs.version-type
+          version: $defs.record-version-type
           summary: String
-          legacy-version: String  # optional
+          legacy-version: $defs.version-label-type  # optional
       # ...
     # ...
   # ...
@@ -301,10 +301,20 @@ DataProvenance:
 Each revision item MUST contain the following members:
 
 - `date`: The date of the revision entry. MUST be a valid date-time string conforming to \[RFC 3339\].
-- `number`: The version number of the revision. MUST conform to `$defs.version-type` (integer or semantic versioning string).
+- `version`: The version of the DP-Core set that the revision produced. MUST conform to `$defs.record-version-type`.
 - `summary`: A short description of the changes made in this revision.
 
-The optional `legacy-version` member traces entries back to historic, DP-Core-unaware version strings.
+The versions of one DP-Core set form a chain that a consumer can order without knowing the producer:
+
+- Each value of `version` MUST occur only once in `set.tracking.revision-history`.
+- Versions are compared as integers, so `10` is greater than `9`.
+- An item with a greater `version` MUST NOT have an earlier `date` than an item with a smaller `version`.
+
+A producer MAY leave out versions, for example of revisions it never released.
+The order of the items in the sequence carries no meaning; a consumer orders them by `version`.
+
+The optional `legacy-version` member traces entries back to historic, DP-Core-unaware version labels.
+The value of `legacy-version` MUST conform to `$defs.version-label-type` when present; it is compared only for equality.
 
 *Example 1:*
 
@@ -312,7 +322,7 @@ The optional `legacy-version` member traces entries back to historic, DP-Core-un
 [
   {
     "date": "2000-01-01T01:01:01Z",
-    "number": "1",
+    "version": "1",
     "summary": "Initial version."
   }
 ]
@@ -352,15 +362,16 @@ DataProvenance:
     # ...
     tracking:
       # ...
-      version: $defs.version-type
+      version: $defs.record-version-type
       # ...
     # ...
   # ...
 ```
 
-The value of `set.tracking.version` MUST conform to `$defs.version-type`, which requires either an integer or a semantic versioning string.
+The value of `set.tracking.version` MUST conform to `$defs.record-version-type`, a positive integer written as a string.
 
-The value of `set.tracking.version` MUST equal the value of `number` in the most recent item of `set.tracking.revision-history`, that is the item with the latest `date`.
+The value of `set.tracking.version` MUST equal the greatest `version` in `set.tracking.revision-history`.
+By the rules of that member, this is also the version of the item with the latest `date`.
 
 The `set.tracking.version` member versions the metadata set, not the dataset it describes, whose version is `source.data-version` ([sec](#member-source-data-version)).
 A revision that changes only the metadata advances `set.tracking.version` and need not change `source.data-version`,
@@ -414,14 +425,15 @@ DataProvenance:
       generator:  # optional
         engine:
           name: String
-          version: $defs.version-type  # optional
+          version: $defs.version-label-type  # optional
         date: String.DateTime  # optional
     # ...
   # ...
 ```
 
 - `engine.name`: The name of the tool or system that produced the metadata set.
-- `engine.version`: The version of that tool. MUST conform to `$defs.version-type` when present.
+- `engine.version`: The version of that tool, as its maker writes it. MUST conform to `$defs.version-label-type` when present.
+  It is compared only for equality.
 - `date`: The date-time at which the metadata set was generated. MUST conform to \[RFC 3339\] when present.
 
 *Example 1:*
