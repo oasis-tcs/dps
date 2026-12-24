@@ -189,17 +189,19 @@
             "status": {
               "title": "Set status",
               "x-jadn-type": "TrackingStatus",
-              "description": "The draft status of the metadata set.",
+              "description": "The status of the metadata set: how far its publisher stands behind it.",
               "type": "string",
               "enum": [
                 "draft",
                 "final",
-                "interim"
+                "interim",
+                "withdrawn"
               ],
               "x-jadn-enum": {
-                "draft": "The metadata set is a draft.",
-                "final": "The metadata set is final.",
-                "interim": "The metadata set has interim status."
+                "draft": "The metadata set is in preparation; its statements may change without notice.",
+                "final": "The publisher stands behind the statements of the metadata set.",
+                "interim": "The publisher stands behind the statements known so far and expects to revise them.",
+                "withdrawn": "The publisher no longer stands behind the statements of the metadata set."
               }
             },
             "version": {

@@ -330,7 +330,8 @@ The value of `legacy-version` MUST conform to `$defs.version-label-type` when pr
 
 ##### Member `set.tracking.status` {#member-set-tracking-status}
 
-The `set.tracking.status` member defines the draft status of the metadata set. This allows processing DP-Core sets of various maturity per version.
+The `set.tracking.status` member states how far the publisher stands behind the metadata set in its current version.
+This allows processing DP-Core sets of various maturity per version.
 
 ```{.yaml json-path="$..set.properties.tracking.properties.status.enum"}
 DataProvenance:
@@ -339,7 +340,7 @@ DataProvenance:
     # ...
     tracking:
       # ...
-      status: String.Enum  # draft | final | interim
+      status: String.Enum  # draft | final | interim | withdrawn
       # ...
     # ...
   # ...
@@ -350,6 +351,24 @@ The value of `set.tracking.status` MUST be one of the following:
 - `draft`
 - `final`
 - `interim`
+- `withdrawn`
+
+The values mean:
+
+- `draft`: the metadata set is in preparation; its statements may change without notice.
+- `final`: the publisher stands behind the statements of the metadata set.
+- `interim`: the publisher stands behind the statements known so far and expects to revise them.
+- `withdrawn`: the publisher no longer stands behind the statements of the metadata set,
+  for example because they turned out to be wrong or because the dataset must no longer be used.
+
+A withdrawal is a revision: the producer MUST advance `set.tracking.version` and add an item to
+`set.tracking.revision-history` whose `summary` states why the metadata set is withdrawn.
+A withdrawn metadata set MUST NOT be revised again; a producer who wants to make its statements again issues a new metadata set.
+Where a metadata set replaces the withdrawn one, the producer SHOULD reference it in `set.references`.
+
+A consumer MUST NOT treat the statements of a withdrawn metadata set as current.
+It MAY keep the metadata set, for example for audit; records that name it in `provenance.source` stay valid,
+and their consumers SHOULD check whether the metadata set they build on is withdrawn.
 
 ##### Member `set.tracking.version` {#member-set-tracking-version}
 

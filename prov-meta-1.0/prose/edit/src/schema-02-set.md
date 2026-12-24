@@ -37,7 +37,7 @@ Table: Type `Publisher` (Record){#tab:publisher-record}
 |  2 | id                   | String            | 1     | A unique identifier for this metadata set, assigned and maintained by the original issuing authority. MUST NOT start or end with whitespace. |
 |  3 | initial-release-date | String /date-time | 1     | The date when this metadata set was first published.                                                                                         |
 |  4 | revision-history     | Revision          | 1..\* | One revision item for each version of the metadata set, including the initial one; each version appears once.                                |
-|  5 | status               | TrackingStatus    | 1     | The draft status of the metadata set.                                                                                                        |
+|  5 | status               | TrackingStatus    | 1     | The status of the metadata set: how far its publisher stands behind it.                                                                      |
 |  6 | version              | RecordVersion     | 1     | The version of the current metadata set; it equals the greatest `version` in `revision-history`.                                             |
 |  7 | aliases              | String            | 0..\* | Alternate names for this metadata set.                                                                                                       |
 |  8 | generator            | Generator         | 0..1  | Information about the engine that generated this metadata set.                                                                               |
@@ -46,11 +46,12 @@ Table: Type `Tracking` (Record){#tab:tracking-record}
 
 \columns=iiii,nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn,dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
 
-| ID | Item    | Description                          |
-|---:|:--------|:-------------------------------------|
-|  1 | draft   | The metadata set is a draft.         |
-|  2 | final   | The metadata set is final.           |
-|  3 | interim | The metadata set has interim status. |
+| ID | Item      | Description                                                                         |
+|---:|:----------|:------------------------------------------------------------------------------------|
+|  1 | draft     | The metadata set is in preparation; its statements may change without notice.       |
+|  2 | final     | The publisher stands behind the statements of the metadata set.                     |
+|  3 | interim   | The publisher stands behind the statements known so far and expects to revise them. |
+|  4 | withdrawn | The publisher no longer stands behind the statements of the metadata set.           |
 
 Table: Type `TrackingStatus` (Enumerated){#tab:tracking-status-enum}
 

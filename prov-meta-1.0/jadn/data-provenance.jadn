@@ -42,7 +42,7 @@
       [2, "id",                   "String",         [],           "A unique identifier for this metadata set, assigned and maintained by the original issuing authority. MUST NOT start or end with whitespace."],
       [3, "initial-release-date", "DateTime",       [],           "The date when this metadata set was first published."],
       [4, "revision-history",     "Revision",       ["[1", "]0"], "One revision item for each version of the metadata set, including the initial one; each version appears once."],
-      [5, "status",               "TrackingStatus", [],           "The draft status of the metadata set."],
+      [5, "status",               "TrackingStatus", [],           "The status of the metadata set: how far its publisher stands behind it."],
       [6, "version",              "RecordVersion",  [],           "The version of the current metadata set; it equals the greatest `version` in `revision-history`."],
       [7, "aliases",              "String",         ["[0", "]0"], "Alternate names for this metadata set."],
       [8, "generator",            "Generator",      ["[0"],       "Information about the engine that generated this metadata set."]
@@ -55,10 +55,11 @@
       [4, "legacy-version", "VersionLabel",  ["[0"], "A version label from an existing set with the same content, tracing from DP-Core compliant to historic items."]
     ]],
 
-    ["TrackingStatus", "Enumerated", [], "The draft status of the metadata set.", [
-      [1, "draft",   "The metadata set is a draft."],
-      [2, "final",   "The metadata set is final."],
-      [3, "interim", "The metadata set has interim status."]
+    ["TrackingStatus", "Enumerated", [], "The status of the metadata set: how far its publisher stands behind it.", [
+      [1, "draft",     "The metadata set is in preparation; its statements may change without notice."],
+      [2, "final",     "The publisher stands behind the statements of the metadata set."],
+      [3, "interim",   "The publisher stands behind the statements known so far and expects to revise them."],
+      [4, "withdrawn", "The publisher no longer stands behind the statements of the metadata set."]
     ]],
 
     ["Generator", "Record", [], "Information about the engine that generated this metadata set.", [
