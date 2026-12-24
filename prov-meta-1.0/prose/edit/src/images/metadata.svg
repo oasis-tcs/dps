@@ -85,7 +85,7 @@
 <text xml:space="preserve" text-anchor="start" x="395.62" y="-54" font-family="Helvetica,sans-Serif" font-size="10.00">generation&#45;period : GenerationPeriod [0..1]</text>
 <text xml:space="preserve" text-anchor="start" x="395.62" y="-42.75" font-family="Helvetica,sans-Serif" font-size="10.00">format : ModalityFormat [0..*]</text>
 <text xml:space="preserve" text-anchor="start" x="395.62" y="-31.5" font-family="Helvetica,sans-Serif" font-size="10.00">sub&#45;provenance : Provenance [0..1]</text>
-<text xml:space="preserve" text-anchor="start" x="395.62" y="-20.25" font-family="Helvetica,sans-Serif" font-size="10.00">source&#45;digest : RecordDigest [0..1]</text>
+<text xml:space="preserve" text-anchor="start" x="395.62" y="-20.25" font-family="Helvetica,sans-Serif" font-size="10.00">source&#45;digest : Digest [0..1]</text>
 </g>
 <!-- DataProvenance&#45;&gt;Provenance -->
 <g id="edge3" class="edge">

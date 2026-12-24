@@ -40,21 +40,12 @@ Table: Type `Identity` (Map){#tab:identity-map}
 
 \columns=iiii,nnnnnnnnnnnnnnnnnnnnnn,tttttttttttttttttttttt,hhhhhh,dddddddddddddddddddddddddddddddddddddddddddddd
 
-| ID | Name        | Type     | \#    | Description                                                              |
-|---:|:------------|:---------|:------|:-------------------------------------------------------------------------|
-|  1 | tree-hashes | TreeHash | 1..\* | The cryptographic hash values for this file or tree.                     |
-|  2 | path        | String   | 1     | The path (file or filesystem tree root) identified by these hash values. |
+| ID | Name        | Type   | \#    | Description                                                              |
+|---:|:------------|:-------|:------|:-------------------------------------------------------------------------|
+|  1 | tree-hashes | Digest | 1..\* | The cryptographic hash values for this file or tree.                     |
+|  2 | path        | String | 1     | The path (file or filesystem tree root) identified by these hash values. |
 
 Table: Type `HashEntry` (Record){#tab:hash-entry-record}
-
-\columns=iiii,nnnnnnnnnnnnnnnnnnnnnn,tttttttttttttttttttttt,hhhhhh,dddddddddddddddddddddddddddddddddddddddddddddd
-
-| ID | Name      | Type            | \# | Description                                                                                               |
-|---:|:----------|:----------------|:---|:----------------------------------------------------------------------------------------------------------|
-|  1 | algorithm | DigestAlgorithm | 1  | The hash function, for a file, or the tree hash, for the files below a folder, that calculated the value. |
-|  2 | value     | String          | 1  | The cryptographic hash value in hexadecimal representation.                                               |
-
-Table: Type `TreeHash` (Record){#tab:tree-hash-record}
 
 \columns=iiii,nnnnnnnnnnnnnnnnnnnnnn,tttttttttttttttttttttt,hhhhhh,dddddddddddddddddddddddddddddddddddddddddddddd
 

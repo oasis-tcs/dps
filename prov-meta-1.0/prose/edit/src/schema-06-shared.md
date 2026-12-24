@@ -4,12 +4,12 @@ The following types are used in more than one of the sections above.
 
 \columns=iiii,nnnnnnnnnnnnnnnnnnnnnn,tttttttttttttttttttttt,hhhhhh,dddddddddddddddddddddddddddddddddddddddddddddd
 
-| ID | Name      | Type            | \# | Description                                                                 |
-|---:|:----------|:----------------|:---|:----------------------------------------------------------------------------|
-|  1 | algorithm | DigestAlgorithm | 1  | The hash function that calculated the digest (e.g. sha256, sha384, sha512). |
-|  2 | value     | String          | 1  | The full digest value, hex-encoded.                                         |
+| ID | Name      | Type            | \# | Description                                                                                                   |
+|---:|:----------|:----------------|:---|:--------------------------------------------------------------------------------------------------------------|
+|  1 | algorithm | DigestAlgorithm | 1  | The hash function or tree hash that calculated the value (e.g. sha256, sha384, sha512, sha512-sorted-blake3). |
+|  2 | value     | String          | 1  | The full, untruncated digest value, hex-encoded.                                                              |
 
-Table: Type `RecordDigest` (Record){#tab:record-digest-record}
+Table: Type `Digest` (Record){#tab:digest-record}
 
 \columns=iiii,nnnnnnnnnnnnnnnnnnnnnn,tttttttttttttttttttttt,hhhhhh,dddddddddddddddddddddddddddddddddddddddddddddd
 

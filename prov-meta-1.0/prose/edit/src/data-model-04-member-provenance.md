@@ -12,13 +12,13 @@ DataProvenance:
     origin-geography: $defs.geographic-regions-type
     date: String.Date
     generation-method: Sequence
-    source: String.URI                       # optional
-    origin: $defs.orga-type                  # optional
-    previous-date: String.Date               # optional
-    generation-period: Mapping               # optional
-    format: Sequence                         # optional
-    sub-provenance: $defs.provenance-type    # optional
-    source-digest: $defs.record-digest-type  # optional
+    source: String.URI                     # optional
+    origin: $defs.orga-type                # optional
+    previous-date: String.Date             # optional
+    generation-period: Mapping             # optional
+    format: Sequence                       # optional
+    sub-provenance: $defs.provenance-type  # optional
+    source-digest: $defs.digest-type       # optional
   # ...
 ```
 
@@ -239,8 +239,8 @@ DataProvenance:
         end: String.DateTime    # optional
       format:  # optional
         - String.Enum
-      sub-provenance: $defs.provenance-type    # optional
-      source-digest: $defs.record-digest-type  # optional
+      sub-provenance: $defs.provenance-type  # optional
+      source-digest: $defs.digest-type       # optional
     # ...
   # ...
 ```
@@ -266,7 +266,8 @@ DataProvenance:
 The value MUST contain the members `algorithm` and `value`.
 The `algorithm` member names the hash function, for example `sha256`, and MUST conform to `$defs.digest-algorithm-type`; it SHOULD be one of the names of hash functions in [sec](#member-source-id).
 The `value` member MUST be the hex-encoded digest value with at least 32 hexadecimal digits.
-The `value` member MUST be the full, untruncated output of the algorithm.
+The `value` member MUST be the full, untruncated output of the algorithm;
+for the names of hash functions in [sec](#member-source-id) it has exactly the number of hexadecimal digits given there.
 
 The digest MUST be computed over the referenced metadata record in the canonical form of the JSON Canonicalization Scheme
 [cite](#RFC8785), encoded in UTF-8, without any compression or signing envelope applied.

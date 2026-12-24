@@ -99,7 +99,7 @@
       [1, "summary",  "String",            [],     "A short description of what this reference refers to."],
       [2, "url",      "URI",               [],     "The URL of the referenced resource."],
       [3, "category", "ReferenceCategory", ["[0"], "Whether this reference is external or self-referential."],
-      [4, "digest",   "RecordDigest",      ["[0"], "A cryptographic digest of the metadata record that `url` references, computed at issuance."]
+      [4, "digest",   "Digest",            ["[0"], "A cryptographic digest of the metadata record that `url` references, computed at issuance."]
     ]],
 
     ["ReferenceCategory", "Enumerated", [], "Whether this reference is external or self-referential.", [
@@ -130,13 +130,8 @@
     ]],
 
     ["HashEntry", "Record", [], "Contains all information to identify a file or fileset based on its cryptographic hash values.", [
-      [1, "tree-hashes", "TreeHash", ["[1", "]0"], "The cryptographic hash values for this file or tree."],
-      [2, "path",        "String",   [],           "The path (file or filesystem tree root) identified by these hash values."]
-    ]],
-
-    ["TreeHash", "Record", [], "One hash value of the file or tree at `path`, and the algorithm that calculated it.", [
-      [1, "algorithm", "DigestAlgorithm", [], "The hash function, for a file, or the tree hash, for the files below a folder, that calculated the value."],
-      [2, "value",     "String",          [], "The cryptographic hash value in hexadecimal representation."]
+      [1, "tree-hashes", "Digest", ["[1", "]0"], "The cryptographic hash values for this file or tree."],
+      [2, "path",        "String", [],           "The path (file or filesystem tree root) identified by these hash values."]
     ]],
 
     ["CustomId", "Record", [], "Provides a unique ID in any text format.", [
@@ -156,7 +151,7 @@
       [7,  "generation-period", "GenerationPeriod", ["[0"],       "The span of time during which the data was collected or generated."],
       [8,  "format",            "ModalityFormat",   ["[0", "]0"], "Describes the modality or media type of the data within the dataset."],
       [9,  "sub-provenance",    "Provenance",       ["[0"],       "Nested provenance information for a component of this dataset."],
-      [10, "source-digest",     "RecordDigest",     ["[0"],       "A cryptographic digest of the record referenced by `source`, computed at issuance."]
+      [10, "source-digest",     "Digest",           ["[0"],       "A cryptographic digest of the record referenced by `source`, computed at issuance."]
     ]],
 
     ["GenerationMethod", "Record", [], "A method or procedure used to collect, generate, or compile the data.", [
@@ -296,9 +291,9 @@
     ["Proof", "Map", [], "Reserved for an external integrity or signing envelope's proof material. The internal structure is opaque to this specification.", [
     ]],
 
-    ["RecordDigest", "Record", [], "A cryptographic digest of a metadata record: the full output of the algorithm over the canonical form of the record, computed at issuance.", [
-      [1, "algorithm", "DigestAlgorithm", [], "The hash function that calculated the digest (e.g. sha256, sha384, sha512)."],
-      [2, "value",     "String",          [], "The full digest value, hex-encoded."]
+    ["Digest", "Record", [], "A cryptographic digest: the algorithm and the full, untruncated output it calculated, hex-encoded. For the algorithm names this specification lists, the value has exactly the number of hexadecimal digits of that output.", [
+      [1, "algorithm", "DigestAlgorithm", [], "The hash function or tree hash that calculated the value (e.g. sha256, sha384, sha512, sha512-sorted-blake3)."],
+      [2, "value",     "String",          [], "The full, untruncated digest value, hex-encoded."]
     ]],
 
     ["Organization", "Record", [], "A legal entity or organization.", [

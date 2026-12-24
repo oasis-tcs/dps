@@ -62,8 +62,7 @@ DataProvenance:
     id:  # at least one of these members
       hashes:
         - tree-hashes:
-            - algorithm: $defs.digest-algorithm-type
-              value: String.Pattern
+            - $defs.digest-type
           path: String
       uris:
         - String.URI
@@ -103,17 +102,19 @@ With the name of a hash function, the value depends on what `path` names:
 A producer SHOULD use the following names for the functions they name;
 they are the names of an in-toto digest set [cite](#IN-TOTO-DIGEST):
 
-| Name       | Hash function                          |
-|:-----------|:---------------------------------------|
-| `blake2b`  | BLAKE2b, 512-bit output [cite](#RFC7693) |
-| `blake3`   | BLAKE3, 256-bit output [cite](#BLAKE3)   |
-| `sha256`   | SHA-256 [cite](#FIPS180-4)               |
-| `sha384`   | SHA-384 [cite](#FIPS180-4)               |
-| `sha512`   | SHA-512 [cite](#FIPS180-4)               |
-| `sha3-256` | SHA3-256 [cite](#FIPS202)                |
-| `sha3-512` | SHA3-512 [cite](#FIPS202)                |
+| Name       | Hash function                            | Hexadecimal digits |
+|:-----------|:-----------------------------------------|-------------------:|
+| `blake2b`  | BLAKE2b, 512-bit output [cite](#RFC7693) |                128 |
+| `blake3`   | BLAKE3, 256-bit output [cite](#BLAKE3)   |                 64 |
+| `sha256`   | SHA-256 [cite](#FIPS180-4)               |                 64 |
+| `sha384`   | SHA-384 [cite](#FIPS180-4)               |                 96 |
+| `sha512`   | SHA-512 [cite](#FIPS180-4)               |                128 |
+| `sha3-256` | SHA3-256 [cite](#FIPS202)                |                 64 |
+| `sha3-512` | SHA3-512 [cite](#FIPS202)                |                128 |
 
-The names `md5` [cite](#RFC1321) and `sha1` [cite](#FIPS180-4) identify functions that no longer resist collisions;
+The names `md5` [cite](#RFC1321) (32 hexadecimal digits), `sha1` [cite](#FIPS180-4) (40),
+and `sha224` [cite](#FIPS180-4) (56) also name the functions given.
+The functions `md5` and `sha1` no longer resist collisions;
 a producer MAY record such a hash where the issuer of the dataset publishes one,
 but SHOULD NOT let it be the only entry in `tree-hashes`.
 
@@ -138,6 +139,13 @@ A tree hash with `xor` notices accidental change: equal file hashes cancel each 
 and nothing separates a name from the content that follows it.
 A consumer MUST NOT rely on a tree hash with `xor` against a party who chooses the files;
 a producer SHOULD use `sorted` where that matters.
+
+The entries of `tree-hashes` are digests of the type `$defs.digest-type`.
+Its `value` MUST be the full, untruncated output of the algorithm, hex-encoded:
+for the names of hash functions above exactly the number of hexadecimal digits given,
+for a tree hash 128 hexadecimal digits (the output of SHA-512),
+and for any other name at least 32 hexadecimal digits.
+A consumer that meets a shorter value for a name it knows MUST treat the entry as not matching.
 
 `source.id` identifies the dataset itself. It is distinct from `set.tracking.id`, which identifies this metadata record.
 

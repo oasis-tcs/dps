@@ -553,8 +553,8 @@ DataProvenance:
     references:  # optional
       - summary: String
         url: String.URI
-        category: String.Enum             # optional
-        digest: $defs.record-digest-type  # optional
+        category: String.Enum      # optional
+        digest: $defs.digest-type  # optional
   # ...
 ```
 

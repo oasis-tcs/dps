@@ -15,7 +15,7 @@ The `provenance` member describes the provenance of the dataset.
 |  7 | generation-period | GenerationPeriod | 0..1  | The span of time during which the data was collected or generated.                           |
 |  8 | format            | ModalityFormat   | 0..\* | Describes the modality or media type of the data within the dataset.                         |
 |  9 | sub-provenance    | Provenance       | 0..1  | Nested provenance information for a component of this dataset.                               |
-| 10 | source-digest     | RecordDigest     | 0..1  | A cryptographic digest of the record referenced by `source`, computed at issuance.           |
+| 10 | source-digest     | Digest           | 0..1  | A cryptographic digest of the record referenced by `source`, computed at issuance.           |
 
 Table: Type `Provenance` (Record){#tab:provenance-record}
 
