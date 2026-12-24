@@ -4,10 +4,10 @@ The following types are used in more than one of the sections above.
 
 \columns=iiii,nnnnnnnnnnnnnnnnnnnnnn,tttttttttttttttttttttt,hhhhhh,dddddddddddddddddddddddddddddddddddddddddddddd
 
-| ID | Name      | Type   | \# | Description                                                |
-|---:|:----------|:-------|:---|:-----------------------------------------------------------|
-|  1 | algorithm | String | 1  | Digest algorithm identifier (e.g. sha256, sha384, sha512). |
-|  2 | value     | String | 1  | The full digest value, hex-encoded.                        |
+| ID | Name      | Type            | \# | Description                                                                 |
+|---:|:----------|:----------------|:---|:----------------------------------------------------------------------------|
+|  1 | algorithm | DigestAlgorithm | 1  | The hash function that calculated the digest (e.g. sha256, sha384, sha512). |
+|  2 | value     | String          | 1  | The full digest value, hex-encoded.                                         |
 
 Table: Type `RecordDigest` (Record){#tab:record-digest-record}
 
@@ -23,7 +23,7 @@ Table: Type `Organization` (Record){#tab:organization-record}
 
 The value of `url` SHOULD use the `https` scheme.
 
-\columns=nnnnnnnnnnnnnnn,ttttttttttttttttt,dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+\columns=nnnnnnnnnnnnnnnnn,ttttttttttttttttt,dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
 
 | Type Name | Type Definition | Description                                       |
 |:----------|:----------------|:--------------------------------------------------|
@@ -63,7 +63,15 @@ The `Acknowledgment` type describes a contributor. At least one of its fields MU
 
 Table: Type `Acknowledgment` (Map){#tab:acknowledgment-map}
 
-\columns=nnnnnnnnnnnnnnn,ttttttttttttttttt,dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+\columns=nnnnnnnnnnnnnnnnn,ttttttttttttttttt,dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+
+| Type Name       | Type Definition | Description                                                                                                                                                    |
+|:----------------|:----------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| DigestAlgorithm | String          | The name of a hash function, or of a tree hash over the files below a path: lowercase letters and digits, in parts separated by single hyphens or underscores. |
+
+Table: Type `DigestAlgorithm` (String){#tab:digest-algorithm-string}
+
+\columns=nnnnnnnnnnnnnnnnn,ttttttttttttttttt,dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
 
 | Type Name     | Type Definition | Description                                                                                                                                                 |
 |:--------------|:----------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -71,7 +79,7 @@ Table: Type `Acknowledgment` (Map){#tab:acknowledgment-map}
 
 Table: Type `RecordVersion` (String){#tab:record-version-string}
 
-\columns=nnnnnnnnnnnnnnn,ttttttttttttttttt,dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+\columns=nnnnnnnnnnnnnnnnn,ttttttttttttttttt,dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
 
 | Type Name    | Type Definition | Description                                                                                                                                                                                                                     |
 |:-------------|:----------------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -79,7 +87,7 @@ Table: Type `RecordVersion` (String){#tab:record-version-string}
 
 Table: Type `VersionLabel` (String){#tab:version-label-string}
 
-\columns=nnnnnnnnnnnnnnn,ttttttttttttttttt,dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+\columns=nnnnnnnnnnnnnnnnn,ttttttttttttttttt,dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
 
 | Type Name | Type Definition | Description                                          |
 |:----------|:----------------|:-----------------------------------------------------|

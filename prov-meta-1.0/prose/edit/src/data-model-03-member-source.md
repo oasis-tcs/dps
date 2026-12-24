@@ -62,7 +62,7 @@ DataProvenance:
     id:  # at least one of these members
       hashes:
         - tree-hashes:
-            - algorithm: String
+            - algorithm: $defs.digest-algorithm-type
               value: String.Pattern
           path: String
       uris:
@@ -86,15 +86,58 @@ The following identification methods are available:
 - `uuids`: A list of identifiers in UUID format.
 - `custom-ids`: A list of identifiers in any text format, each with a required `method` and `value`, and optional `tool` and `parameter-list`.
 
-The value of `algorithm` MUST be lowercase.
+The value of `algorithm` MUST conform to `$defs.digest-algorithm-type`:
+lowercase letters and digits, in parts separated by single hyphens or underscores.
+It is the name of a hash function or the name of a tree hash.
 
-*Examples:*
+With the name of a hash function, the value depends on what `path` names:
 
-- sha256
-- sha384
-- sha512
-- blake2b512
-- sha3-512
+- For a file, the value is the hash function over the content of the file.
+- For a folder, the value is the root of a Merkle tree [cite](#MERKLE) of the folder.
+  The digest of a file is the hash function over its content.
+  The digest of a folder is the hash function over the canonical JSON [cite](#RFC8785), encoded in UTF-8,
+  of an array with one item for each regular file and each folder directly in it, empty folders included:
+  the array `[name, kind, digest]` of its name, `"file"` or `"folder"`, and its digest in lowercase hexadecimal digits.
+  The items are in the order of their names, compared by UTF-16 code units as in [cite](#RFC8785) section 3.2.3.
+  Symbolic links and other entries are left out.
+A producer SHOULD use the following names for the functions they name;
+they are the names of an in-toto digest set [cite](#IN-TOTO-DIGEST):
+
+| Name       | Hash function                          |
+|:-----------|:---------------------------------------|
+| `blake2b`  | BLAKE2b, 512-bit output [cite](#RFC7693) |
+| `blake3`   | BLAKE3, 256-bit output [cite](#BLAKE3)   |
+| `sha256`   | SHA-256 [cite](#FIPS180-4)               |
+| `sha384`   | SHA-384 [cite](#FIPS180-4)               |
+| `sha512`   | SHA-512 [cite](#FIPS180-4)               |
+| `sha3-256` | SHA3-256 [cite](#FIPS202)                |
+| `sha3-512` | SHA3-512 [cite](#FIPS202)                |
+
+The names `md5` [cite](#RFC1321) and `sha1` [cite](#FIPS180-4) identify functions that no longer resist collisions;
+a producer MAY record such a hash where the issuer of the dataset publishes one,
+but SHOULD NOT let it be the only entry in `tree-hashes`.
+
+A tree hash gives one value for the regular files below the folder at `path`, by their names and contents,
+without the structure of a Merkle tree.
+Its name has the form `sha512-<combination>-<function>`, where `<combination>` is `xor` or `sorted`
+and `<function>` is the hash function of each file, one of
+`blake2` (BLAKE2b, 512-bit output), `blake3`, `md5`, `sha1`, `sha224`, `sha256`, `sha384`, or `sha512`.
+The value is calculated as follows:
+
+1. The files are the regular files below the folder, at any depth; symbolic links and other entries are not files.
+   The name of a file is its path relative to the folder, with `/` separating the parts, encoded in UTF-8.
+2. With `xor`, the hash of each file is the hash function over its name followed by its content,
+   and the hashes of all files are combined by bitwise exclusive or (no files: the empty byte string).
+3. With `sorted`, the hash of each file is the hash function over the length of its name in bytes
+   (an unsigned integer of 8 bytes, most significant byte first), its name, and its content,
+   and the hashes of all files are concatenated in the order of their names,
+   compared by UTF-16 code units as in [cite](#RFC8785) section 3.2.3.
+4. The value is the SHA-512 hash [cite](#FIPS180-4) of the result of step 2 or 3.
+
+A tree hash with `xor` notices accidental change: equal file hashes cancel each other,
+and nothing separates a name from the content that follows it.
+A consumer MUST NOT rely on a tree hash with `xor` against a party who chooses the files;
+a producer SHOULD use `sorted` where that matters.
 
 `source.id` identifies the dataset itself. It is distinct from `set.tracking.id`, which identifies this metadata record.
 

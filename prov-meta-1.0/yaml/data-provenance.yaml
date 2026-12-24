@@ -434,8 +434,8 @@ $defs:
               items:
                 title: Path hash
                 x-jadn-type: TreeHash
-                description: Contains one hash value and algorithm of the file to
-                  be identified.
+                description: One hash value of the file or tree at `path`, and the
+                  algorithm that calculated it.
                 type: object
                 required:
                 - algorithm
@@ -443,18 +443,10 @@ $defs:
                 properties:
                   algorithm:
                     title: Algorithm of the cryptographic hash
-                    description: The name of the hash or tree/seal algorithm used
-                      to calculate the value.
-                    type: string
+                    description: The hash function, for a file, or the tree hash,
+                      for the files below a folder, that calculated the value.
                     default: sha256
-                    minLength: 1
-                    examples:
-                    - blake2b512
-                    - sha256
-                    - sha3-512
-                    - sha384
-                    - sha512
-                    - tree-blake3-seal-sha512
+                    $ref: '#/$defs/digest-algorithm-type'
                   value:
                     title: Value of the cryptographic hash
                     description: The cryptographic hash value in hexadecimal representation.
@@ -1028,16 +1020,9 @@ $defs:
     properties:
       algorithm:
         title: Algorithm of the cryptographic hash
-        description: Digest algorithm identifier (e.g. sha256, sha384, sha512).
-        type: string
-        minLength: 1
-        examples:
-        - blake2b512
-        - sha256
-        - sha3-512
-        - sha384
-        - sha512
-        - tree-blake3-seal-sha512
+        description: The hash function that calculated the digest (e.g. sha256, sha384,
+          sha512).
+        $ref: '#/$defs/digest-algorithm-type'
       value:
         title: Value of the cryptographic hash
         description: The full digest value, hex-encoded.
@@ -1294,3 +1279,20 @@ $defs:
     - b0930b4bb6f6a3e46d0bc04ad9b1e8a2b6c4d7e1
     - v1.0.0
     - dps-prov-meta-1.0-csd-02-20261111-rc1
+  digest-algorithm-type:
+    title: Digest algorithm
+    x-jadn-type: DigestAlgorithm
+    description: 'The name of a hash function, or of a tree hash over the files below
+      a path: lowercase letters and digits, in parts separated by single hyphens or
+      underscores.'
+    type: string
+    pattern: ^[a-z0-9]+([_-][a-z0-9]+)*$
+    examples:
+    - blake2b
+    - blake3
+    - sha256
+    - sha3-512
+    - sha384
+    - sha512
+    - sha512-sorted-sha256
+    - sha512-xor-blake3

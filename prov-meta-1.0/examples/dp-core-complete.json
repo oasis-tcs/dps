@@ -100,7 +100,7 @@
           "path": "garc-biomedical-corpus-v3.tar.gz",
           "tree-hashes": [
             {
-              "algorithm": "sha-256",
+              "algorithm": "sha256",
               "value": "a3f5c2d1e8b4097634f2a1c8e5d3b2a1f4e7c6d5b3a2f1e0d9c8b7a6f5e4d3c2"
             }
           ]

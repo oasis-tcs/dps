@@ -258,13 +258,13 @@ DataProvenance:
   provenance:
     # ...
     source-digest:  # optional
-      algorithm: String
+      algorithm: $defs.digest-algorithm-type
       value: String.Pattern
   # ...
 ```
 
 The value MUST contain the members `algorithm` and `value`.
-The `algorithm` member names the digest algorithm, for example `sha256`, and MUST be a non-empty string.
+The `algorithm` member names the hash function, for example `sha256`, and MUST conform to `$defs.digest-algorithm-type`; it SHOULD be one of the names of hash functions in [sec](#member-source-id).
 The `value` member MUST be the hex-encoded digest value with at least 32 hexadecimal digits.
 The `value` member MUST be the full, untruncated output of the algorithm.
 

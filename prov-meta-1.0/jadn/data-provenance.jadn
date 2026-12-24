@@ -134,9 +134,9 @@
       [2, "path",        "String",   [],           "The path (file or filesystem tree root) identified by these hash values."]
     ]],
 
-    ["TreeHash", "Record", [], "Contains one hash value and algorithm of the file to be identified.", [
-      [1, "algorithm", "String", [], "The name of the hash or tree/seal algorithm used to calculate the value."],
-      [2, "value",     "String", [], "The cryptographic hash value in hexadecimal representation."]
+    ["TreeHash", "Record", [], "One hash value of the file or tree at `path`, and the algorithm that calculated it.", [
+      [1, "algorithm", "DigestAlgorithm", [], "The hash function, for a file, or the tree hash, for the files below a folder, that calculated the value."],
+      [2, "value",     "String",          [], "The cryptographic hash value in hexadecimal representation."]
     ]],
 
     ["CustomId", "Record", [], "Provides a unique ID in any text format.", [
@@ -297,8 +297,8 @@
     ]],
 
     ["RecordDigest", "Record", [], "A cryptographic digest of a metadata record: the full output of the algorithm over the canonical form of the record, computed at issuance.", [
-      [1, "algorithm", "String", [], "Digest algorithm identifier (e.g. sha256, sha384, sha512)."],
-      [2, "value",     "String", [], "The full digest value, hex-encoded."]
+      [1, "algorithm", "DigestAlgorithm", [], "The hash function that calculated the digest (e.g. sha256, sha384, sha512)."],
+      [2, "value",     "String",          [], "The full digest value, hex-encoded."]
     ]],
 
     ["Organization", "Record", [], "A legal entity or organization.", [
@@ -314,13 +314,14 @@
       [2, "state",   "String", ["[0"], "The state or province name or code."]
     ]],
 
-    ["VersionLabel",  "String", [],             "A version of something a metadata set describes or names, such as a dataset or a tool, written as whoever versions it writes it. A label is compared only for equality, never for order. MUST NOT start or end with whitespace."],
-    ["RecordVersion", "String", [],             "A version of the metadata set itself: a positive integer, written as a string without leading zeros. Versions of one metadata set are compared as integers."],
-    ["Language",      "String", [],             "A language tag conforming to IETF BCP 47 / RFC 5646."],
-    ["URI",           "String", ["/uri"],       "A Uniform Resource Identifier (RFC 3986)."],
-    ["UUID",          "String", ["/uuid"],      "A Universally Unique Identifier (RFC 4122)."],
-    ["DateTime",      "String", ["/date-time"], "An RFC 3339 date-time string."],
-    ["Date",          "String", ["/date"],      "An RFC 3339 full-date string (YYYY-MM-DD)."]
+    ["VersionLabel",    "String", [],             "A version of something a metadata set describes or names, such as a dataset or a tool, written as whoever versions it writes it. A label is compared only for equality, never for order. MUST NOT start or end with whitespace."],
+    ["DigestAlgorithm", "String", [],             "The name of a hash function, or of a tree hash over the files below a path: lowercase letters and digits, in parts separated by single hyphens or underscores."],
+    ["RecordVersion",   "String", [],             "A version of the metadata set itself: a positive integer, written as a string without leading zeros. Versions of one metadata set are compared as integers."],
+    ["Language",        "String", [],             "A language tag conforming to IETF BCP 47 / RFC 5646."],
+    ["URI",             "String", ["/uri"],       "A Uniform Resource Identifier (RFC 3986)."],
+    ["UUID",            "String", ["/uuid"],      "A Universally Unique Identifier (RFC 4122)."],
+    ["DateTime",        "String", ["/date-time"], "An RFC 3339 date-time string."],
+    ["Date",            "String", ["/date"],      "An RFC 3339 full-date string (YYYY-MM-DD)."]
 
   ]
 }

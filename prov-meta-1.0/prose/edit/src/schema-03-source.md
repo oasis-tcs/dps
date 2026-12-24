@@ -49,10 +49,10 @@ Table: Type `HashEntry` (Record){#tab:hash-entry-record}
 
 \columns=iiii,nnnnnnnnnnnnnnnnnnnnnn,tttttttttttttttttttttt,hhhhhh,dddddddddddddddddddddddddddddddddddddddddddddd
 
-| ID | Name      | Type   | \# | Description                                                              |
-|---:|:----------|:-------|:---|:-------------------------------------------------------------------------|
-|  1 | algorithm | String | 1  | The name of the hash or tree/seal algorithm used to calculate the value. |
-|  2 | value     | String | 1  | The cryptographic hash value in hexadecimal representation.              |
+| ID | Name      | Type            | \# | Description                                                                                               |
+|---:|:----------|:----------------|:---|:----------------------------------------------------------------------------------------------------------|
+|  1 | algorithm | DigestAlgorithm | 1  | The hash function, for a file, or the tree hash, for the files below a folder, that calculated the value. |
+|  2 | value     | String          | 1  | The cryptographic hash value in hexadecimal representation.                                               |
 
 Table: Type `TreeHash` (Record){#tab:tree-hash-record}
 
