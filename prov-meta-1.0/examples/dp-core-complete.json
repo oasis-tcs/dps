@@ -129,7 +129,21 @@
     ],
     "location": "https://provenance.ai-research.example/records/garc-biomedical-corpus-prov-v3.json",
     "name": "GARC Merged Biomedical Text Corpus",
-    "data-version": "3.0.0"
+    "data-version": "3.0.0",
+    "notes": [
+      {
+        "category": "details",
+        "title": "Coverage of the tree hash",
+        "text": "The SHA-256 hash covers the archive as published. The de-identification reports of the partner institutions are distributed separately under the data use agreements and are not part of the archive."
+      }
+    ],
+    "references": [
+      {
+        "summary": "Datasheet for the GARC biomedical corpus, version 3.",
+        "url": "https://ai-research.example/garc/v3/datasheet",
+        "category": "external"
+      }
+    ]
   },
   "provenance": {
     "origin-geography": [
@@ -185,7 +199,14 @@
         "start": "2000-01-01T00:00:00Z",
         "end": "2024-09-30T23:59:59Z"
       }
-    }
+    },
+    "notes": [
+      {
+        "category": "details",
+        "title": "De-identification before transfer",
+        "text": "Each partner institution de-identified its discharge summaries before transfer; the consortium never held the identified text."
+      }
+    ]
   },
   "use": {
     "intended-purpose": [
@@ -285,6 +306,13 @@
     ],
     "trademark": [
       "GARC® is a registered trademark of the Global AI Research Consortium."
+    ],
+    "notes": [
+      {
+        "category": "general",
+        "text": "Attempts to re-identify any person from the clinical sub-corpus are forbidden by the data use agreements of the partner institutions, whatever the license otherwise permits.",
+        "audience": "all"
+      }
     ]
   }
 }

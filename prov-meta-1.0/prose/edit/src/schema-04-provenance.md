@@ -16,6 +16,7 @@ The `provenance` member describes the provenance of the dataset.
 |  8 | format            | ModalityFormat   | 0..\* | Describes the modality or media type of the data within the dataset.                         |
 |  9 | sub-provenance    | Provenance       | 0..1  | Nested provenance information for a component of this dataset.                               |
 | 10 | source-digest     | Digest           | 0..1  | A cryptographic digest of the record referenced by `source`, computed at issuance.           |
+| 11 | notes             | Note             | 0..\* | Notes about how the data came to be, at the step of the provenance chain they appear in.     |
 
 Table: Type `Provenance` (Record){#tab:provenance-record}
 

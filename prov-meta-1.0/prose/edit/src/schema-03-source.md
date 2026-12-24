@@ -12,6 +12,8 @@ The `source` member characterizes the content and source of the dataset.
 |  4 | location     | String /uri  | 1     | The web address where this dataset's metadata is published and can be accessed.                                                     |
 |  5 | name         | String       | 1     | The official name of the dataset.                                                                                                   |
 |  6 | data-version | VersionLabel | 0..1  | The version of the dataset this metadata set describes, as its issuer writes it; absent when the dataset has no version of its own. |
+|  7 | notes        | Note         | 0..\* | Notes about the dataset itself.                                                                                                     |
+|  8 | references   | Reference    | 0..\* | References to documentation of the dataset, such as datasheets, data cards, papers, or manifests.                                   |
 
 Table: Type `Source` (Record){#tab:source-record}
 

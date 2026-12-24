@@ -3,7 +3,7 @@
 The `provenance` member describes the provenance of the dataset.
 
 The required members are `origin-geography`, `date`, and `generation-method`.
-The optional members `source`, `origin`, `previous-date`, `generation-period`, `format`, and `sub-provenance` MAY also be present.
+The optional members `source`, `origin`, `previous-date`, `generation-period`, `format`, `sub-provenance`, `source-digest`, and `notes` MAY also be present.
 
 ```{.yaml json-path="$['$defs']['provenance-type'].properties"}
 DataProvenance:
@@ -19,10 +19,11 @@ DataProvenance:
     format: Sequence                       # optional
     sub-provenance: $defs.provenance-type  # optional
     source-digest: $defs.digest-type       # optional
+    notes: $defs.notes-type                # optional
   # ...
 ```
 
-The required members of `provenance` are described in subsections 7.1.4.1–7.1.4.3; optional members in 7.1.4.4–7.1.4.9.
+The members of `provenance` are described in the following subsections, the required ones first.
 
 #### Member `provenance.origin-geography` {#member-provenance-origin-geography}
 
@@ -241,6 +242,7 @@ DataProvenance:
         - String.Enum
       sub-provenance: $defs.provenance-type  # optional
       source-digest: $defs.digest-type       # optional
+      notes: $defs.notes-type                # optional
     # ...
   # ...
 ```
@@ -260,6 +262,7 @@ DataProvenance:
     source-digest:  # optional
       algorithm: $defs.digest-algorithm-type
       value: String.Pattern
+    # ...
   # ...
 ```
 
@@ -281,3 +284,26 @@ A consumer who retrieves the record in any serialization or envelope can thus re
   "value": "bb121f5f3ae0ee44d8e21d50b92ed8bcdd1f3a20887615b2f81083a6edf190e5"
 }
 ```
+
+#### Member `provenance.notes` {#member-provenance-notes}
+
+The `provenance.notes` member contains notes about how the data came to be,
+for example a processing step that the structured members cannot express.
+In `provenance.sub-provenance`, the notes belong to that earlier step.
+
+```{.yaml json-path="$['$defs']['provenance-type'].properties.notes['$ref']"}
+DataProvenance:
+  # ...
+  provenance:
+    # ...
+    notes:  # optional
+      - category: String.Enum
+        text: String
+        audience: String  # optional
+        title: String     # optional
+  # ...
+```
+
+The value of `provenance.notes` MUST conform to `$defs.notes-type`; the members of a note are described in [sec](#member-set-notes).
+A note belongs to the member it appears in. It explains, and it does not change what the other members state;
+where a note and a member disagree, the member applies.

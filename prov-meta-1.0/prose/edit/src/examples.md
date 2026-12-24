@@ -143,17 +143,19 @@ Key features illustrated by this instance that are not present in the moderate e
 - **Source level**: All four `identity` methods are used: `uuids`, `uris`, `hashes` (with a
   SHA-256 tree hash), and `custom-ids` (a DataCite DOI with tool parameters). Two `issuer`
   entries reflect the dual institutional origin. `scope` in `about` explicitly excludes
-  document types not covered.
+  document types not covered. A note states what the tree hash covers, and a reference points to the datasheet.
 - **Provenance level**: Three `generation-method` entries with different codes cover the full
   collection pipeline. `format` lists three media types. `origin` names the upstream data
   providers. `previous-date` establishes continuity with the prior version. `sub-provenance`
   records the provenance of the initial PubMed-only sub-corpus from the v1 release.
+  A note records where the de-identification happened.
 - **Use level**: Three `intended-purpose` entries (`pre-training`, `alignment`, `evaluation`).
   Three `classification` entries cover PHI, PI, and a free-text GDPR Article 9 entry using
   `code: other` with a `long-description`. Two `data-risk-reducing` entries document the NER-based
   redaction tool and the k-anonymity pipeline, each with `technology`, `parameters`, and `results`.
   All four geography restriction fields are populated (`processing-included`, `processing-excluded`,
   `storage-allowed`, `storage-forbidden`). `copyright`, `patent`, and `trademark` are present.
+  A note states a restriction from the data use agreements that applies whatever the license permits.
 
 The file `examples/dp-core-complete.json` contains this instance.
 

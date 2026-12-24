@@ -78,42 +78,15 @@
       [4, "urls",         "URI",    ["[0", "]0"], "URLs of references being acknowledged."]
     ]],
 
-    ["Note", "Record", [], "Is a place to put all manner of text blobs related to the current context.", [
-      [1, "category", "NoteCategory", [],     "The category of the note."],
-      [2, "text",     "String",       [],     "The content of the note, varying depending on type."],
-      [3, "audience", "String",       ["[0"], "The intended audience for the note."],
-      [4, "title",    "String",       ["[0"], "A concise description of what is contained in the text of the note."]
-    ]],
-
-    ["NoteCategory", "Enumerated", [], "The category of the note.", [
-      [1, "description",      "A descriptive note about the subject."],
-      [2, "details",          "A note with detailed supplemental information."],
-      [3, "faq",              "A note in frequently-asked-questions format."],
-      [4, "general",          "A general note."],
-      [5, "legal_disclaimer", "A note containing a legal disclaimer."],
-      [6, "other",            "A note that does not fit other categories."],
-      [7, "summary",          "A summary note."]
-    ]],
-
-    ["Reference", "Record", [], "Holds any reference to conferences, papers, advisories, rulings, directives, and other resources that are related and considered related to either a surrounding part of or the entire information item and to be of value to the DP-COre set consumer.", [
-      [1, "summary",  "String",            [],     "A short description of what this reference refers to."],
-      [2, "url",      "URI",               [],     "The URL of the referenced resource."],
-      [3, "category", "ReferenceCategory", ["[0"], "Whether this reference is external or self-referential."],
-      [4, "digest",   "Digest",            ["[0"], "A cryptographic digest of the metadata record that `url` references, computed at issuance."]
-    ]],
-
-    ["ReferenceCategory", "Enumerated", [], "Whether this reference is external or self-referential.", [
-      [1, "external", "The reference points to an external resource."],
-      [2, "self",     "The reference points back to the same information item in focus."]
-    ]],
-
     ["Source", "Record", [], "Characterizes the content and source of the dataset.", [
       [1, "about",        "About",        [],           "A detailed narrative explaining the contents, scope, and purpose of the dataset."],
       [2, "id",           "Identity",     [],           "A unique identifier for this dataset, using at least one identification method."],
       [3, "issuer",       "Organization", ["[1", "]0"], "The legal entity or entities responsible for creating the dataset."],
       [4, "location",     "URI",          [],           "The web address where this dataset's metadata is published and can be accessed."],
       [5, "name",         "String",       [],           "The official name of the dataset."],
-      [6, "data-version", "VersionLabel", ["[0"],       "The version of the dataset this metadata set describes, as its issuer writes it; absent when the dataset has no version of its own."]
+      [6, "data-version", "VersionLabel", ["[0"],       "The version of the dataset this metadata set describes, as its issuer writes it; absent when the dataset has no version of its own."],
+      [7, "notes",        "Note",         ["[0", "]0"], "Notes about the dataset itself."],
+      [8, "references",   "Reference",    ["[0", "]0"], "References to documentation of the dataset, such as datasheets, data cards, papers, or manifests."]
     ]],
 
     ["About", "Record", [], "Contains a detailed narrative that explains the contents, scope, and purpose of the dataset. It provides essential contextual information that helps users understand what the data represents, how it was collected, and any limitations or recommended uses.", [
@@ -151,7 +124,8 @@
       [7,  "generation-period", "GenerationPeriod", ["[0"],       "The span of time during which the data was collected or generated."],
       [8,  "format",            "ModalityFormat",   ["[0", "]0"], "Describes the modality or media type of the data within the dataset."],
       [9,  "sub-provenance",    "Provenance",       ["[0"],       "Nested provenance information for a component of this dataset."],
-      [10, "source-digest",     "Digest",           ["[0"],       "A cryptographic digest of the record referenced by `source`, computed at issuance."]
+      [10, "source-digest",     "Digest",           ["[0"],       "A cryptographic digest of the record referenced by `source`, computed at issuance."],
+      [11, "notes",             "Note",             ["[0", "]0"], "Notes about how the data came to be, at the step of the provenance chain they appear in."]
     ]],
 
     ["GenerationMethod", "Record", [], "A method or procedure used to collect, generate, or compile the data.", [
@@ -208,7 +182,8 @@
       [9,  "license",             "String",           ["[0", "]0"], "The terms under which the dataset can be used, including any restrictions or obligations."],
       [10, "copyright",           "String",           ["[0", "]0"], "Copyright information covering proprietary information in the dataset."],
       [11, "patent",              "String",           ["[0", "]0"], "Patent information covering proprietary information in the dataset."],
-      [12, "trademark",           "String",           ["[0", "]0"], "Trademark information covering proprietary information in the dataset."]
+      [12, "trademark",           "String",           ["[0", "]0"], "Trademark information covering proprietary information in the dataset."],
+      [13, "notes",               "Note",             ["[0", "]0"], "Notes about the use of the dataset and its restrictions."]
     ]],
 
     ["Purpose", "Record", [], "This is a method type with the added requirement to provide a long description too.", [
@@ -289,6 +264,35 @@
     ]],
 
     ["Proof", "Map", [], "Reserved for an external integrity or signing envelope's proof material. The internal structure is opaque to this specification.", [
+    ]],
+
+    ["Note", "Record", [], "Is a place to put all manner of text blobs related to the member it appears in.", [
+      [1, "category", "NoteCategory", [],     "The category of the note."],
+      [2, "text",     "String",       [],     "The content of the note, varying depending on type."],
+      [3, "audience", "String",       ["[0"], "The intended audience for the note."],
+      [4, "title",    "String",       ["[0"], "A concise description of what is contained in the text of the note."]
+    ]],
+
+    ["NoteCategory", "Enumerated", [], "The category of the note.", [
+      [1, "description",      "A descriptive note about the subject."],
+      [2, "details",          "A note with detailed supplemental information."],
+      [3, "faq",              "A note in frequently-asked-questions format."],
+      [4, "general",          "A general note."],
+      [5, "legal_disclaimer", "A note containing a legal disclaimer."],
+      [6, "other",            "A note that does not fit other categories."],
+      [7, "summary",          "A summary note."]
+    ]],
+
+    ["Reference", "Record", [], "Holds any reference to conferences, papers, advisories, rulings, directives, and other resources that are related to the member it appears in and of value to the DP-Core set consumer.", [
+      [1, "summary",  "String",            [],     "A short description of what this reference refers to."],
+      [2, "url",      "URI",               [],     "The URL of the referenced resource."],
+      [3, "category", "ReferenceCategory", ["[0"], "Whether this reference is external or self-referential."],
+      [4, "digest",   "Digest",            ["[0"], "A cryptographic digest of the metadata record that `url` references, computed at issuance."]
+    ]],
+
+    ["ReferenceCategory", "Enumerated", [], "Whether this reference is external or self-referential.", [
+      [1, "external", "The reference points to an external resource."],
+      [2, "self",     "The reference points back to the same information item in focus."]
     ]],
 
     ["Digest", "Record", [], "A cryptographic digest: the algorithm and the full, untruncated output it calculated, hex-encoded. For the algorithm names this specification lists, the value has exactly the number of hexadecimal digits of that output.", [

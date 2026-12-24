@@ -3,6 +3,7 @@
 The `source` member characterizes the content and source of the dataset.
 The members `about`, `id`, `issuer`, `location`, and `name` are required.
 The member `data-version` is required when the dataset has a version of its own.
+The optional members `notes` and `references` MAY also be present.
 
 ```{.yaml json-path="$['$defs']['source-type'].properties"}
 DataProvenance:
@@ -14,6 +15,8 @@ DataProvenance:
     location: String.URI
     name: String
     data-version: $defs.version-label-type  # optional
+    notes: $defs.notes-type                 # optional
+    references: $defs.references-type       # optional
   # ...
 ```
 
@@ -239,6 +242,7 @@ DataProvenance:
   source:
     # ...
     data-version: $defs.version-label-type  # optional
+    # ...
   # ...
 ```
 
@@ -260,3 +264,47 @@ A revision that changes only the metadata need not advance it, so the two values
 1
 2.0.0
 ```
+
+#### Member `source.notes` {#member-source-notes}
+
+The `source.notes` member contains notes about the dataset itself,
+for example which files a tree hash in `source.id.hashes` leaves out and why, or how the dataset is organized.
+
+```{.yaml json-path="$['$defs']['source-type'].properties.notes['$ref']"}
+DataProvenance:
+  # ...
+  source:
+    # ...
+    notes:  # optional
+      - category: String.Enum
+        text: String
+        audience: String  # optional
+        title: String     # optional
+    # ...
+  # ...
+```
+
+The value of `source.notes` MUST conform to `$defs.notes-type`; the members of a note are described in [sec](#member-set-notes).
+A note belongs to the member it appears in. It explains, and it does not change what the other members state;
+where a note and a member disagree, the member applies.
+
+#### Member `source.references` {#member-source-references}
+
+The `source.references` member contains references to documentation of the dataset,
+for example a datasheet, a data card, a paper that describes the dataset, or a manifest of its files.
+
+```{.yaml json-path="$['$defs']['source-type'].properties.references['$ref']"}
+DataProvenance:
+  # ...
+  source:
+    # ...
+    references:  # optional
+      - summary: String
+        url: String.URI
+        category: String.Enum      # optional
+        digest: $defs.digest-type  # optional
+  # ...
+```
+
+The value of `source.references` MUST conform to `$defs.references-type`; the members of a reference are described in [sec](#member-set-references).
+References about the metadata set rather than the dataset belong in `set.references`.
