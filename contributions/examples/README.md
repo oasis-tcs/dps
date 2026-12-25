@@ -50,3 +50,10 @@ Treat the divergence of the two counters as one implementation's behaviour, and 
 The same record is included in the specification's own examples folder as `prov-meta-1.0/examples/dp-core-lineage.json`, alongside `dp-core-minimal.json`, `dp-core-moderate.json` and `dp-core-complete.json`. The JSON is identical. That copy is the one that ships with the specification. This folder keeps the annotated version: the revision table above and `kestrel-lineage-example-note.md`.
 
 If the two ever differ, `prov-meta-1.0/examples/` is authoritative.
+
+# Suggested CSD03 schema: a bundle record
+
+- **`alkupera-inclusion-example.json`**: the provenance record alkupera writes for the CSD02 files it bundles, revision 3, re-expressed for the schema changes suggested for CSD03. Many files, described by Merkle roots and sorted tree hashes of their folders.
+- **`alkupera-inclusion-example-note.md`**: what the record exercises of the suggested changes, and how to check its digests.
+
+This record follows the suggested schema, not CSD02. It is not part of `prov-meta-1.0/examples/`.

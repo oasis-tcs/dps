@@ -1,0 +1,190 @@
+{
+  "$schema": "https://docs.oasis-open.org/dps/prov-meta/v1.0/schema/data-provenance.json",
+  "set": {
+    "category": "alkupera_stage_inclusion",
+    "schema-version": "1.0",
+    "publisher": {
+      "name": "alkupera",
+      "namespace": "https://codes.dilettant.life/docs/alkupera"
+    },
+    "label": "Inclusion of the DPS PM 1.0 CSD02 schema, its sources, examples and prose in alkupera",
+    "tracking": {
+      "current-release-date": "2026-12-25T12:00:00Z",
+      "id": "alkupera-pm-v10csd02-inclusion",
+      "initial-release-date": "2026-12-24T00:00:00Z",
+      "revision-history": [
+        {
+          "date": "2026-12-24T00:00:00Z",
+          "version": "1",
+          "summary": "Initial inclusion by bin/sync_stage.py."
+        },
+        {
+          "date": "2026-12-24T12:00:00Z",
+          "version": "2",
+          "summary": "The prose of the specification added (spec/), for the anchors and section numbers of the test catalog."
+        },
+        {
+          "date": "2026-12-25T12:00:00Z",
+          "version": "3",
+          "summary": "Re-expressed for the schema changes suggested for CSD03: version labels, named digests with Merkle roots and sorted tree hashes of each folder, notes by category, and a digest of the version 2 record. The files described are unchanged."
+        }
+      ],
+      "status": "final",
+      "version": "3"
+    },
+    "language": "en",
+    "notes": [
+      {
+        "category": "summary",
+        "title": "What this record states",
+        "text": "alkupera, a validator of DPS PM records, bundles the CSD02 stage of the specification so that it validates offline. This record names the files it bundles, where they come from, and how to check that they are the files the TC tagged."
+      }
+    ],
+    "references": [
+      {
+        "summary": "This provenance record as alkupera publishes it.",
+        "url": "https://codes.dilettant.life/docs/alkupera/pm/v10csd02/inclusion.json",
+        "category": "self"
+      },
+      {
+        "summary": "Version 2 of this record, written for the CSD02 schema, as alkupera bundles it.",
+        "url": "https://codes.dilettant.life/docs/alkupera/pm/v10csd02/inclusion-v2.json",
+        "category": "external",
+        "digest": {
+          "algorithm": "sha256",
+          "value": "796042e9cdef934e2c9a2e3748117c3fa8701567cc28593952c7fb0a7fe97103"
+        }
+      }
+    ]
+  },
+  "source": {
+    "about": {
+      "content": "The JSON schema, its configuration meta-schema, the YAML and JADN views, the Annex C example records, the prose of the specification and the license terms of DPS PM 1.0 CSD02, byte for byte as the TC tagged them.",
+      "purpose": "Validation of DPS PM records against the CSD02 stage, offline.",
+      "scope": "The files of the TC repository at the tag, in five places of alkupera's stage package: LICENSE.md and the folders examples, schema, sources and spec. The code of alkupera in the same package (its tests and its module files) is not part of the dataset."
+    },
+    "id": {
+      "hashes": [
+        {
+          "path": "LICENSE.md",
+          "tree-hashes": [
+            {"algorithm": "sha256", "value": "8981f17f3df091e6184f8bacc26556dcd37757cbc379748b855e1b8ad47d8f86"},
+            {"algorithm": "sha3-256", "value": "e61fad86cf2c90cbe215f99c89f0109dc4d17017a0f5c31fa9274c57ae060612"}
+          ]
+        },
+        {
+          "path": "examples",
+          "tree-hashes": [
+            {"algorithm": "sha256", "value": "0529d887b5b003ac4e9551779923dee5591f3053a008d955944a52e028db489e"},
+            {
+              "algorithm": "sha512-sorted-sha256",
+              "value": "ca8f18d6108acfa24db8c2cb4fbd89c61ed7af46d497a3842cd3283eb6a8f5b72509c71cedccaccd14d63bd32b598ce933835971dd9069739e049bbcd3a42310"
+            }
+          ]
+        },
+        {
+          "path": "schema",
+          "tree-hashes": [
+            {"algorithm": "sha256", "value": "a658feb4c7fd4e86a07132b2b5d8f9aa64b5186abd21d10325f10d9dd94a69a4"},
+            {
+              "algorithm": "sha512-sorted-sha256",
+              "value": "1b22e3b8c2596c90e40651504d7d25f1489511a10a3e581cc082e0a7d7ea4a36ec44c6185d0a1bfe5820e4ad5e3df960ebd496f354035d4dd096c32ceb8f68a3"
+            }
+          ]
+        },
+        {
+          "path": "sources",
+          "tree-hashes": [
+            {"algorithm": "sha256", "value": "45e598071bee36b93e2a7e14f46fc7ef9dc1107a53dd1c004eccd1f912cd87ba"},
+            {
+              "algorithm": "sha512-sorted-sha256",
+              "value": "972eb05eb233068a05545957f39867b6b45bfd4374b1f72e5195bd3d8101e3dcff367269398bd6f17d49ade4da15e7bab9767250a06bc48b2faf6f52c0f5574d"
+            }
+          ]
+        },
+        {
+          "path": "spec",
+          "tree-hashes": [
+            {"algorithm": "sha256", "value": "b7f93fa3d9a795b32299488355a20e2b49321798aa94b7a41b8a2630836e8e23"},
+            {
+              "algorithm": "sha512-sorted-sha256",
+              "value": "a5372cfce81667b80003fb0a3d6cfb9d6a58ce8170ba4430465ef56f88a23760a581efae09ce03335c981602c8e01c33a069c84fa33017e5c0d8323a87a193da"
+            }
+          ]
+        }
+      ],
+      "uris": ["https://github.com/oasis-tcs/dps/tree/dps-prov-meta-1.0-csd-02-20261111-rc1"],
+      "custom-ids": [
+        {
+          "method": "git-commit",
+          "value": "85b16ca2072ad17ad54f12fc23ea60171f7f6a1b",
+          "tool": "git"
+        }
+      ]
+    },
+    "issuer": [
+      {
+        "legal-name": "OASIS Open",
+        "url": "https://www.oasis-open.org"
+      }
+    ],
+    "location": "https://codes.dilettant.life/docs/alkupera/pm/v10csd02/inclusion.json",
+    "name": "DPS PM 1.0 CSD02 schema bundle",
+    "data-version": "dps-prov-meta-1.0-csd-02-20261111-rc1",
+    "notes": [
+      {
+        "category": "details",
+        "title": "Paths and digests",
+        "text": "Paths are relative to alkupera's stage package (alkupera/pm/v10csd02/ in its source distribution). For a folder, sha256 is the root of the Merkle tree of the folder and sha512-sorted-sha256 the sorted tree hash of the files below it. The folders hold no files but the TC's, so both cover the bundled files only."
+      },
+      {
+        "category": "limitation",
+        "title": "A release candidate tag, not the published stage",
+        "text": "The tag names a release candidate of CSD02 in the TC repository. The files OASIS publishes for the stage may differ; this record does not state that they are the same."
+      }
+    ]
+  },
+  "provenance": {
+    "origin-geography": [
+      {"country": "US"}
+    ],
+    "date": "2026-11-11",
+    "generation-method": [
+      {
+        "code": "other",
+        "long-description": "Copied byte for byte from the tag dps-prov-meta-1.0-csd-02-20261111-rc1 (commit 85b16ca2072ad17ad54f12fc23ea60171f7f6a1b) of the TC repository by bin/sync_stage.py."
+      }
+    ],
+    "origin": [
+      {
+        "legal-name": "OASIS Data Provenance Standard (DPS) TC",
+        "url": "https://github.com/oasis-tcs/dps"
+      }
+    ],
+    "format": ["application/json", "other"],
+    "notes": [
+      {
+        "category": "details",
+        "title": "Formats",
+        "text": "The schema, the meta-schema and the examples are JSON; the YAML and JADN views, the prose (Markdown) and the license terms (Markdown) are recorded as other."
+      }
+    ]
+  },
+  "use": {
+    "intended-purpose": [
+      {
+        "code": "quality-assurance",
+        "long-description": "Validating DPS PM records against the CSD02 stage."
+      }
+    ],
+    "license": [
+      "OASIS IPR Policy, Non-Assertion Mode (LICENSE.md)"
+    ],
+    "notes": [
+      {
+        "category": "legal",
+        "text": "The files remain under the terms of LICENSE.md; bundling them in alkupera grants no other rights."
+      }
+    ]
+  }
+}
