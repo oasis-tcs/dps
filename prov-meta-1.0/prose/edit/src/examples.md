@@ -52,7 +52,7 @@ The scenario is a single-issuer survey dataset with one generation method and on
       "revision-history": [
         {
           "date": "2026-06-30T00:00:00Z",
-          "number": "1",
+          "version": "1",
           "summary": "Initial release."
         }
       ],
@@ -137,30 +137,34 @@ Key features illustrated by this instance that are not present in the moderate e
 
 - **Set level**: All optional tracking fields are used, including `aliases` and `generator`
   (with engine name, version, and generation date). `source-language`, `notes`, and `references`
-  are present. The `notes` array contains two entries — a `legal_disclaimer` for the clinical
-  content and a `summary` note describing what changed in version 3. The `references` array
+  are present. The `notes` array contains two entries — a `legal` note with the terms of use of the record
+  itself and a `summary` note describing what changed in version 3. The `references` array
   demonstrates both `external` and `self` category values.
 - **Source level**: All four `identity` methods are used: `uuids`, `uris`, `hashes` (with a
   SHA-256 tree hash), and `custom-ids` (a DataCite DOI with tool parameters). Two `issuer`
   entries reflect the dual institutional origin. `scope` in `about` explicitly excludes
-  document types not covered.
+  document types not covered. Notes state what the tree hash covers and, as a `limitation`, where coverage is uneven; a reference points to the datasheet.
 - **Provenance level**: Three `generation-method` entries with different codes cover the full
   collection pipeline. `format` lists three media types. `origin` names the upstream data
   providers. `previous-date` establishes continuity with the prior version. `sub-provenance`
   records the provenance of the initial PubMed-only sub-corpus from the v1 release.
+  A note records where the de-identification happened.
 - **Use level**: Three `intended-purpose` entries (`pre-training`, `alignment`, `evaluation`).
   Three `classification` entries cover PHI, PI, and a free-text GDPR Article 9 entry using
   `code: other` with a `long-description`. Two `data-risk-reducing` entries document the NER-based
   redaction tool and the k-anonymity pipeline, each with `technology`, `parameters`, and `results`.
   All four geography restriction fields are populated (`processing-included`, `processing-excluded`,
   `storage-allowed`, `storage-forbidden`). `copyright`, `patent`, and `trademark` are present.
+  Two `legal` notes apply to the dataset: a disclaimer for the clinical content, and a restriction
+  from the data use agreements that applies whatever the license permits.
 
 The file `examples/dp-core-complete.json` contains this instance.
 
 ## C.4 Lineage Example {#lineage-example}
 
 The lineage example is a real record exported from a live implementation (mnēSara);
-two internal identifiers in `source.about.content` are redacted, nothing else is changed.
+two internal identifiers in `source.about.content` are redacted,
+and the member `number` of each revision item is renamed to `version` as this specification now names it; nothing else is changed.
 It describes one document, a compliance report, across three revisions of the record:
 
 1. **Initial upload**: the record is created.
@@ -179,7 +183,7 @@ Values that differ, as here (`3` and `2`), are permitted, not an error.
 
 Key features illustrated by this instance:
 
-- **Set level**: three `revision-history` entries, the latest of which carries the `number` that
+- **Set level**: three `revision-history` entries, the latest of which carries the `version` that
   `set.tracking.version` repeats, and a publisher `namespace` under the implementer's own domain.
 - **Source level**: the document is identified both by a `uuids` entry and by a SHA-256 tree hash in `hashes`,
   and `location` uses the implementation's own URI scheme.
@@ -199,17 +203,17 @@ Key features illustrated by this instance:
       "revision-history": [
         {
           "date": "2026-10-16T15:12:50.009Z",
-          "number": "1",
+          "version": "1",
           "summary": "Initial version."
         },
         {
           "date": "2026-10-16T15:13:10.568Z",
-          "number": "2",
+          "version": "2",
           "summary": "Issuer and origin populated from extracted document entities."
         },
         {
           "date": "2026-10-16T15:16:57.452Z",
-          "number": "3",
+          "version": "3",
           "summary": "updated compliance report"
         }
       ],

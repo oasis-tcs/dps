@@ -18,6 +18,7 @@ The `use` member describes the legal use and restrictions applicable to the data
 | 10 | copyright           | String           | 0..\* | Copyright information covering proprietary information in the dataset.                    |
 | 11 | patent              | String           | 0..\* | Patent information covering proprietary information in the dataset.                       |
 | 12 | trademark           | String           | 0..\* | Trademark information covering proprietary information in the dataset.                    |
+| 13 | notes               | Note             | 0..\* | Notes about the use of the dataset and its restrictions.                                  |
 
 Table: Type `Use` (Record){#tab:use-record}
 

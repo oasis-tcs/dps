@@ -4,12 +4,12 @@ The following types are used in more than one of the sections above.
 
 \columns=iiii,nnnnnnnnnnnnnnnnnnnnnn,tttttttttttttttttttttt,hhhhhh,dddddddddddddddddddddddddddddddddddddddddddddd
 
-| ID | Name      | Type   | \# | Description                                                |
-|---:|:----------|:-------|:---|:-----------------------------------------------------------|
-|  1 | algorithm | String | 1  | Digest algorithm identifier (e.g. sha256, sha384, sha512). |
-|  2 | value     | String | 1  | The full digest value, hex-encoded.                        |
+| ID | Name      | Type            | \# | Description                                                                                                   |
+|---:|:----------|:----------------|:---|:--------------------------------------------------------------------------------------------------------------|
+|  1 | algorithm | DigestAlgorithm | 1  | The hash function or tree hash that calculated the value (e.g. sha256, sha384, sha512, sha512-sorted-blake3). |
+|  2 | value     | String          | 1  | The full, untruncated digest value, hex-encoded.                                                              |
 
-Table: Type `RecordDigest` (Record){#tab:record-digest-record}
+Table: Type `Digest` (Record){#tab:digest-record}
 
 \columns=iiii,nnnnnnnnnnnnnnnnnnnnnn,tttttttttttttttttttttt,hhhhhh,dddddddddddddddddddddddddddddddddddddddddddddd
 
@@ -23,7 +23,7 @@ Table: Type `Organization` (Record){#tab:organization-record}
 
 The value of `url` SHOULD use the `https` scheme.
 
-\columns=nnnnnnnnnnn,ttttttttttttttttt,dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+\columns=nnnnnnnnnnnnnnnnn,ttttttttttttttttt,dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
 
 | Type Name | Type Definition | Description                                       |
 |:----------|:----------------|:--------------------------------------------------|
@@ -63,15 +63,31 @@ The `Acknowledgment` type describes a contributor. At least one of its fields MU
 
 Table: Type `Acknowledgment` (Map){#tab:acknowledgment-map}
 
-\columns=nnnnnnnnnnn,ttttttttttttttttt,dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+\columns=nnnnnnnnnnnnnnnnn,ttttttttttttttttt,dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
 
-| Type Name | Type Definition | Description                                                                           |
-|:----------|:----------------|:--------------------------------------------------------------------------------------|
-| Version   | String          | An integer or semantic versioning string. Examples: `"1"`, `"2.0.0"`, `"1.0.0-beta"`. |
+| Type Name       | Type Definition | Description                                                                                                                                                    |
+|:----------------|:----------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| DigestAlgorithm | String          | The name of a hash function, or of a tree hash over the files below a path: lowercase letters and digits, in parts separated by single hyphens or underscores. |
 
-Table: Type `Version` (String){#tab:version-string}
+Table: Type `DigestAlgorithm` (String){#tab:digest-algorithm-string}
 
-\columns=nnnnnnnnnnn,ttttttttttttttttt,dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+\columns=nnnnnnnnnnnnnnnnn,ttttttttttttttttt,dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+
+| Type Name     | Type Definition | Description                                                                                                                                                 |
+|:--------------|:----------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| RecordVersion | String          | A version of the metadata set itself: a positive integer, written as a string without leading zeros. Versions of one metadata set are compared as integers. |
+
+Table: Type `RecordVersion` (String){#tab:record-version-string}
+
+\columns=nnnnnnnnnnnnnnnnn,ttttttttttttttttt,dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+
+| Type Name    | Type Definition | Description                                                                                                                                                                                                                     |
+|:-------------|:----------------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| VersionLabel | String          | A version of something a metadata set describes or names, such as a dataset or a tool, written as whoever versions it writes it. A label is compared only for equality, never for order. MUST NOT start or end with whitespace. |
+
+Table: Type `VersionLabel` (String){#tab:version-label-string}
+
+\columns=nnnnnnnnnnnnnnnnn,ttttttttttttttttt,dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
 
 | Type Name | Type Definition | Description                                          |
 |:----------|:----------------|:-----------------------------------------------------|

@@ -16,12 +16,12 @@
       "revision-history": [
         {
           "date": "2025-09-01T00:00:00Z",
-          "number": "1",
+          "version": "1",
           "summary": "Initial release."
         },
         {
           "date": "2026-03-15T12:00:00Z",
-          "number": "2",
+          "version": "2",
           "summary": "Updated publisher contact details and corrected source location URI."
         }
       ],

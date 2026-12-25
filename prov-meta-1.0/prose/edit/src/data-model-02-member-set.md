@@ -194,7 +194,7 @@ DataProvenance:
       initial-release-date: String.DateTime
       revision-history: Sequence
       status: String.Enum
-      version: $defs.version-type
+      version: $defs.record-version-type
       aliases: Sequence   # optional
       generator: Mapping  # optional
     # ...
@@ -290,9 +290,9 @@ DataProvenance:
       # ...
       revision-history:
         - date: String.DateTime
-          number: $defs.version-type
+          version: $defs.record-version-type
           summary: String
-          legacy-version: String  # optional
+          legacy-version: $defs.version-label-type  # optional
       # ...
     # ...
   # ...
@@ -301,10 +301,20 @@ DataProvenance:
 Each revision item MUST contain the following members:
 
 - `date`: The date of the revision entry. MUST be a valid date-time string conforming to \[RFC 3339\].
-- `number`: The version number of the revision. MUST conform to `$defs.version-type` (integer or semantic versioning string).
+- `version`: The version of the DP-Core set that the revision produced. MUST conform to `$defs.record-version-type`.
 - `summary`: A short description of the changes made in this revision.
 
-The optional `legacy-version` member traces entries back to historic, DP-Core-unaware version strings.
+The versions of one DP-Core set form a chain that a consumer can order without knowing the producer:
+
+- Each value of `version` MUST occur only once in `set.tracking.revision-history`.
+- Versions are compared as integers, so `10` is greater than `9`.
+- An item with a greater `version` MUST NOT have an earlier `date` than an item with a smaller `version`.
+
+A producer MAY leave out versions, for example of revisions it never released.
+The order of the items in the sequence carries no meaning; a consumer orders them by `version`.
+
+The optional `legacy-version` member traces entries back to historic, DP-Core-unaware version labels.
+The value of `legacy-version` MUST conform to `$defs.version-label-type` when present; it is compared only for equality.
 
 *Example 1:*
 
@@ -312,7 +322,7 @@ The optional `legacy-version` member traces entries back to historic, DP-Core-un
 [
   {
     "date": "2000-01-01T01:01:01Z",
-    "number": "1",
+    "version": "1",
     "summary": "Initial version."
   }
 ]
@@ -320,7 +330,8 @@ The optional `legacy-version` member traces entries back to historic, DP-Core-un
 
 ##### Member `set.tracking.status` {#member-set-tracking-status}
 
-The `set.tracking.status` member defines the draft status of the metadata set. This allows processing DP-Core sets of various maturity per version.
+The `set.tracking.status` member states how far the publisher stands behind the metadata set in its current version.
+This allows processing DP-Core sets of various maturity per version.
 
 ```{.yaml json-path="$..set.properties.tracking.properties.status.enum"}
 DataProvenance:
@@ -329,7 +340,7 @@ DataProvenance:
     # ...
     tracking:
       # ...
-      status: String.Enum  # draft | final | interim
+      status: String.Enum  # draft | final | interim | withdrawn
       # ...
     # ...
   # ...
@@ -340,6 +351,24 @@ The value of `set.tracking.status` MUST be one of the following:
 - `draft`
 - `final`
 - `interim`
+- `withdrawn`
+
+The values mean:
+
+- `draft`: the metadata set is in preparation; its statements may change without notice.
+- `final`: the publisher stands behind the statements of the metadata set.
+- `interim`: the publisher stands behind the statements known so far and expects to revise them.
+- `withdrawn`: the publisher no longer stands behind the statements of the metadata set,
+  for example because they turned out to be wrong or because the dataset must no longer be used.
+
+A withdrawal is a revision: the producer MUST advance `set.tracking.version` and add an item to
+`set.tracking.revision-history` whose `summary` states why the metadata set is withdrawn.
+A withdrawn metadata set MUST NOT be revised again; a producer who wants to make its statements again issues a new metadata set.
+Where a metadata set replaces the withdrawn one, the producer SHOULD reference it in `set.references`.
+
+A consumer MUST NOT treat the statements of a withdrawn metadata set as current.
+It MAY keep the metadata set, for example for audit; records that name it in `provenance.source` stay valid,
+and their consumers SHOULD check whether the metadata set they build on is withdrawn.
 
 ##### Member `set.tracking.version` {#member-set-tracking-version}
 
@@ -352,15 +381,16 @@ DataProvenance:
     # ...
     tracking:
       # ...
-      version: $defs.version-type
+      version: $defs.record-version-type
       # ...
     # ...
   # ...
 ```
 
-The value of `set.tracking.version` MUST conform to `$defs.version-type`, which requires either an integer or a semantic versioning string.
+The value of `set.tracking.version` MUST conform to `$defs.record-version-type`, a positive integer written as a string.
 
-The value of `set.tracking.version` MUST equal the value of `number` in the most recent item of `set.tracking.revision-history`, that is the item with the latest `date`.
+The value of `set.tracking.version` MUST equal the greatest `version` in `set.tracking.revision-history`.
+By the rules of that member, this is also the version of the item with the latest `date`.
 
 The `set.tracking.version` member versions the metadata set, not the dataset it describes, whose version is `source.data-version` ([sec](#member-source-data-version)).
 A revision that changes only the metadata advances `set.tracking.version` and need not change `source.data-version`,
@@ -414,14 +444,15 @@ DataProvenance:
       generator:  # optional
         engine:
           name: String
-          version: $defs.version-type  # optional
+          version: $defs.version-label-type  # optional
         date: String.DateTime  # optional
     # ...
   # ...
 ```
 
 - `engine.name`: The name of the tool or system that produced the metadata set.
-- `engine.version`: The version of that tool. MUST conform to `$defs.version-type` when present.
+- `engine.version`: The version of that tool, as its maker writes it. MUST conform to `$defs.version-label-type` when present.
+  It is compared only for equality.
 - `date`: The date-time at which the metadata set was generated. MUST conform to \[RFC 3339\] when present.
 
 *Example 1:*
@@ -505,8 +536,9 @@ DataProvenance:
 #### Member `set.notes` {#member-set-notes}
 
 The `set.notes` member contains a list of notes associated with this metadata set.
-Each note MUST have a `category` and `text`. The optional members `audience` and `title` MAY also be present.
-The `category` value MUST be one of: `description`, `details`, `faq`, `general`, `legal_disclaimer`, `other`, `summary`.
+Each note MUST have a `text`. The optional members `category`, `audience`, and `title` MAY also be present.
+The `category` value MUST be one of: `details`, `legal`, `limitation`, `summary`.
+A note without `category` is a `details` note.
 
 ```{.yaml json-path="$..set.properties.notes['$ref']"}
 DataProvenance:
@@ -514,16 +546,26 @@ DataProvenance:
   set:
     # ...
     notes:  # optional
-      - category: String.Enum
-        text: String
-        audience: String  # optional
-        title: String     # optional
+      - text: String
+        category: String.Enum  # optional
+        audience: String       # optional
+        title: String          # optional
     # ...
   # ...
 ```
 
-- `category`: The category of the note.
-- `text`: The content of the note, varying depending on type.
+- `text`: The content of the note.
+- `category`: What the note does for the reader:
+  - `summary`: a short overview, to be read first;
+  - `details`: supplemental information, the default; a question and its answer has the question as `title`;
+  - `limitation`: a known gap, bias, error, or caveat of the dataset or of a step in its provenance;
+  - `legal`: a legal statement that the structured members of `use` do not express,
+    such as a disclaimer or a condition of a data use agreement.
+
+A `legal` note applies to what the member it appears in describes:
+in `set.notes` to the metadata set itself, for example the terms under which the record may be redistributed;
+in `use.notes` and `source.notes` to the dataset.
+The license of the dataset belongs in `use.license` ([sec](#member-use-license)), not in a note.
 - `audience`: The intended audience for the note.
 - `title`: A concise description of what is contained in the text of the note.
 
@@ -541,8 +583,8 @@ DataProvenance:
     references:  # optional
       - summary: String
         url: String.URI
-        category: String.Enum             # optional
-        digest: $defs.record-digest-type  # optional
+        category: String.Enum      # optional
+        digest: $defs.digest-type  # optional
   # ...
 ```
 

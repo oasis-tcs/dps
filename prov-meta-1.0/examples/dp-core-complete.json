@@ -16,18 +16,18 @@
       "revision-history": [
         {
           "date": "2024-11-20T00:00:00Z",
-          "number": "1",
+          "version": "1",
           "summary": "Initial release covering the primary PubMed-derived subset."
         },
         {
           "date": "2025-06-30T00:00:00Z",
-          "number": "2",
+          "version": "2",
           "summary": "Added clinical trial abstracts sub-corpus; updated classification evaluation results.",
           "legacy-version": "garc-bmc-2025-alpha"
         },
         {
           "date": "2026-06-01T00:00:00Z",
-          "number": "3",
+          "version": "3",
           "summary": "Incorporated de-identified discharge summaries; updated data-risk-reducing record."
         }
       ],
@@ -58,10 +58,9 @@
     ],
     "notes": [
       {
-        "category": "legal_disclaimer",
-        "text": "This dataset contains processed versions of publicly available research literature and de-identified clinical text. Users are solely responsible for compliance with applicable laws and regulations in their jurisdiction.",
-        "title": "Legal Disclaimer",
-        "audience": "all"
+        "category": "legal",
+        "text": "This provenance record may be copied and redistributed unchanged, in whole or in part, provided the Global AI Research Consortium is named as its publisher and a link to the original record is given.",
+        "title": "Terms of Use"
       },
       {
         "category": "summary",
@@ -100,7 +99,7 @@
           "path": "garc-biomedical-corpus-v3.tar.gz",
           "tree-hashes": [
             {
-              "algorithm": "sha-256",
+              "algorithm": "sha256",
               "value": "a3f5c2d1e8b4097634f2a1c8e5d3b2a1f4e7c6d5b3a2f1e0d9c8b7a6f5e4d3c2"
             }
           ]
@@ -129,7 +128,26 @@
     ],
     "location": "https://provenance.ai-research.example/records/garc-biomedical-corpus-prov-v3.json",
     "name": "GARC Merged Biomedical Text Corpus",
-    "data-version": "3.0.0"
+    "data-version": "3.0.0",
+    "notes": [
+      {
+        "category": "details",
+        "title": "Coverage of the tree hash",
+        "text": "The SHA-256 hash covers the archive as published. The de-identification reports of the partner institutions are distributed separately under the data use agreements and are not part of the archive."
+      },
+      {
+        "category": "limitation",
+        "title": "Uneven coverage over time",
+        "text": "Clinical trial result summaries are sparse before 2008, when posting results on ClinicalTrials.gov became mandatory for many trials; models trained on the corpus see older trial outcomes mostly through abstracts."
+      }
+    ],
+    "references": [
+      {
+        "summary": "Datasheet for the GARC biomedical corpus, version 3.",
+        "url": "https://ai-research.example/garc/v3/datasheet",
+        "category": "external"
+      }
+    ]
   },
   "provenance": {
     "origin-geography": [
@@ -185,7 +203,14 @@
         "start": "2000-01-01T00:00:00Z",
         "end": "2024-09-30T23:59:59Z"
       }
-    }
+    },
+    "notes": [
+      {
+        "category": "details",
+        "title": "De-identification before transfer",
+        "text": "Each partner institution de-identified its discharge summaries before transfer; the consortium never held the identified text."
+      }
+    ]
   },
   "use": {
     "intended-purpose": [
@@ -285,6 +310,19 @@
     ],
     "trademark": [
       "GARC® is a registered trademark of the Global AI Research Consortium."
+    ],
+    "notes": [
+      {
+        "category": "legal",
+        "text": "This dataset contains processed versions of publicly available research literature and de-identified clinical text. Users are solely responsible for compliance with applicable laws and regulations in their jurisdiction.",
+        "title": "Legal Disclaimer",
+        "audience": "all"
+      },
+      {
+        "category": "legal",
+        "text": "Attempts to re-identify any person from the clinical sub-corpus are forbidden by the data use agreements of the partner institutions, whatever the license otherwise permits.",
+        "audience": "all"
+      }
     ]
   }
 }

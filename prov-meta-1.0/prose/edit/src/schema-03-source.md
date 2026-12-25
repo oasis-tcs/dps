@@ -4,14 +4,16 @@ The `source` member characterizes the content and source of the dataset.
 
 \columns=iiii,nnnnnnnnnnnnnnnnnnnnnn,tttttttttttttttttttttt,hhhhhh,dddddddddddddddddddddddddddddddddddddddddddddd
 
-| ID | Name         | Type         | \#    | Description                                                                      |
-|---:|:-------------|:-------------|:------|:---------------------------------------------------------------------------------|
-|  1 | about        | About        | 1     | A detailed narrative explaining the contents, scope, and purpose of the dataset. |
-|  2 | id           | Identity     | 1     | A unique identifier for this dataset, using at least one identification method.  |
-|  3 | issuer       | Organization | 1..\* | The legal entity or entities responsible for creating the dataset.               |
-|  4 | location     | String /uri  | 1     | The web address where this dataset's metadata is published and can be accessed.  |
-|  5 | name         | String       | 1     | The official name of the dataset.                                                |
-|  6 | data-version | Version      | 1     | The version of the dataset this metadata set describes.                          |
+| ID | Name         | Type         | \#    | Description                                                                                                                         |
+|---:|:-------------|:-------------|:------|:------------------------------------------------------------------------------------------------------------------------------------|
+|  1 | about        | About        | 1     | A detailed narrative explaining the contents, scope, and purpose of the dataset.                                                    |
+|  2 | id           | Identity     | 1     | A unique identifier for this dataset, using at least one identification method.                                                     |
+|  3 | issuer       | Organization | 1..\* | The legal entity or entities responsible for creating the dataset.                                                                  |
+|  4 | location     | String /uri  | 1     | The web address where this dataset's metadata is published and can be accessed.                                                     |
+|  5 | name         | String       | 1     | The official name of the dataset.                                                                                                   |
+|  6 | data-version | VersionLabel | 0..1  | The version of the dataset this metadata set describes, as its issuer writes it; absent when the dataset has no version of its own. |
+|  7 | notes        | Note         | 0..\* | Notes about the dataset itself.                                                                                                     |
+|  8 | references   | Reference    | 0..\* | References to documentation of the dataset, such as datasheets, data cards, papers, or manifests.                                   |
 
 Table: Type `Source` (Record){#tab:source-record}
 
@@ -40,21 +42,12 @@ Table: Type `Identity` (Map){#tab:identity-map}
 
 \columns=iiii,nnnnnnnnnnnnnnnnnnnnnn,tttttttttttttttttttttt,hhhhhh,dddddddddddddddddddddddddddddddddddddddddddddd
 
-| ID | Name        | Type     | \#    | Description                                                              |
-|---:|:------------|:---------|:------|:-------------------------------------------------------------------------|
-|  1 | tree-hashes | TreeHash | 1..\* | The cryptographic hash values for this file or tree.                     |
-|  2 | path        | String   | 1     | The path (file or filesystem tree root) identified by these hash values. |
+| ID | Name        | Type   | \#    | Description                                                              |
+|---:|:------------|:-------|:------|:-------------------------------------------------------------------------|
+|  1 | tree-hashes | Digest | 1..\* | The cryptographic hash values for this file or tree.                     |
+|  2 | path        | String | 1     | The path (file or filesystem tree root) identified by these hash values. |
 
 Table: Type `HashEntry` (Record){#tab:hash-entry-record}
-
-\columns=iiii,nnnnnnnnnnnnnnnnnnnnnn,tttttttttttttttttttttt,hhhhhh,dddddddddddddddddddddddddddddddddddddddddddddd
-
-| ID | Name      | Type   | \# | Description                                                              |
-|---:|:----------|:-------|:---|:-------------------------------------------------------------------------|
-|  1 | algorithm | String | 1  | The name of the hash or tree/seal algorithm used to calculate the value. |
-|  2 | value     | String | 1  | The cryptographic hash value in hexadecimal representation.              |
-
-Table: Type `TreeHash` (Record){#tab:tree-hash-record}
 
 \columns=iiii,nnnnnnnnnnnnnnnnnnnnnn,tttttttttttttttttttttt,hhhhhh,dddddddddddddddddddddddddddddddddddddddddddddd
 

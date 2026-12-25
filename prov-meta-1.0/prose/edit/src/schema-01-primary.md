@@ -15,7 +15,7 @@ The root object of a Data Provenance Metadata record contains five required memb
 
 Table: Type `DataProvenance` (Record){#tab:data-provenance-record}
 
-\columns=nnnnnnnnnnn,ttttttttttttttttt,dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+\columns=nnnnnnnnnnnnnnnnn,ttttttttttttttttt,dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
 
 | Type Name | Type Definition | Description                                                                                                                      |
 |:----------|:----------------|:---------------------------------------------------------------------------------------------------------------------------------|

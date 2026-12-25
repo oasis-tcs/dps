@@ -2,7 +2,7 @@
 
 The `use` member describes legal use and restrictions that apply to the dataset.
 
-The only required member is `intended-purpose`. All other members are optional.
+The only required member is `intended-purpose`. All other members are optional, `notes` among them.
 
 ```{.yaml json-path="$['$defs']['use-type'].properties"}
 DataProvenance:
@@ -20,6 +20,7 @@ DataProvenance:
     copyright: Sequence                                 # optional
     patent: Sequence                                    # optional
     trademark: Sequence                                 # optional
+    notes: $defs.notes-type                             # optional
   # ...
 ```
 
@@ -284,5 +285,28 @@ DataProvenance:
     # ...
     trademark:  # optional
       - String
+    # ...
   # ...
 ```
+
+#### Member `use.notes` {#member-use-notes}
+
+The `use.notes` member contains notes about the use of the dataset and its restrictions,
+for example conditions that apply in addition to a license.
+
+```{.yaml json-path="$['$defs']['use-type'].properties.notes['$ref']"}
+DataProvenance:
+  # ...
+  use:
+    # ...
+    notes:  # optional
+      - text: String
+        category: String.Enum  # optional
+        audience: String       # optional
+        title: String          # optional
+  # ...
+```
+
+The value of `use.notes` MUST conform to `$defs.notes-type`; the members of a note are described in [sec](#member-set-notes).
+A note belongs to the member it appears in. It explains, and it does not change what the other members state;
+where a note and a member disagree, the member applies.

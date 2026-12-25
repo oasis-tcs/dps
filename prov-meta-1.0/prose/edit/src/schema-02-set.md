@@ -36,9 +36,9 @@ Table: Type `Publisher` (Record){#tab:publisher-record}
 |  1 | current-release-date | String /date-time | 1     | The date when the current revision of this document was released.                                                                            |
 |  2 | id                   | String            | 1     | A unique identifier for this metadata set, assigned and maintained by the original issuing authority. MUST NOT start or end with whitespace. |
 |  3 | initial-release-date | String /date-time | 1     | The date when this metadata set was first published.                                                                                         |
-|  4 | revision-history     | Revision          | 1..\* | One revision item for each version of the metadata set, including the initial one.                                                           |
-|  5 | status               | TrackingStatus    | 1     | The draft status of the metadata set.                                                                                                        |
-|  6 | version              | Version           | 1     | The version of the current metadata set.                                                                                                     |
+|  4 | revision-history     | Revision          | 1..\* | One revision item for each version of the metadata set, including the initial one; each version appears once.                                |
+|  5 | status               | TrackingStatus    | 1     | The status of the metadata set: how far its publisher stands behind it.                                                                      |
+|  6 | version              | RecordVersion     | 1     | The version of the current metadata set; it equals the greatest `version` in `revision-history`.                                             |
 |  7 | aliases              | String            | 0..\* | Alternate names for this metadata set.                                                                                                       |
 |  8 | generator            | Generator         | 0..1  | Information about the engine that generated this metadata set.                                                                               |
 
@@ -46,22 +46,23 @@ Table: Type `Tracking` (Record){#tab:tracking-record}
 
 \columns=iiii,nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn,dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
 
-| ID | Item    | Description                          |
-|---:|:--------|:-------------------------------------|
-|  1 | draft   | The metadata set is a draft.         |
-|  2 | final   | The metadata set is final.           |
-|  3 | interim | The metadata set has interim status. |
+| ID | Item      | Description                                                                         |
+|---:|:----------|:------------------------------------------------------------------------------------|
+|  1 | draft     | The metadata set is in preparation; its statements may change without notice.       |
+|  2 | final     | The publisher stands behind the statements of the metadata set.                     |
+|  3 | interim   | The publisher stands behind the statements known so far and expects to revise them. |
+|  4 | withdrawn | The publisher no longer stands behind the statements of the metadata set.           |
 
 Table: Type `TrackingStatus` (Enumerated){#tab:tracking-status-enum}
 
 \columns=iiii,nnnnnnnnnnnnnnnnnnnnnn,tttttttttttttttttttttt,hhhhhh,dddddddddddddddddddddddddddddddddddddddddddddd
 
-| ID | Name           | Type              | \#   | Description                                                                                                    |
-|---:|:---------------|:------------------|:-----|:---------------------------------------------------------------------------------------------------------------|
-|  1 | date           | String /date-time | 1    | The date of this revision entry.                                                                               |
-|  2 | number         | Version           | 1    | The version number of this revision.                                                                           |
-|  3 | summary        | String            | 1    | A short description of the changes in this revision.                                                           |
-|  4 | legacy-version | String            | 0..1 | A version string from an existing set with the same content, tracing from DP-Core compliant to historic items. |
+| ID | Name           | Type              | \#   | Description                                                                                                   |
+|---:|:---------------|:------------------|:-----|:--------------------------------------------------------------------------------------------------------------|
+|  1 | date           | String /date-time | 1    | The date of this revision entry.                                                                              |
+|  2 | version        | RecordVersion     | 1    | The version of the metadata set that this revision produced.                                                  |
+|  3 | summary        | String            | 1    | A short description of the changes in this revision.                                                          |
+|  4 | legacy-version | VersionLabel      | 0..1 | A version label from an existing set with the same content, tracing from DP-Core compliant to historic items. |
 
 Table: Type `Revision` (Record){#tab:revision-record}
 
@@ -76,35 +77,32 @@ Table: Type `Generator` (Record){#tab:generator-record}
 
 \columns=iiii,nnnnnnnnnnnnnnnnnnnnnn,tttttttttttttttttttttt,hhhhhh,dddddddddddddddddddddddddddddddddddddddddddddd
 
-| ID | Name    | Type    | \#   | Description                                                 |
-|---:|:--------|:--------|:-----|:------------------------------------------------------------|
-|  1 | name    | String  | 1    | The name of the engine that generated this metadata set.    |
-|  2 | version | Version | 0..1 | The version of the engine that generated this metadata set. |
+| ID | Name    | Type         | \#   | Description                                                                         |
+|---:|:--------|:-------------|:-----|:------------------------------------------------------------------------------------|
+|  1 | name    | String       | 1    | The name of the engine that generated this metadata set.                            |
+|  2 | version | VersionLabel | 0..1 | The version of the engine that generated this metadata set, as its maker writes it. |
 
 Table: Type `GeneratorEngine` (Record){#tab:generator-engine-record}
 
 \columns=iiii,nnnnnnnnnnnnnnnnnnnnnn,tttttttttttttttttttttt,hhhhhh,dddddddddddddddddddddddddddddddddddddddddddddd
 
-| ID | Name     | Type         | \#   | Description                                                         |
-|---:|:---------|:-------------|:-----|:--------------------------------------------------------------------|
-|  1 | category | NoteCategory | 1    | The category of the note.                                           |
-|  2 | text     | String       | 1    | The content of the note, varying depending on type.                 |
-|  3 | audience | String       | 0..1 | The intended audience for the note.                                 |
-|  4 | title    | String       | 0..1 | A concise description of what is contained in the text of the note. |
+| ID | Name     | Type         | \#   | Description                                                                       |
+|---:|:---------|:-------------|:-----|:----------------------------------------------------------------------------------|
+|  1 | text     | String       | 1    | The content of the note.                                                          |
+|  2 | category | NoteCategory | 0..1 | What the note does for the reader; a note without a category is a `details` note. |
+|  3 | audience | String       | 0..1 | The intended audience for the note.                                               |
+|  4 | title    | String       | 0..1 | A concise description of what is contained in the text of the note.               |
 
 Table: Type `Note` (Record){#tab:note-record}
 
 \columns=iiii,nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn,dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
 
-| ID | Item             | Description                                    |
-|---:|:-----------------|:-----------------------------------------------|
-|  1 | description      | A descriptive note about the subject.          |
-|  2 | details          | A note with detailed supplemental information. |
-|  3 | faq              | A note in frequently-asked-questions format.   |
-|  4 | general          | A general note.                                |
-|  5 | legal_disclaimer | A note containing a legal disclaimer.          |
-|  6 | other            | A note that does not fit other categories.     |
-|  7 | summary          | A summary note.                                |
+| ID | Item       | Description                                                                                                                         |
+|---:|:-----------|:------------------------------------------------------------------------------------------------------------------------------------|
+|  1 | details    | Supplemental information; a question and its answer has the question as title.                                                      |
+|  2 | legal      | A legal statement that the structured members of `use` do not express, such as a disclaimer or a condition of a data use agreement. |
+|  3 | limitation | A known gap, bias, error, or caveat of the dataset or of a step in its provenance.                                                  |
+|  4 | summary    | A short overview, to be read first.                                                                                                 |
 
 Table: Type `NoteCategory` (Enumerated){#tab:note-category-enum}
 
@@ -115,7 +113,7 @@ Table: Type `NoteCategory` (Enumerated){#tab:note-category-enum}
 |  1 | summary  | String            | 1    | A short description of what this reference refers to.                                      |
 |  2 | url      | String /uri       | 1    | The URL of the referenced resource.                                                        |
 |  3 | category | ReferenceCategory | 0..1 | Whether this reference is external or self-referential.                                    |
-|  4 | digest   | RecordDigest      | 0..1 | A cryptographic digest of the metadata record that `url` references, computed at issuance. |
+|  4 | digest   | Digest            | 0..1 | A cryptographic digest of the metadata record that `url` references, computed at issuance. |
 
 Table: Type `Reference` (Record){#tab:reference-record}
 

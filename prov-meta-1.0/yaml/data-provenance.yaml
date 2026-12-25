@@ -133,7 +133,7 @@ properties:
           revision-history:
             title: Revision history
             description: One revision item for each version of the metadata set, including
-              the initial one.
+              the initial one; each version appears once.
             type: array
             minItems: 1
             items:
@@ -144,7 +144,7 @@ properties:
               type: object
               required:
               - date
-              - number
+              - version
               - summary
               properties:
                 date:
@@ -152,9 +152,11 @@ properties:
                   description: The date of this revision entry.
                   type: string
                   format: date-time
-                number:
-                  description: The version number of this revision.
-                  $ref: '#/$defs/version-type'
+                version:
+                  title: Version of the revision
+                  description: The version of the metadata set that this revision
+                    produced.
+                  $ref: '#/$defs/record-version-type'
                 summary:
                   title: Summary of the revision
                   description: A short description of the changes in this revision.
@@ -164,27 +166,33 @@ properties:
                   - Initial version.
                 legacy-version:
                   title: Legacy version of the revision
-                  description: A version string from an existing set with the same
+                  description: A version label from an existing set with the same
                     content, tracing from DP-Core compliant to historic items.
-                  type: string
-                  minLength: 1
+                  $ref: '#/$defs/version-label-type'
           status:
             title: Set status
             x-jadn-type: TrackingStatus
-            description: The draft status of the metadata set.
+            description: 'The status of the metadata set: how far its publisher stands
+              behind it.'
             type: string
             enum:
             - draft
             - final
             - interim
+            - withdrawn
             x-jadn-enum:
-              draft: The metadata set is a draft.
-              final: The metadata set is final.
-              interim: The metadata set has interim status.
+              draft: The metadata set is in preparation; its statements may change
+                without notice.
+              final: The publisher stands behind the statements of the metadata set.
+              interim: The publisher stands behind the statements known so far and
+                expects to revise them.
+              withdrawn: The publisher no longer stands behind the statements of the
+                metadata set.
           version:
             title: Set version
-            description: The version of the current metadata set.
-            $ref: '#/$defs/version-type'
+            description: The version of the current metadata set; it equals the greatest
+              `version` in `revision-history`.
+            $ref: '#/$defs/record-version-type'
           aliases:
             title: Aliases
             description: Alternate names for this metadata set.
@@ -230,12 +238,13 @@ properties:
                   version:
                     title: Engine version
                     description: The version of the engine that generated this metadata
-                      set.
-                    $ref: '#/$defs/version-type'
+                      set, as its maker writes it.
+                    $ref: '#/$defs/version-label-type'
                     examples:
                     - 0.42.0
                     - 1.0.0-beta+exp.sha.a1c44f85
                     - '2'
+                    - 2026.12.24
               date:
                 title: Date of set generation
                 description: The date this metadata set was generated.
@@ -429,39 +438,9 @@ $defs:
               type: array
               minItems: 1
               items:
-                title: Path hash
-                x-jadn-type: TreeHash
-                description: Contains one hash value and algorithm of the file to
-                  be identified.
-                type: object
-                required:
-                - algorithm
-                - value
-                properties:
-                  algorithm:
-                    title: Algorithm of the cryptographic hash
-                    description: The name of the hash or tree/seal algorithm used
-                      to calculate the value.
-                    type: string
-                    default: sha256
-                    minLength: 1
-                    examples:
-                    - blake2b512
-                    - sha256
-                    - sha3-512
-                    - sha384
-                    - sha512
-                    - tree-blake3-seal-sha512
-                  value:
-                    title: Value of the cryptographic hash
-                    description: The cryptographic hash value in hexadecimal representation.
-                    type: string
-                    pattern: ^[0-9a-fA-F]{32,}$
-                    minLength: 32
-                    examples:
-                    - af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262
-                    - cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e
-                    - e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+                title: File or tree hash
+                description: One digest of the file or tree at `path`.
+                $ref: '#/$defs/digest-type'
             path:
               title: Path
               description: The path (file or filesystem tree root) identified by these
@@ -698,45 +677,43 @@ $defs:
       synthetic-data-generation: Dataset intended for generating synthetic data.
   notes-type:
     title: List of notes
-    description: Contains notes which are specific to the current context.
+    description: Contains notes which are specific to the member they appear in.
     type: array
     minItems: 1
     items:
       title: Note
       x-jadn-type: Note
-      description: Is a place to put all manner of text blobs related to the current
-        context.
+      description: Is a place to put all manner of text blobs related to the member
+        it appears in.
       type: object
       required:
-      - category
       - text
       properties:
+        text:
+          title: Note content
+          description: The content of the note.
+          type: string
+          minLength: 1
         category:
           title: Note category
           x-jadn-type: NoteCategory
-          description: The category of the note.
+          description: What the note does for the reader; a note without a category
+            is a `details` note.
           type: string
           enum:
-          - description
           - details
-          - faq
-          - general
-          - legal_disclaimer
-          - other
+          - legal
+          - limitation
           - summary
           x-jadn-enum:
-            description: A descriptive note about the subject.
-            details: A note with detailed supplemental information.
-            faq: A note in frequently-asked-questions format.
-            general: A general note.
-            legal_disclaimer: A note containing a legal disclaimer.
-            other: A note that does not fit other categories.
-            summary: A summary note.
-        text:
-          title: Note content
-          description: The content of the note, varying depending on type.
-          type: string
-          minLength: 1
+            details: Supplemental information; a question and its answer has the question
+              as title.
+            legal: A legal statement that the structured members of `use` do not express,
+              such as a disclaimer or a condition of a data use agreement.
+            limitation: A known gap, bias, error, or caveat of the dataset or of a
+              step in its provenance.
+            summary: A short overview, to be read first.
+          default: details
         audience:
           title: Audience of note
           description: The intended audience for the note.
@@ -886,7 +863,12 @@ $defs:
         title: Source digest
         description: A cryptographic digest of the record referenced by `source`,
           computed at issuance.
-        $ref: '#/$defs/record-digest-type'
+        $ref: '#/$defs/digest-type'
+      notes:
+        title: Provenance notes
+        description: Notes about how the data came to be, at the step of the provenance
+          chain they appear in.
+        $ref: '#/$defs/notes-type'
     required:
     - origin-geography
     - date
@@ -959,15 +941,24 @@ $defs:
         type: string
       data-version:
         title: The data version
-        description: The version of the dataset this metadata set describes.
-        $ref: '#/$defs/version-type'
+        description: The version of the dataset this metadata set describes, as its
+          issuer writes it; absent when the dataset has no version of its own.
+        $ref: '#/$defs/version-label-type'
+      notes:
+        title: Source notes
+        description: Notes about the dataset itself.
+        $ref: '#/$defs/notes-type'
+      references:
+        title: Source references
+        description: References to documentation of the dataset, such as datasheets,
+          data cards, papers, or manifests.
+        $ref: '#/$defs/references-type'
     required:
     - about
     - id
     - issuer
     - location
     - name
-    - data-version
     type: object
   references-type:
     title: List of references
@@ -978,9 +969,8 @@ $defs:
       title: Reference
       x-jadn-type: Reference
       description: Holds any reference to conferences, papers, advisories, rulings,
-        directives, and other resources that are related and considered related to
-        either a surrounding part of or the entire information item and to be of value
-        to the DP-COre set consumer.
+        directives, and other resources that are related to the member it appears
+        in and of value to the DP-Core set consumer.
       type: object
       required:
       - summary
@@ -1012,12 +1002,13 @@ $defs:
           title: Digest of the referenced record
           description: A cryptographic digest of the metadata record that `url` references,
             computed at issuance.
-          $ref: '#/$defs/record-digest-type'
-  record-digest-type:
-    title: Record digest
-    x-jadn-type: RecordDigest
-    description: 'A cryptographic digest of a metadata record: the full output of
-      the algorithm over the canonical form of the record, computed at issuance.'
+          $ref: '#/$defs/digest-type'
+  digest-type:
+    title: Digest
+    x-jadn-type: Digest
+    description: 'A cryptographic digest: the algorithm and the full, untruncated
+      output it calculated, hex-encoded. For the algorithm names this specification
+      lists, the value has exactly the number of hexadecimal digits of that output.'
     type: object
     required:
     - algorithm
@@ -1025,19 +1016,12 @@ $defs:
     properties:
       algorithm:
         title: Algorithm of the cryptographic hash
-        description: Digest algorithm identifier (e.g. sha256, sha384, sha512).
-        type: string
-        minLength: 1
-        examples:
-        - blake2b512
-        - sha256
-        - sha3-512
-        - sha384
-        - sha512
-        - tree-blake3-seal-sha512
+        description: The hash function or tree hash that calculated the value (e.g.
+          sha256, sha384, sha512, sha512-sorted-blake3).
+        $ref: '#/$defs/digest-algorithm-type'
       value:
         title: Value of the cryptographic hash
-        description: The full digest value, hex-encoded.
+        description: The full, untruncated digest value, hex-encoded.
         type: string
         pattern: ^[0-9a-fA-F]{32,}$
         minLength: 32
@@ -1045,6 +1029,87 @@ $defs:
         - af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262
         - cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e
         - e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+    allOf:
+    - if:
+        properties:
+          algorithm:
+            enum:
+            - md5
+        required:
+        - algorithm
+      then:
+        properties:
+          value:
+            pattern: ^[0-9a-fA-F]{32}$
+    - if:
+        properties:
+          algorithm:
+            enum:
+            - sha1
+        required:
+        - algorithm
+      then:
+        properties:
+          value:
+            pattern: ^[0-9a-fA-F]{40}$
+    - if:
+        properties:
+          algorithm:
+            enum:
+            - sha224
+        required:
+        - algorithm
+      then:
+        properties:
+          value:
+            pattern: ^[0-9a-fA-F]{56}$
+    - if:
+        properties:
+          algorithm:
+            enum:
+            - blake3
+            - sha256
+            - sha3-256
+        required:
+        - algorithm
+      then:
+        properties:
+          value:
+            pattern: ^[0-9a-fA-F]{64}$
+    - if:
+        properties:
+          algorithm:
+            enum:
+            - sha384
+        required:
+        - algorithm
+      then:
+        properties:
+          value:
+            pattern: ^[0-9a-fA-F]{96}$
+    - if:
+        properties:
+          algorithm:
+            enum:
+            - blake2b
+            - sha3-512
+            - sha512
+        required:
+        - algorithm
+      then:
+        properties:
+          value:
+            pattern: ^[0-9a-fA-F]{128}$
+    - if:
+        properties:
+          algorithm:
+            pattern: ^sha512-(xor|sorted)-(blake2|blake3|md5|sha1|sha224|sha256|sha384|sha512)$
+        required:
+        - algorithm
+      then:
+        properties:
+          value:
+            pattern: ^[0-9a-fA-F]{128}$
   use-type:
     title: The use type
     x-jadn-type: Use
@@ -1260,19 +1325,55 @@ $defs:
           type: string
         minItems: 1
         uniqueItems: true
+      notes:
+        title: Use notes
+        description: Notes about the use of the dataset and its restrictions.
+        $ref: '#/$defs/notes-type'
     required:
     - intended-purpose
-  version-type:
-    title: Version
-    x-jadn-type: Version
-    description: 'An integer or semantic versioning string. Examples: `"1"`, `"2.0.0"`,
-      `"1.0.0-beta"`.'
+  record-version-type:
+    title: Record version
+    x-jadn-type: RecordVersion
+    description: 'A version of the metadata set itself: a positive integer, written
+      as a string without leading zeros. Versions of one metadata set are compared
+      as integers.'
     type: string
-    pattern: ^(0|[1-9][0-9]*)$|^((0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?)$
+    pattern: ^[1-9][0-9]*$
     examples:
     - '1'
-    - '4'
-    - 0.9.0
-    - 1.4.3
-    - 2.40.0+21AF26D3
-    - 2025.7.31
+    - '2'
+    - '42'
+  version-label-type:
+    title: Version label
+    x-jadn-type: VersionLabel
+    description: A version of something a metadata set describes or names, such as
+      a dataset or a tool, written as whoever versions it writes it. A label is compared
+      only for equality, never for order. MUST NOT start or end with whitespace.
+    type: string
+    pattern: ^[\S](.*[\S])?$
+    minLength: 1
+    examples:
+    - '1'
+    - 2.0.0
+    - '2026-09-17'
+    - '5.0'
+    - b0930b4bb6f6a3e46d0bc04ad9b1e8a2b6c4d7e1
+    - v1.0.0
+    - dps-prov-meta-1.0-csd-02-20261111-rc1
+  digest-algorithm-type:
+    title: Digest algorithm
+    x-jadn-type: DigestAlgorithm
+    description: 'The name of a hash function, or of a tree hash over the files below
+      a path: lowercase letters and digits, in parts separated by single hyphens or
+      underscores.'
+    type: string
+    pattern: ^[a-z0-9]+([_-][a-z0-9]+)*$
+    examples:
+    - blake2b
+    - blake3
+    - sha256
+    - sha3-512
+    - sha384
+    - sha512
+    - sha512-sorted-sha256
+    - sha512-xor-blake3

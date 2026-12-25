@@ -41,24 +41,25 @@
       [1, "current-release-date", "DateTime",       [],           "The date when the current revision of this document was released."],
       [2, "id",                   "String",         [],           "A unique identifier for this metadata set, assigned and maintained by the original issuing authority. MUST NOT start or end with whitespace."],
       [3, "initial-release-date", "DateTime",       [],           "The date when this metadata set was first published."],
-      [4, "revision-history",     "Revision",       ["[1", "]0"], "One revision item for each version of the metadata set, including the initial one."],
-      [5, "status",               "TrackingStatus", [],           "The draft status of the metadata set."],
-      [6, "version",              "Version",        [],           "The version of the current metadata set."],
+      [4, "revision-history",     "Revision",       ["[1", "]0"], "One revision item for each version of the metadata set, including the initial one; each version appears once."],
+      [5, "status",               "TrackingStatus", [],           "The status of the metadata set: how far its publisher stands behind it."],
+      [6, "version",              "RecordVersion",  [],           "The version of the current metadata set; it equals the greatest `version` in `revision-history`."],
       [7, "aliases",              "String",         ["[0", "]0"], "Alternate names for this metadata set."],
       [8, "generator",            "Generator",      ["[0"],       "Information about the engine that generated this metadata set."]
     ]],
 
     ["Revision", "Record", [], "Contains all the information elements required to track the evolution of a DP-Core set.", [
-      [1, "date",           "DateTime", [],     "The date of this revision entry."],
-      [2, "number",         "Version",  [],     "The version number of this revision."],
-      [3, "summary",        "String",   [],     "A short description of the changes in this revision."],
-      [4, "legacy-version", "String",   ["[0"], "A version string from an existing set with the same content, tracing from DP-Core compliant to historic items."]
+      [1, "date",           "DateTime",      [],     "The date of this revision entry."],
+      [2, "version",        "RecordVersion", [],     "The version of the metadata set that this revision produced."],
+      [3, "summary",        "String",        [],     "A short description of the changes in this revision."],
+      [4, "legacy-version", "VersionLabel",  ["[0"], "A version label from an existing set with the same content, tracing from DP-Core compliant to historic items."]
     ]],
 
-    ["TrackingStatus", "Enumerated", [], "The draft status of the metadata set.", [
-      [1, "draft",   "The metadata set is a draft."],
-      [2, "final",   "The metadata set is final."],
-      [3, "interim", "The metadata set has interim status."]
+    ["TrackingStatus", "Enumerated", [], "The status of the metadata set: how far its publisher stands behind it.", [
+      [1, "draft",     "The metadata set is in preparation; its statements may change without notice."],
+      [2, "final",     "The publisher stands behind the statements of the metadata set."],
+      [3, "interim",   "The publisher stands behind the statements known so far and expects to revise them."],
+      [4, "withdrawn", "The publisher no longer stands behind the statements of the metadata set."]
     ]],
 
     ["Generator", "Record", [], "Information about the engine that generated this metadata set.", [
@@ -67,8 +68,8 @@
     ]],
 
     ["GeneratorEngine", "Record", [], "Information about the engine used to generate this metadata set.", [
-      [1, "name",    "String",  [],     "The name of the engine that generated this metadata set."],
-      [2, "version", "Version", ["[0"], "The version of the engine that generated this metadata set."]
+      [1, "name",    "String",       [],     "The name of the engine that generated this metadata set."],
+      [2, "version", "VersionLabel", ["[0"], "The version of the engine that generated this metadata set, as its maker writes it."]
     ]],
 
     ["Acknowledgment", "Map", ["{1"], "Acknowledges contributions by describing those that contributed.", [
@@ -78,42 +79,15 @@
       [4, "urls",         "URI",    ["[0", "]0"], "URLs of references being acknowledged."]
     ]],
 
-    ["Note", "Record", [], "Is a place to put all manner of text blobs related to the current context.", [
-      [1, "category", "NoteCategory", [],     "The category of the note."],
-      [2, "text",     "String",       [],     "The content of the note, varying depending on type."],
-      [3, "audience", "String",       ["[0"], "The intended audience for the note."],
-      [4, "title",    "String",       ["[0"], "A concise description of what is contained in the text of the note."]
-    ]],
-
-    ["NoteCategory", "Enumerated", [], "The category of the note.", [
-      [1, "description",      "A descriptive note about the subject."],
-      [2, "details",          "A note with detailed supplemental information."],
-      [3, "faq",              "A note in frequently-asked-questions format."],
-      [4, "general",          "A general note."],
-      [5, "legal_disclaimer", "A note containing a legal disclaimer."],
-      [6, "other",            "A note that does not fit other categories."],
-      [7, "summary",          "A summary note."]
-    ]],
-
-    ["Reference", "Record", [], "Holds any reference to conferences, papers, advisories, rulings, directives, and other resources that are related and considered related to either a surrounding part of or the entire information item and to be of value to the DP-COre set consumer.", [
-      [1, "summary",  "String",            [],     "A short description of what this reference refers to."],
-      [2, "url",      "URI",               [],     "The URL of the referenced resource."],
-      [3, "category", "ReferenceCategory", ["[0"], "Whether this reference is external or self-referential."],
-      [4, "digest",   "RecordDigest",      ["[0"], "A cryptographic digest of the metadata record that `url` references, computed at issuance."]
-    ]],
-
-    ["ReferenceCategory", "Enumerated", [], "Whether this reference is external or self-referential.", [
-      [1, "external", "The reference points to an external resource."],
-      [2, "self",     "The reference points back to the same information item in focus."]
-    ]],
-
     ["Source", "Record", [], "Characterizes the content and source of the dataset.", [
       [1, "about",        "About",        [],           "A detailed narrative explaining the contents, scope, and purpose of the dataset."],
       [2, "id",           "Identity",     [],           "A unique identifier for this dataset, using at least one identification method."],
       [3, "issuer",       "Organization", ["[1", "]0"], "The legal entity or entities responsible for creating the dataset."],
       [4, "location",     "URI",          [],           "The web address where this dataset's metadata is published and can be accessed."],
       [5, "name",         "String",       [],           "The official name of the dataset."],
-      [6, "data-version", "Version",      [],           "The version of the dataset this metadata set describes."]
+      [6, "data-version", "VersionLabel", ["[0"],       "The version of the dataset this metadata set describes, as its issuer writes it; absent when the dataset has no version of its own."],
+      [7, "notes",        "Note",         ["[0", "]0"], "Notes about the dataset itself."],
+      [8, "references",   "Reference",    ["[0", "]0"], "References to documentation of the dataset, such as datasheets, data cards, papers, or manifests."]
     ]],
 
     ["About", "Record", [], "Contains a detailed narrative that explains the contents, scope, and purpose of the dataset. It provides essential contextual information that helps users understand what the data represents, how it was collected, and any limitations or recommended uses.", [
@@ -130,13 +104,8 @@
     ]],
 
     ["HashEntry", "Record", [], "Contains all information to identify a file or fileset based on its cryptographic hash values.", [
-      [1, "tree-hashes", "TreeHash", ["[1", "]0"], "The cryptographic hash values for this file or tree."],
-      [2, "path",        "String",   [],           "The path (file or filesystem tree root) identified by these hash values."]
-    ]],
-
-    ["TreeHash", "Record", [], "Contains one hash value and algorithm of the file to be identified.", [
-      [1, "algorithm", "String", [], "The name of the hash or tree/seal algorithm used to calculate the value."],
-      [2, "value",     "String", [], "The cryptographic hash value in hexadecimal representation."]
+      [1, "tree-hashes", "Digest", ["[1", "]0"], "The cryptographic hash values for this file or tree."],
+      [2, "path",        "String", [],           "The path (file or filesystem tree root) identified by these hash values."]
     ]],
 
     ["CustomId", "Record", [], "Provides a unique ID in any text format.", [
@@ -156,7 +125,8 @@
       [7,  "generation-period", "GenerationPeriod", ["[0"],       "The span of time during which the data was collected or generated."],
       [8,  "format",            "ModalityFormat",   ["[0", "]0"], "Describes the modality or media type of the data within the dataset."],
       [9,  "sub-provenance",    "Provenance",       ["[0"],       "Nested provenance information for a component of this dataset."],
-      [10, "source-digest",     "RecordDigest",     ["[0"],       "A cryptographic digest of the record referenced by `source`, computed at issuance."]
+      [10, "source-digest",     "Digest",           ["[0"],       "A cryptographic digest of the record referenced by `source`, computed at issuance."],
+      [11, "notes",             "Note",             ["[0", "]0"], "Notes about how the data came to be, at the step of the provenance chain they appear in."]
     ]],
 
     ["GenerationMethod", "Record", [], "A method or procedure used to collect, generate, or compile the data.", [
@@ -213,7 +183,8 @@
       [9,  "license",             "String",           ["[0", "]0"], "The terms under which the dataset can be used, including any restrictions or obligations."],
       [10, "copyright",           "String",           ["[0", "]0"], "Copyright information covering proprietary information in the dataset."],
       [11, "patent",              "String",           ["[0", "]0"], "Patent information covering proprietary information in the dataset."],
-      [12, "trademark",           "String",           ["[0", "]0"], "Trademark information covering proprietary information in the dataset."]
+      [12, "trademark",           "String",           ["[0", "]0"], "Trademark information covering proprietary information in the dataset."],
+      [13, "notes",               "Note",             ["[0", "]0"], "Notes about the use of the dataset and its restrictions."]
     ]],
 
     ["Purpose", "Record", [], "This is a method type with the added requirement to provide a long description too.", [
@@ -296,9 +267,35 @@
     ["Proof", "Map", [], "Reserved for an external integrity or signing envelope's proof material. The internal structure is opaque to this specification.", [
     ]],
 
-    ["RecordDigest", "Record", [], "A cryptographic digest of a metadata record: the full output of the algorithm over the canonical form of the record, computed at issuance.", [
-      [1, "algorithm", "String", [], "Digest algorithm identifier (e.g. sha256, sha384, sha512)."],
-      [2, "value",     "String", [], "The full digest value, hex-encoded."]
+    ["Note", "Record", [], "Is a place to put all manner of text blobs related to the member it appears in.", [
+      [1, "text",     "String",       [],     "The content of the note."],
+      [2, "category", "NoteCategory", ["[0"], "What the note does for the reader; a note without a category is a `details` note."],
+      [3, "audience", "String",       ["[0"], "The intended audience for the note."],
+      [4, "title",    "String",       ["[0"], "A concise description of what is contained in the text of the note."]
+    ]],
+
+    ["NoteCategory", "Enumerated", [], "What the note does for the reader; a note without a category is a `details` note.", [
+      [1, "details",    "Supplemental information; a question and its answer has the question as title."],
+      [2, "legal",      "A legal statement that the structured members of `use` do not express, such as a disclaimer or a condition of a data use agreement."],
+      [3, "limitation", "A known gap, bias, error, or caveat of the dataset or of a step in its provenance."],
+      [4, "summary",    "A short overview, to be read first."]
+    ]],
+
+    ["Reference", "Record", [], "Holds any reference to conferences, papers, advisories, rulings, directives, and other resources that are related to the member it appears in and of value to the DP-Core set consumer.", [
+      [1, "summary",  "String",            [],     "A short description of what this reference refers to."],
+      [2, "url",      "URI",               [],     "The URL of the referenced resource."],
+      [3, "category", "ReferenceCategory", ["[0"], "Whether this reference is external or self-referential."],
+      [4, "digest",   "Digest",            ["[0"], "A cryptographic digest of the metadata record that `url` references, computed at issuance."]
+    ]],
+
+    ["ReferenceCategory", "Enumerated", [], "Whether this reference is external or self-referential.", [
+      [1, "external", "The reference points to an external resource."],
+      [2, "self",     "The reference points back to the same information item in focus."]
+    ]],
+
+    ["Digest", "Record", [], "A cryptographic digest: the algorithm and the full, untruncated output it calculated, hex-encoded. For the algorithm names this specification lists, the value has exactly the number of hexadecimal digits of that output.", [
+      [1, "algorithm", "DigestAlgorithm", [], "The hash function or tree hash that calculated the value (e.g. sha256, sha384, sha512, sha512-sorted-blake3)."],
+      [2, "value",     "String",          [], "The full, untruncated digest value, hex-encoded."]
     ]],
 
     ["Organization", "Record", [], "A legal entity or organization.", [
@@ -314,12 +311,14 @@
       [2, "state",   "String", ["[0"], "The state or province name or code."]
     ]],
 
-    ["Version",  "String", [],             "An integer or semantic versioning string. Examples: `\"1\"`, `\"2.0.0\"`, `\"1.0.0-beta\"`."],
-    ["Language", "String", [],             "A language tag conforming to IETF BCP 47 / RFC 5646."],
-    ["URI",      "String", ["/uri"],       "A Uniform Resource Identifier (RFC 3986)."],
-    ["UUID",     "String", ["/uuid"],      "A Universally Unique Identifier (RFC 4122)."],
-    ["DateTime", "String", ["/date-time"], "An RFC 3339 date-time string."],
-    ["Date",     "String", ["/date"],      "An RFC 3339 full-date string (YYYY-MM-DD)."]
+    ["VersionLabel",    "String", [],             "A version of something a metadata set describes or names, such as a dataset or a tool, written as whoever versions it writes it. A label is compared only for equality, never for order. MUST NOT start or end with whitespace."],
+    ["DigestAlgorithm", "String", [],             "The name of a hash function, or of a tree hash over the files below a path: lowercase letters and digits, in parts separated by single hyphens or underscores."],
+    ["RecordVersion",   "String", [],             "A version of the metadata set itself: a positive integer, written as a string without leading zeros. Versions of one metadata set are compared as integers."],
+    ["Language",        "String", [],             "A language tag conforming to IETF BCP 47 / RFC 5646."],
+    ["URI",             "String", ["/uri"],       "A Uniform Resource Identifier (RFC 3986)."],
+    ["UUID",            "String", ["/uuid"],      "A Universally Unique Identifier (RFC 4122)."],
+    ["DateTime",        "String", ["/date-time"], "An RFC 3339 date-time string."],
+    ["Date",            "String", ["/date"],      "An RFC 3339 full-date string (YYYY-MM-DD)."]
 
   ]
 }
